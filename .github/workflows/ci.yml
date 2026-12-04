@@ -16,7 +16,7 @@ jobs:
         with:
           persist-credentials: false
       # Tags move. Replace v31 with the commit SHA when updating.
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
