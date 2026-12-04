@@ -57,6 +57,15 @@ target-topic coverage from prerequisite-only coverage. Keep diagrams, code,
 derivations, simulations, and other forms where they serve the remaining
 reasoning. Do not add a generic resource list or assume watching proves understanding.
 
+When this is the course's first topic — `current.topic_id` is the first topic of
+the first chapter — write the overview lesson. It introduces the whole subject:
+the field and its question, the map of the route, the vocabulary the later
+topics use, one worked taste of the central idea, and a light check that the
+learner can place the idea. Use at least two teaching forms, as every ready
+lesson does. Do not open with a prerequisite drill, a narrow technique, or an
+assessment of material the learner has not met; defer depth to the topics that
+follow. The review must confirm this before publication.
+
 `depth` and `length` were agreed during course design. Use them to decide how
 far to develop the reasoning and each representation. A survey needs a
 carefully chosen central case; working depth needs application under changed

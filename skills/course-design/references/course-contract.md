@@ -27,6 +27,14 @@ the available time, explain the tradeoff and agree a change in time or scope.
 Do not fit the schedule by removing necessary reasoning.
 
 ## Build the progression
+
+The first topic of the first chapter is the course overview. It introduces the
+whole subject rather than a single technique: the field and its question, the
+route map, the vocabulary later topics use, one central idea worked once, and
+the capability the course builds. It has no prerequisites, and it names the
+later topics it orients the learner toward. A course that opens inside a
+specialization has the wrong first topic.
+
 Arrange topics so each one uses knowledge established earlier or explicitly
 identified as a starting prerequisite. List only earlier topic IDs in
 `prerequisites`. If an early topic depends on a later one, repair the order.

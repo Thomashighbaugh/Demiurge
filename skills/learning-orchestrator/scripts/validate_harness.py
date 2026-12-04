@@ -76,6 +76,8 @@ def validate():
         ('skills/learner-tracking/SKILL.md', 'Never render lessons, viewer pages'),
         ('skills/lesson-design/SKILL.md', 'Choose the block type while drafting'),
         ('skills/lesson-design/SKILL.md', 'Only the coordinator'),
+        ('skills/course-design/SKILL.md', 'The first topic of the first chapter is always a broad overview'),
+        ('skills/lesson-design/SKILL.md', "When this is the course's first topic"),
     ):
         path = ROOT / required[0]
         if path.is_file() and required[1] not in path.read_text():

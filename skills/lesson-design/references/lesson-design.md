@@ -174,6 +174,12 @@ working lesson needs enough explanation and practice for independent use. A
 mastery lesson should examine justification, assumptions, and limits as the
 topic requires.
 
+For the course's first lesson, confirm it is a broad overview: it names the
+field and the question, maps the route, introduces the vocabulary later topics
+use, and shows the central idea once. A first lesson that begins inside a
+specialization or drills a prerequisite has failed this review even when every
+block is individually valid.
+
 Use the planned duration to pace explanation, media, and practice together.
 Do not pad to a word count or compress reasoning into fragments to meet a
 section limit. If the topic cannot be developed in the available time,

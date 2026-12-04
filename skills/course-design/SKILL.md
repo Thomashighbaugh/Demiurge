@@ -61,6 +61,23 @@ Leave media, worked examples, and block order to lesson design using
 Keep existing representation plans binding until explicitly revised; new plans
 need not prescribe media before the lesson's reasoning is developed.
 
+## Open with the overview
+
+The first topic of the first chapter is always a broad overview of the course
+subject, and it assumes no earlier topic. It states the field and the question
+the course answers, maps the route, introduces the core vocabulary later topics
+rely on, works one taste of the central idea, and names the capability the
+learner will have at the end. It names the prerequisites the route will supply
+rather than teaching them.
+
+The overview is not a prerequisite drill and not a narrow first technique. If
+the material you researched begins inside a specialization, insert the overview
+as the first topic and make the specialization the second. Only the current
+topic is developed fully; later topics can stay `provisional`.
+
+Record it as the first topic of the first chapter, with an id that matches the
+subject's own vocabulary (`overview`, `orientation`, or `foundations`).
+
 ## Validate and enroll
 
 Validate the plan and enroll it in the same turn:

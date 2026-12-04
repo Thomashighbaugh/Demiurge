@@ -18,5 +18,6 @@ Check, in order:
 2. Teaching: each block holds a question, an explanation, a worked example, and a changed case. Nothing is decoration.
 3. Representation: at least two distinct teaching forms, each exposing something the others do not, and no duplicate rebuild of the same visual.
 4. Consistency: one example, one symbol set, and one unit system across blocks.
+5. First lesson: when this is the course's first topic, the lesson is a broad overview — field and question, route map, shared vocabulary, one central idea — not a specialization or a prerequisite drill.
 
 Report findings as `{location, severity, problem, fix}` entries. Do not restate the lesson. If nothing fails, say so in one line.
