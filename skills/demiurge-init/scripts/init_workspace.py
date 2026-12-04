@@ -67,6 +67,16 @@ def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = 
                     (destination / source.name).write_text(source.read_text())
         (target / '.gitignore').write_text(
             'learners/\ncourses/\noutput/\nmedia/\naudio_out/\n.opencode/state/\n')
+        if git_init and not (target / '.git').exists():
+            subprocess.run(['git', 'init', '-q', str(target)], check=True)
+            notes.append('Initialised an empty git repository')
+        vcs_note = (
+            'Version control: this workspace is a git repository. `learners/`, `courses/`, '
+            'and `.opencode/state/` are already ignored.\n\n'
+            if (target / '.git').exists() else
+            'Version control: this directory is not a git repository. Run `git init` here to '
+            'keep your own history; `learners/`, `courses/`, and `.opencode/state/` are '
+            'already ignored.\n\n')
         (target / 'README.md').write_text(
             '# Demiurge workspace\n\n'
             'Learner records live in `learners/`; course plans live in `courses/`.\n'
@@ -75,14 +85,9 @@ def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = 
             'Environment: run `nix develop ' + str(repo) + '` before starting OpenCode to get '
             'Python, ffmpeg, Node, and Chrome. Without Nix, install `python3` and `ffmpeg` '
             'yourself.\n\n'
-            'Version control: this directory is not a git repository by default. Run '
-            '`git init` here to keep your own history; `learners/`, `courses/`, and '
-            '`.opencode/state/` are already ignored.\n\n'
+            + vcs_note +
             'Start OpenCode in this directory and run `/demiurge-teach <topic>`.\n')
         config_path.write_text(json.dumps(config, indent=2) + '\n')
-        if git_init and not (target / '.git').exists():
-            subprocess.run(['git', 'init', '-q', str(target)], check=True)
-            notes.append('Initialised an empty git repository')
     return {'target': str(target), 'config': config, 'repo': str(repo),
             'notes': notes if write else []}
 
