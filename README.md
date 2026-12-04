@@ -1,0 +1,107 @@
+<h1 align="center" style="font-family:Oxanium,Montserrat,sans-serif;letter-spacing:.14em;font-weight:700">DEMIURGE</h1>
+
+<p align="center">
+  <strong>Turn your coding agent into a teacher that builds a course around you.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Thomashighbaugh/Demiurge/stargazers"><img src="https://img.shields.io/github/stars/Thomashighbaugh/Demiurge?style=social" alt="Star Demiurge on GitHub" /></a>
+  &nbsp;·&nbsp;
+  <a href="https://opencode.ai">OpenCode</a>
+  &nbsp;·&nbsp;
+  <a href="AGENTS.md">Agent instructions</a>
+  &nbsp;·&nbsp;
+  <a href="LICENSE">MIT license</a>
+</p>
+
+<p align="center">
+  A renamed continuation of <a href="https://github.com/madhvantyagi/Gnos">GNOS</a>, the original teaching harness.
+</p>
+
+## What is Demiurge?
+
+Demiurge is a teaching harness made of skills, scripts, and visual tools. Tell it what you want to learn. For a course, it asks how deep you want to go and how much time you have, uses course materials such as university syllabi, textbooks, and documentation to plan a route, then builds the first lesson. Subagents make its lesson blocks; Demiurge reviews and joins them before asking if you want to see the course.
+
+As you work, Demiurge records what you tried, where your reasoning broke, and what you could do independently. It uses that evidence to adjust upcoming lessons and exercises. The course grows with you.
+
+## Study your course in a browser
+
+Just ask Demiurge to show your course in the browser. It routes the request to the `course-viewer` skill, which renders the curriculum and current lesson as a study page. Open a topic to read its lesson, work through exercises, and follow its sources and learning materials.
+
+## Why does learning with AI still feel hard?
+
+Frontier models know a great deal, but a good answer is only one part of teaching. Learning a large subject also takes a coherent route, a diagnosis of mistakes, and a way to make abstract ideas visible. Demiurge gives a coding agent that structure.
+
+| The problem | What Demiurge does |
+| --- | --- |
+| **The voice feels generic** | Subject-specific teachers use `SOUL.md` files to guide their explanations and judgment. This builds on my earlier [SOUL.md project](https://github.com/madhvantyagi/SOUL.md). |
+| **Lessons lose the thread** | A living course plan and learner records keep topics, prior attempts, and the next step together across sessions. |
+| **A correct answer gets mistaken for understanding** | Learner tracking distinguishes seeing an explanation, solving with help, and solving independently; the next exercise responds to the evidence. |
+| **Everything becomes text** | Demiurge can choose diagrams, images, simulations, narrated animations, or PDF handouts when that format helps explain the idea. Visual tools and media dependencies vary by environment. |
+
+## Get started
+
+Start with Git, Python 3, and [OpenCode](https://opencode.ai) installed.
+
+The slash commands exist only inside a Demiurge checkout or an installed workspace, never globally.
+
+### Install into a workspace
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Thomashighbaugh/Demiurge/main/skills/demiurge-init/scripts/install.sh \
+  | bash -s -- ~/Demiurge-workspace
+cd ~/Demiurge-workspace
+opencode
+```
+
+The script clones Demiurge under `~/.local/share/demiurge/repo`, writes an `opencode.jsonc` that points at that clone, and copies the commands and agents into the workspace. Courses and learner records stay in the workspace; the checkout stays clean. Pass `--force` to rewrite an existing config.
+
+### Or use the checkout directly
+
+Clone Demiurge once and use this folder as your learning workspace:
+
+```sh
+git clone https://github.com/Thomashighbaugh/Demiurge.git
+cd Demiurge
+opencode
+```
+
+Run `opencode` from the repository root. `opencode.jsonc` registers `skills/` as a skill source and configures the diagram servers, and its relative skill path resolves from the working directory.
+
+For the full test suite — Chrome, ffmpeg, Node, and Playwright — enter the pinned environment:
+
+```sh
+nix develop
+python3 -m unittest discover -s tests
+```
+
+Then ask:
+
+```text
+/demiurge-teach recursion, starting from where I get lost
+```
+
+Eight commands cover the harness:
+
+| Command | Does |
+| --- | --- |
+| `/demiurge-teach <request>` | Routes through the orchestrator and teaches |
+| `/demiurge-course <goal>` | Designs and enrolls a multi-session course |
+| `/demiurge-study` | Renders the enrolled course in the browser |
+| `/demiurge-harness <request>` | Changes Demiurge itself, then runs both checks |
+| `/demiurge-status` | Shows courses, evidence count, and the next step |
+| `/demiurge-search <words>` | Finds where a topic was covered |
+| `/demiurge-practice` | Runs a short session on what is due |
+| `/demiurge-init` | Creates a workspace outside the checkout |
+
+The lesson page supports `/` to search, `j`/`k` to move between lessons, `?` for help, and a handout download.
+
+**Visual tools:** `opencode.jsonc` connects Khan Academy, Excalidraw, and Pinepaper under `mcp.servers`; run `/mcps` to inspect their status. Pinepaper needs Node.js/npm; image generation uses your agent's available tools, while PDF and video lessons need their own dependencies.
+
+For a course, share your goal, starting point, depth, and available time. To study the result, run `/demiurge-study`.
+
+Demiurge is plain files, so another agent that reads `AGENTS.md` and can run local commands can still use it, but the supported setup is OpenCode.
+
+## Help it grow
+
+Demiurge grows through its users. If it helps you learn something hard, [share what worked or broke](https://github.com/Thomashighbaugh/Demiurge/issues) and [star the repo](https://github.com/Thomashighbaugh/Demiurge/stargazers) so others can find it.

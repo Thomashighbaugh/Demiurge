@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html data-palette="forest" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Reactor operating window</title>
+<style id="simulation-style">
+:root{--surface:#EFE9E1;--ink:#322D29;--muted:#322D29;--primary:#72383D;--soft:#D9D9D9;--line:#D1C7BD;--secondary:#72383D;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+[data-palette="wine"]{--surface:#EDE7C7;--ink:#200E01;--muted:#200E01;--primary:#8B0000;--soft:#EDE7C7;--line:#5B0202;--secondary:#5B0202}
+[data-palette="forest"]{--surface:#FDE5D4;--ink:#001524;--muted:#001524;--primary:#445D48;--soft:#FDE5D4;--line:#445D48;--secondary:#5E3023}
+[data-palette="blue"]{--surface:#E9E6DD;--ink:#000000;--muted:#000000;--primary:#0274BD;--soft:#E9E6DD;--line:#C4AD9D;--secondary:#F57251}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);color:var(--ink)}
+[hidden]{display:none!important}
+.sim-shell{width:100%;max-width:1280px;height:100%;margin:auto;padding:24px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:16px}
+.sim-header h1{font:600 clamp(22px,2.6vw,30px)/1.2 Georgia,serif;letter-spacing:-.025em;margin:0 0 8px}
+.sim-header p{margin:0;color:var(--muted);max-width:80ch}
+.sim-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button{appearance:none;font-family:var(--mono);font-size:13px;font-weight:500;line-height:1.3;min-height:44px;padding:10px 16px;border:1px solid var(--primary);border-radius:3px;background:var(--primary);color:var(--surface);cursor:pointer}
+button.secondary,.sim-nav button{background:transparent;color:var(--primary);border-color:var(--line)}
+.sim-nav button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--surface)}
+button:hover{text-decoration:underline}button:disabled{background:var(--surface);color:var(--muted);cursor:default}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.sim-panes{min-width:0;min-height:0;display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.25fr);gap:20px;align-items:start}
+.sim-panes[data-view]:not([data-view="both"]){grid-template-columns:minmax(0,1fr)}
+.sim-pane{min-width:0;max-width:100%;padding:20px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.sim-pane h2{font-size:16px;margin:0 0 16px;font-weight:600}
+.sim-pane p{margin:10px 0;overflow-wrap:anywhere}
+.sim-pane label{display:block;font-family:var(--mono);font-size:14px;font-weight:500;margin:16px 0 4px}
+input,output{font:inherit;color:inherit}
+input[type="range"]{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--primary)}
+input[type="text"],input[type="number"]{min-height:44px;max-width:100%;border:1px solid var(--line);border-radius:3px;padding:8px;background:var(--surface)}
+input[type="text"]{width:100%}
+.controls,.controls-row,.controls-wrap,.btns,.btnrow,.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ctl,.control,.controls-wrap>div{flex:1 1 220px;min-width:0}
+.sim-pane>.controls:not(.actions){display:block}
+.sim-pane .row input[type="range"]{flex:1 1 120px;width:0}
+.readout,.readouts,.stats{font-variant-numeric:tabular-nums;margin:14px 0;display:flex;gap:12px;flex-wrap:wrap;background:var(--soft);padding:12px;border-radius:3px;color:var(--ink)}
+.readout p{margin:0}.readout strong,.v,.val,output{font-variant-numeric:tabular-nums;font-weight:600}
+.stat{flex:1 1 120px;min-width:0}.stat span,.stat .v{display:block;font-size:20px}
+.pill,.sign-pill{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:4px 8px;font-size:14px}
+.sign-positive{color:var(--primary)}.sign-negative{color:var(--secondary)}
+.hint,.note,.model,.model-note,.axis-note,.small,.muted,.sub,.assump,.assume{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.predict,.prediction-box{padding:12px;border-left:3px solid var(--primary);background:var(--soft);margin:12px 0;font-size:14px}
+.eq,.formula,code,.code{font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.eq,.fixedbox{padding:12px;background:var(--surface);border-radius:3px;margin:12px 0}
+canvas,svg{display:block;max-width:min(100%,720px);width:100%;height:auto;max-height:260px;background:var(--surface);border:1px solid var(--line);border-radius:3px;object-fit:contain}
+.node{fill:var(--surface);stroke:var(--ink);stroke-width:2}.node.visited{fill:var(--soft);stroke:var(--primary)}.node.current{fill:var(--surface);stroke:var(--secondary);stroke-width:3}
+.nodelabel{font-size:22px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central}.edgelabel{font-size:14px;fill:var(--muted)}
+.status{min-height:3em;font-size:14px}.label{font-size:14px;font-weight:600;margin:12px 0 4px}
+.gauge{flex:1 1 160px;padding:8px}.bar{height:12px;background:var(--line);border-radius:2px;margin:8px 0}.fill{height:100%;background:var(--primary);border-radius:2px}.fill.hot{background:var(--secondary)}
+#alarmBanner{display:none;padding:12px;border:1px solid var(--secondary);color:var(--secondary);background:var(--surface);border-radius:3px}#alarmBanner.show{display:block}#okBanner{padding:12px;color:var(--primary);background:var(--soft);border-radius:3px}#okBanner.hide{display:none}
+table{border-collapse:collapse;width:100%;font-size:14px}caption{text-align:left;font-weight:600;margin-bottom:8px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+#taskGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.task{min-width:0;min-height:40px;border:1px solid var(--line);border-radius:2px;padding:4px;font-size:14px;text-align:center;background:var(--surface)}.task.success{background:var(--soft);color:var(--primary)}.task.failed{background:var(--surface);color:var(--secondary)}.task.retry{background:var(--surface);color:var(--secondary)}
+#chart{max-width:min(100%,600px);max-height:180px}
+.sim-footer{font-family:var(--mono);font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:999px){.sim-shell{padding:16px;gap:12px}.sim-panes{grid-template-columns:minmax(0,1fr)}.sim-pane{padding:16px}.sim-nav button[data-view="both"]{display:none}.sim-header h1{font-size:23px}.sim-header p{font-size:14px}.sim-pane label{margin-top:12px}canvas,svg{max-height:240px}.sim-pane h2{margin-bottom:12px}}
+@media(max-height:650px){.sim-shell{padding:12px;gap:8px}.sim-pane{padding:12px}canvas,svg{max-height:220px}.sim-header h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+[data-palette="blue"] button{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+[data-palette="blue"] button.secondary,[data-palette="blue"] .sim-nav button{background:transparent;color:var(--ink);border-color:var(--ink)}
+[data-palette="blue"] .sim-nav button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+[data-palette="blue"] .sign-positive,[data-palette="blue"] .sign-negative{color:var(--ink)}
+</style>
+</head>
+<body>
+<main aria-label="Interactive experiment" class="sim-shell">
+<header class="sim-header"><h1>Reactor operating window</h1><p>Predict what increasing feed does to temperature and concentration. Keep both inside the stated limits.</p></header>
+<nav aria-label="Choose experiment view" class="sim-nav">
+<button aria-pressed="true" data-view="both" type="button">Together</button>
+<button aria-pressed="false" data-view="controls" type="button">Controls</button>
+<button aria-pressed="false" data-view="result" type="button">Result</button>
+<button aria-pressed="false" data-view="model" type="button">Model</button>
+</nav>
+<div class="sim-panes" data-view="both">
+<section aria-label="Controls" class="sim-pane" data-pane="controls"><h2>Change and compare</h2><div aria-label="controls" class="panel">
+<div class="controls-wrap">
+<div style="flex:1 1 240px;min-width:0">
+<label for="coolant">coolant (0..100 %)</label>
+<div class="row"><input aria-label="coolant percent" id="coolant" max="100" min="0" step="1" type="range" value="50"/><span class="val"><span id="coolantVal">50</span> %</span></div>
+<p class="hint">coolant removes heat: higher coolant lowers T degC.</p>
+</div>
+<div style="flex:1 1 240px;min-width:0">
+<label for="feed">feed (0..10 mol/min)</label>
+<div class="row"><input aria-label="feed mol per min" id="feed" max="10" min="0" step="0.1" type="range" value="4"/><span class="val"><span id="feedVal">4.0</span> mol/min</span></div>
+<p class="hint">feed adds reactant and heat: higher feed raises C mol/L and T degC.</p>
+</div>
+</div>
+<div class="row" style="margin-top:10px"><button id="resetBtn" type="button">reset</button><span class="hint">reset returns coolant to 50% and feed to 4 mol/min.</span></div>
+</div></section>
+<section aria-label="Result" class="sim-pane" data-pane="result"><h2>Read the result</h2><div aria-label="readouts" class="panel">
+<div class="readouts">
+<div class="gauge"><div>T = <span class="val"><span id="tVal">0</span> degC</span></div><div class="bar"><div class="fill" id="tFill"></div></div><div class="hint">temperature</div></div>
+<div class="gauge"><div>C = <span class="val"><span id="cVal">0</span> mol/L</span></div><div class="bar"><div class="fill" id="cFill"></div></div><div class="hint">concentration</div></div>
+</div>
+<div id="alarmBanner" role="alert">alarm: outside limits — <span id="alarmWhy"></span></div>
+<div id="okBanner">inside limits: T&lt;350 degC and C&lt;2 mol/L.</div>
+</div></section>
+<section aria-label="Model" class="sim-pane" data-pane="model" hidden=""><h2>Model and assumptions</h2><table aria-label="limits table"><caption>Illustrative operating window</caption><thead><tr><th>Variable</th><th>Inside limits</th><th>Alarm</th></tr></thead><tbody><tr><td>T</td><td>&lt;350 °C</td><td>≥350 °C</td></tr><tr><td>C</td><td>&lt;2 mol/L</td><td>≥2 mol/L</td></tr></tbody></table><p class="eq">T = 200 + 20 × feed − coolant<br/>C = 0.25 × feed</p><p>Feed: mol/min; coolant: %. T: °C; C: mol/L. Coefficients convert these input units to output units.</p><p>Illustrative steady-state model, fixed volume. Reset: coolant 50%, feed 4 mol/min.</p></section>
+</div>
+<footer class="sim-footer">Compare your prediction with the result.</footer>
+</main>
+<script id="simulation-shell-script">
+(() => {
+  const panes = document.querySelector('.sim-panes');
+  const buttons = [...document.querySelectorAll('.sim-nav button')];
+  const narrow = matchMedia('(max-width:999px)');
+  let view = narrow.matches ? 'controls' : 'both';
+  function select(next) {
+    view = next;
+    panes.dataset.view = view;
+    panes.querySelectorAll('[data-pane]').forEach(pane => {
+      pane.hidden = view === 'both' ? pane.dataset.pane === 'model' : pane.dataset.pane !== view;
+    });
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+    window.dispatchEvent(new Event('resize'));
+  }
+  buttons.forEach(button => button.addEventListener('click', () => select(button.dataset.view)));
+  narrow.addEventListener('change', () => {if(narrow.matches && view === 'both') select('controls')});
+  select(view);
+})();
+</script>
+<script id="simulation-model-script">const Demiurge_PALETTE = (() => {const s=getComputedStyle(document.documentElement);return {surface:s.getPropertyValue('--surface').trim(),ink:s.getPropertyValue('--ink').trim(),primary:s.getPropertyValue('--primary').trim(),secondary:s.getPropertyValue('--secondary').trim(),line:s.getPropertyValue('--line').trim()}})();
+
+(function(){
+var coolant=document.getElementById('coolant');
+var feed=document.getElementById('feed');
+var coolantVal=document.getElementById('coolantVal');
+var feedVal=document.getElementById('feedVal');
+var tVal=document.getElementById('tVal');
+var cVal=document.getElementById('cVal');
+var tFill=document.getElementById('tFill');
+var cFill=document.getElementById('cFill');
+var alarmBanner=document.getElementById('alarmBanner');
+var okBanner=document.getElementById('okBanner');
+var alarmWhy=document.getElementById('alarmWhy');
+var resetBtn=document.getElementById('resetBtn');
+var DEF_C=50, DEF_F=4;
+function model(c,f){var T=200+20*f-1.0*c;var C=0.25*f;return {T:T,C:C};}
+function update(){
+var c=parseFloat(coolant.value);var f=parseFloat(feed.value);
+coolantVal.textContent=String(Math.round(c));
+feedVal.textContent=f.toFixed(1);
+var r=model(c,f);
+tVal.textContent=r.T.toFixed(1);
+cVal.textContent=r.C.toFixed(2);
+var tp=Math.max(0,Math.min(100,(r.T/500)*100));
+var cp=Math.max(0,Math.min(100,(r.C/3)*100));
+tFill.style.width=tp.toFixed(1)+'%';
+cFill.style.width=cp.toFixed(1)+'%';
+var tBad=r.T>=350;var cBad=r.C>=2;
+tFill.className='fill'+(tBad?' hot':'');
+cFill.className='fill'+(cBad?' hot':'');
+if(tBad||cBad){
+var why=[];if(tBad){why.push('T '+r.T.toFixed(1)+' degC >= 350 degC');}if(cBad){why.push('C '+r.C.toFixed(2)+' mol/L >= 2 mol/L');}
+alarmWhy.textContent=why.join('; ');
+alarmBanner.className='show';alarmBanner.style.display='block';
+okBanner.className='hide';okBanner.style.display='none';
+}else{
+alarmBanner.className='';alarmBanner.style.display='none';
+okBanner.className='';okBanner.style.display='block';
+}
+}
+coolant.addEventListener('input',update);
+feed.addEventListener('input',update);
+resetBtn.addEventListener('click',function(){coolant.value=String(DEF_C);feed.value=String(DEF_F);update();});
+update();
+})();
+</script>
+</body>
+</html>
