@@ -39,6 +39,17 @@ class WorkspaceTests(unittest.TestCase):
             init_workspace(ROOT, target, force=True)
             self.assertIn("$schema", (target / "opencode.jsonc").read_text())
 
+    def test_workspace_links_the_harness_and_ignores_learner_data(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "ws"
+            init_workspace(ROOT, target)
+            self.assertTrue((target / "skills").is_symlink())
+            self.assertTrue((target / "skills/learning-orchestrator/SKILL.md").is_file())
+            self.assertTrue((target / "teachers").is_symlink())
+            self.assertTrue((target / "AGENTS.md").is_file())
+            self.assertIn("learners/", (target / ".gitignore").read_text())
+            self.assertIn("/demiurge-teach", (target / "README.md").read_text())
+
     def test_print_mode_writes_nothing(self):
         with tempfile.TemporaryDirectory() as temporary:
             target = Path(temporary) / "Demiurge"
