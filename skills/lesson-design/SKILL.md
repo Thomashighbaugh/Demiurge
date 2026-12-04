@@ -73,6 +73,16 @@ conditions; mastery needs closer examination of assumptions and limits.
 Choose complementary forms for those jobs, including within one concept.
 Duration alone neither requires more media nor limits a useful combination.
 
+## First lesson of a course
+
+The first lesson of a course opens with a broad overview of the topic area the
+course addresses — the shape of the field, its key vocabulary, and how the
+upcoming topics connect — before developing the current topic in depth. The
+overview orients the learner to the whole; it is not a substitute for the
+current topic's own explanation, practice, or checks. Keep the overview
+proportionate to the course goal and depth, and return to the current topic's
+own contract once the map is in place.
+
 ## Decide each representation
 
 Choose the block type while drafting the reasoning. Write one sentence per

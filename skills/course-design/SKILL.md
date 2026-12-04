@@ -109,6 +109,12 @@ python3 skills/learning-orchestrator/scripts/assemble_context.py --subject <subj
   --learner <learner> --course-id <course-id> --mode lesson
 ```
 
+When the course calls for it, the first topic of the plan is a
+breadth-first, top-down survey of the subject: a learning objective in its
+own right and the rational starting place. Size it to the agreed depth.
+Lesson design develops it like any other topic (see lesson-design, "First
+lesson of a course").
+
 Lesson design must develop and review the explanation before publishing a
 ready lesson. Do not turn topic outcomes or representation purposes into short
 paragraphs and call that the lesson. Its finished content belongs in
