@@ -19,7 +19,9 @@ The script writes `opencode.jsonc` in the target with three entries that point b
 - `references.demiurge`: the checkout itself, for teachers, references, and scripts
 - `instructions`: the checkout's `AGENTS.md`
 
-It also creates `learners/` and `courses/`. It refuses to overwrite an existing `opencode.jsonc` without `--force`, and refuses a target inside the checkout, because that recreates the problem it solves.
+It also creates `learners/` and `courses/`, writes a `.gitignore` that excludes them, and links `skills/`, `teachers/`, and `AGENTS.md` back to the checkout so the commands' relative paths resolve. No version control is created: an inherited `.git` from a copied checkout is removed, and `--git` initialises an empty repository for the learner. It refuses to overwrite an existing `opencode.jsonc` without `--force`, and refuses a target inside the checkout, because that recreates the problem it solves.
+
+For the full environment (Python, ffmpeg, Node, Chrome), run `nix develop <checkout>` in the workspace before starting OpenCode. Without Nix, install `python3` and `ffmpeg` yourself.
 
 Then start OpenCode from the target:
 
