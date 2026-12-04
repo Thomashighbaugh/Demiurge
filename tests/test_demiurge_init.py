@@ -50,6 +50,24 @@ class WorkspaceTests(unittest.TestCase):
             self.assertIn("learners/", (target / ".gitignore").read_text())
             self.assertIn("/demiurge-teach", (target / "README.md").read_text())
 
+    def test_git_flag_initialises_an_empty_repository(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "ws"
+            result = init_workspace(ROOT, target, git_init=True)
+            self.assertTrue((target / ".git").is_dir())
+            self.assertTrue(any("git repository" in note for note in result["notes"]))
+
+    def test_inherited_harness_git_directory_is_removed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "copy"
+            (target / "skills/learning-orchestrator").mkdir(parents=True)
+            (target / "skills/learning-orchestrator/SKILL.md").write_text("x")
+            (target / "AGENTS.md").write_text("x")
+            (target / ".git").mkdir()
+            result = init_workspace(ROOT, target)
+            self.assertFalse((target / ".git").exists())
+            self.assertTrue(any("Removed" in note for note in result["notes"]))
+
     def test_print_mode_writes_nothing(self):
         with tempfile.TemporaryDirectory() as temporary:
             target = Path(temporary) / "Demiurge"

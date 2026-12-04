@@ -3,12 +3,23 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = True) -> dict:
+def _is_harness_copy(target: Path) -> bool:
+    """True when the target is a real copy of the checkout, not an installed workspace."""
+    skills = target / 'skills'
+    return bool((target / '.git').exists() and not skills.is_symlink()
+                and (skills / 'learning-orchestrator/SKILL.md').is_file()
+                and (target / 'AGENTS.md').is_file())
+
+
+def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = True,
+                   git_init: bool = False) -> dict:
     repo = repo.resolve()
     target = target.expanduser().resolve()
     for required in (repo / 'AGENTS.md', repo / 'skills/learning-orchestrator/SKILL.md'):
@@ -32,6 +43,10 @@ def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = 
         raise ValueError(f'{config_path} already exists; pass --force to replace it')
     if write:
         target.mkdir(parents=True, exist_ok=True)
+        notes = []
+        if _is_harness_copy(target):
+            shutil.rmtree(target / '.git')
+            notes.append('Removed the inherited harness .git directory')
         for folder in ('learners', 'courses'):
             (target / folder).mkdir(exist_ok=True)
         # The commands and skills address `skills/...` relative to the workspace
@@ -57,9 +72,19 @@ def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = 
             'Learner records live in `learners/`; course plans live in `courses/`.\n'
             f'The harness itself stays in `{repo}`, linked here as `skills/`, `teachers/`, '
             'and `AGENTS.md`.\n\n'
+            'Environment: run `nix develop ' + str(repo) + '` before starting OpenCode to get '
+            'Python, ffmpeg, Node, and Chrome. Without Nix, install `python3` and `ffmpeg` '
+            'yourself.\n\n'
+            'Version control: this directory is not a git repository by default. Run '
+            '`git init` here to keep your own history; `learners/`, `courses/`, and '
+            '`.opencode/state/` are already ignored.\n\n'
             'Start OpenCode in this directory and run `/demiurge-teach <topic>`.\n')
         config_path.write_text(json.dumps(config, indent=2) + '\n')
-    return {'target': str(target), 'config': config, 'repo': str(repo)}
+        if git_init and not (target / '.git').exists():
+            subprocess.run(['git', 'init', '-q', str(target)], check=True)
+            notes.append('Initialised an empty git repository')
+    return {'target': str(target), 'config': config, 'repo': str(repo),
+            'notes': notes if write else []}
 
 
 def main():
@@ -67,10 +92,13 @@ def main():
     parser.add_argument('--repo', type=Path, default=ROOT)
     parser.add_argument('--target', type=Path, default=Path.home() / 'Demiurge')
     parser.add_argument('--force', action='store_true', help='Replace an existing opencode.jsonc')
+    parser.add_argument('--git', dest='git_init', action='store_true',
+                        help='Initialise an empty git repository in the workspace')
     parser.add_argument('--print', dest='print_only', action='store_true', help='Show the config without writing')
     args = parser.parse_args()
     try:
-        result = init_workspace(args.repo, args.target, args.force, write=not args.print_only)
+        result = init_workspace(args.repo, args.target, args.force, write=not args.print_only,
+                                git_init=args.git_init)
     except (OSError, ValueError) as exc:
         parser.exit(1, f'Workspace setup failed: {exc}\n')
     if args.print_only:
@@ -82,6 +110,8 @@ def main():
     count = len(list(commands.glob('*.md'))) if commands.is_dir() else 0
     print(f'Commands:  {count} in .opencode/commands')
     print(f'Skills:    skills -> {result["repo"]}/skills')
+    for note in result.get('notes') or []:
+        print(f'Note:      {note}')
     print('Next: cd there, run opencode, then /demiurge-teach <topic>.')
     return 0
 
