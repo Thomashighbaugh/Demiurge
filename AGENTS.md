@@ -9,7 +9,8 @@ OpenCode entry points are `/demiurge-teach <request>`, `/demiurge-course <goal>`
 `/demiurge-harness <request>`; each one routes through the same skills. `/demiurge-status` and
 `/demiurge-search <words>` read existing records without teaching, `/demiurge-practice` runs
 a short session on what is due, and `/demiurge-init` creates a workspace outside the
-checkout. `opencode.jsonc`
+checkout. This is written for OpenCode V2; another harness can read this file and
+`skills/` directly, but the commands and `opencode.jsonc` loading are OpenCode's. `opencode.jsonc`
 registers `skills/` as a skill source and the three MCP servers, so do not move
 skills under `.opencode/skills` and do not add `.mcp.json`. Lesson blocks are
 built by the `lesson-worker` subagent and reviewed by the read-only
