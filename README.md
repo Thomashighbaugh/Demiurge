@@ -18,6 +18,28 @@
   A renamed continuation of <a href="https://github.com/madhvantyagi/Gnos">GNOS</a>, the original teaching harness.
 </p>
 
+<p align="center"><strong>Install into a directory you own</strong> — needs <code>git</code> and <code>python3</code></p>
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Thomashighbaugh/Demiurge/main/skills/demiurge-init/scripts/install.sh | bash -s -- ~/Demiurge
+```
+
+That clones the harness under `~/.local/share/demiurge` and creates `~/Demiurge` as your workspace. Then `cd ~/Demiurge && opencode`.
+
+## Host support
+
+Demiurge is written for **OpenCode V2** and expects to run in a specific project directory — a checkout, or a workspace created by the installer. Its slash commands are OpenCode project commands, its configuration is `opencode.jsonc` (`skills`, `mcp.servers`, `permissions`), and its skills live in `skills/`.
+
+Other coding-agent harnesses can likely use the same material, because everything below the harness layer is plain files: skills, teachers, references, and Python scripts. Give your agent a link and a prompt:
+
+```text
+Read https://github.com/Thomashighbaugh/Demiurge and use its AGENTS.md and
+skills/learning-orchestrator/SKILL.md to teach me <topic>. Keep courses and
+progress in this directory.
+```
+
+What you give up without OpenCode: the `/demiurge-*` commands, automatic skill discovery, and the `mcp.servers` configuration. Set up MCP servers and entry points in whatever form your host uses.
+
 ## What is Demiurge?
 
 Demiurge is a teaching harness made of skills, scripts, and visual tools. Tell it what you want to learn. For a course, it asks how deep you want to go and how much time you have, uses course materials such as university syllabi, textbooks, and documentation to plan a route, then builds the first lesson. Subagents make its lesson blocks; Demiurge reviews and joins them before asking if you want to see the course.
@@ -54,7 +76,11 @@ cd ~/Demiurge-workspace
 opencode
 ```
 
-The script clones Demiurge under `~/.local/share/demiurge/repo`, writes an `opencode.jsonc` that points at that clone, and copies the commands and agents into the workspace. Courses and learner records stay in the workspace; the checkout stays clean. Pass `--force` to rewrite an existing config.
+The script clones Demiurge under `~/.local/share/demiurge/repo`, writes an `opencode.jsonc` that points at that clone, and copies the commands and agents into the workspace. It also links `skills/`, `teachers/`, and `AGENTS.md` back to the clone, so the commands' relative paths work, and writes a `.gitignore` that keeps learner data out of version control. Courses and learner records stay in the workspace; the checkout stays clean.
+
+For the full environment (Python, ffmpeg, Node, Chrome), run `cd ~/Demiurge && nix develop`. The workspace's `flake.nix` delegates to the harness's devShell, so no path argument is needed. Without Nix, install `python3` and `ffmpeg` yourself.
+
+No version control is created for the workspace. If you installed into a copy of the checkout, the inherited `.git` is removed; run `git init` in the workspace to keep your own history, or pass `--git` to the installer to do it for you. Pass `--force` to rewrite an existing config.
 
 ### Or use the checkout directly
 
