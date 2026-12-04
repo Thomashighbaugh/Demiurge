@@ -57,15 +57,6 @@ target-topic coverage from prerequisite-only coverage. Keep diagrams, code,
 derivations, simulations, and other forms where they serve the remaining
 reasoning. Do not add a generic resource list or assume watching proves understanding.
 
-When this is the course's first topic — `current.topic_id` is the first topic of
-the first chapter — write the overview lesson. It introduces the whole subject:
-the field and its question, the map of the route, the vocabulary the later
-topics use, one worked taste of the central idea, and a light check that the
-learner can place the idea. Use at least two teaching forms, as every ready
-lesson does. Do not open with a prerequisite drill, a narrow technique, or an
-assessment of material the learner has not met; defer depth to the topics that
-follow. The review must confirm this before publication.
-
 `depth` and `length` were agreed during course design. Use them to decide how
 far to develop the reasoning and each representation. A survey needs a
 carefully chosen central case; working depth needs application under changed
@@ -75,13 +66,17 @@ Duration alone neither requires more media nor limits a useful combination.
 
 ## First lesson of a course
 
-The first lesson of a course opens with a broad overview of the topic area the
-course addresses — the shape of the field, its key vocabulary, and how the
-upcoming topics connect — before developing the current topic in depth. The
-overview orients the learner to the whole; it is not a substitute for the
-current topic's own explanation, practice, or checks. Keep the overview
-proportionate to the course goal and depth, and return to the current topic's
-own contract once the map is in place.
+The first lesson of a course is a breadth-first, top-down overview of the whole
+subject, sized to the agreed depth and duration: the field and the question the
+course answers, the shape of the route, the vocabulary the later topics use, one
+worked taste of the central idea, and a light check that the learner can place
+the idea. Use at least two teaching forms, as every ready lesson does.
+
+The overview is a learning objective in its own right, not a bare map: it needs
+its own explanation, practice, and check. It is not a prerequisite drill, not a
+narrow first technique, and not an assessment of material the learner has not
+met. Develop the first specialization in the topics that follow, not inside this
+lesson. The review must confirm this before publication.
 
 ## Decide each representation
 

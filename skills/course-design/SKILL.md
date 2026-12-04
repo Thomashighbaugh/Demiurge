@@ -64,19 +64,23 @@ need not prescribe media before the lesson's reasoning is developed.
 ## Open with the overview
 
 The first topic of the first chapter is always a broad overview of the course
-subject, and it assumes no earlier topic. It states the field and the question
-the course answers, maps the route, introduces the core vocabulary later topics
-rely on, works one taste of the central idea, and names the capability the
-learner will have at the end. It names the prerequisites the route will supply
-rather than teaching them.
+subject, and it assumes no earlier topic. It is a breadth-first, top-down survey
+of the subject, sized to the agreed depth and duration: a learning objective in
+its own right and the rational starting place. It states the field and the
+question the course answers, maps the route, introduces the core vocabulary
+later topics rely on, works one taste of the central idea, and names the
+capability the learner will have at the end. It names the prerequisites the
+route will supply rather than teaching them.
 
-The overview is not a prerequisite drill and not a narrow first technique. If
-the material you researched begins inside a specialization, insert the overview
-as the first topic and make the specialization the second. Only the current
-topic is developed fully; later topics can stay `provisional`.
+The overview is not a prerequisite drill, not a narrow first technique, and not
+a bare table of contents. If the material you researched begins inside a
+specialization, insert the overview as the first topic and make the
+specialization the second. Only the current topic is developed fully; later
+topics can stay `provisional`.
 
 Record it as the first topic of the first chapter, with an id that matches the
-subject's own vocabulary (`overview`, `orientation`, or `foundations`).
+subject's own vocabulary (`overview`, `orientation`, or `foundations`). Lesson
+design develops it with its own explanation, practice, and check.
 
 ## Validate and enroll
 
@@ -108,12 +112,6 @@ using the context loader, switch to lesson authoring explicitly:
 python3 skills/learning-orchestrator/scripts/assemble_context.py --subject <subject> \
   --learner <learner> --course-id <course-id> --mode lesson
 ```
-
-When the course calls for it, the first topic of the plan is a
-breadth-first, top-down survey of the subject: a learning objective in its
-own right and the rational starting place. Size it to the agreed depth.
-Lesson design develops it like any other topic (see lesson-design, "First
-lesson of a course").
 
 Lesson design must develop and review the explanation before publishing a
 ready lesson. Do not turn topic outcomes or representation purposes into short
