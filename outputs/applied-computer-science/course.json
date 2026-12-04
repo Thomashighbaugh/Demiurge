@@ -1,0 +1,2209 @@
+{
+ "schema_version": 2,
+ "id": "applied-computer-science",
+ "title": "Applied Computer Science",
+ "goal": "Build, analyze, and explain working implementations across the core areas of computer science (data structures, algorithms, languages, systems, networks, databases), ending each area in a portfolio-grade project whose cost and failure behavior are justified by invariants and measurement.",
+ "vision": "A portfolio of small, well-tested systems whose complexity and failure modes you can defend with an argument, not just a passing run.",
+ "depth": "working",
+ "length": "At least 6 months and open-ended; each chapter ends in a portfolio project, and deeper mastery is a natural extension.",
+ "revision": 5,
+ "revision_notes": [
+  {
+   "revision": 1,
+   "date": "2026-12-02",
+   "reason": "Initial plan. The learner asked for a survey that goes deep in each area and is applied independently in portfolio projects, with open-ended time, so the depth is recorded as working with a survey-wide chapter list. Chapters 1-2 are developed in detail; later chapters stay provisional until source sections are opened."
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-02",
+   "reason": "Extended the route from 2 to 10 chapters for the stated goal of 6+ months, survey plus working depth, with a portfolio project in each area. Chapters 3-10 are provisional because only schedule or contents pages of their sources were opened. The linked video-course list is used as a catalogue of lecture notes, readings, labs and problem sets, so no lecture has to be watched; one verified clip can be added in a lesson where it helps. Estimated total is about 94 hours."
+  },
+  {
+   "revision": 3,
+   "date": "2026-12-02",
+   "reason": "Corrected the 6.5840 source note, which had asserted that the learner has never used Go. That was not observed evidence, so it now reads as unverified experience."
+  },
+  {
+   "revision": 4,
+   "date": "2026-12-02",
+   "reason": "Registered the two exercises the first lesson uses in the topic exercise_ids, as lesson validation requires."
+  },
+  {
+   "revision": 5,
+   "date": "2026-12-03",
+   "reason": "Reviewed seven open curricula (OSSU, Developer-Y, MY-COMPUTER-SCIENCE-CURRICULUM, Free-Computer-Science-University, Awesome CS Courses, kirillbobyrev, relatedrepos) and added the three areas every one of them treats as core and this route lacked: discrete math and proof (OSSU Core math, 6.042J), machine and assembly (OSSU Core systems, Nand to Tetris, the Karachi year 1 'Computer Organization and Assembly Language'), and engineering practice (OSSU CS Tools and Core programming, The Missing Semester, the Free-CS-University ordering). Languages and Interpreters moved after Databases so theory and parsing share a chapter boundary; systems now builds on the machine chapter. Ethics, calculus and the elective areas of Awesome CS Courses were left out: they do not serve the applied/portfolio goal. Total is now about 128 hours."
+  }
+ ],
+ "starting_evidence": [],
+ "assumptions": [
+  "Self-reported, not yet demonstrated: working experience with JavaScript, Python, Linux, and Nix.",
+  "Unverified: comfort reading C, writing proofs by induction, and reading research papers.",
+  "Projects use Python or JavaScript unless a topic needs C, Go (distributed-systems lab) or Rust. Runtimes checked 2026-12-02: Python 3.14.10, Node 24.22.3, gcc 16.2.0, Go 1.27.4, Rust 1.94.1.",
+  "Unverified: Go and Rust experience, and fluency in linear algebra and calculus, which the machine-learning chapter needs.",
+  "Hours per week were not given. Topic minutes assume roughly 4 to 5 hours per week over 6 months; the route continues beyond that."
+ ],
+ "sources": {
+  "mit-6006": {
+   "title": "MIT 6.006 Introduction to Algorithms (Spring 2020)",
+   "type": "course-site",
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+   "checked_on": "2026-12-02",
+   "sections": [
+    "Course calendar: weeks 1-14, lectures 1-21, recitations 1-20, problem sets 0-8, quizzes 1-3"
+   ],
+   "verification_notes": "Opened the course home and the full calendar page; lecture titles, order, recitations and problem sets verified. Lecture notes, recitation handouts and problem sets were not opened, so lesson design must inspect the exact item before relying on it."
+  },
+  "python-tutorial": {
+   "title": "The Python Tutorial, 5. Data Structures",
+   "type": "official-docs",
+   "url": "https://docs.python.org/3/tutorial/datastructures.html",
+   "checked_on": "2026-12-02",
+   "sections": [
+    "5.1 More on Lists (list method signatures)"
+   ],
+   "verification_notes": "Opened the start of the chapter only; the page header reported documentation version 3.15.2. Copy semantics and the copy module were not opened; check them against the interpreter installed in the Nix environment."
+  },
+  "crafting-interpreters": {
+   "title": "Crafting Interpreters",
+   "type": "book",
+   "url": "https://craftinginterpreters.com/contents.html",
+   "checked_on": "2026-12-02",
+   "sections": [
+    "Table of contents, parts I-III",
+    "Chapter 4 Scanning, opening and 4.1 The Interpreter Framework"
+   ],
+   "verification_notes": "Contents and the start of chapter 4 were read. Code is Java in part II, so the project needs a port to Python or JavaScript. Chapters 5-12 were not opened."
+  },
+  "ostep": {
+   "title": "Operating Systems: Three Easy Pieces",
+   "type": "book",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "checked_on": "2026-12-02",
+   "sections": [
+    "Chapter list: virtualization, concurrency, persistence, security"
+   ],
+   "verification_notes": "Opened the book home page and its chapter list. No chapter PDF has been opened yet."
+  },
+  "beej-bgnet": {
+   "title": "Beej's Guide to Network Programming",
+   "type": "tutorial",
+   "url": "https://beej.us/guide/bgnet/html/",
+   "checked_on": "2026-12-02",
+   "sections": [
+    "1 Intro: 1.1 Audience, 1.2 Platform and Compiler"
+   ],
+   "verification_notes": "Opened the introduction only. It is a C and Linux sockets tutorial for beginners in socket programming. The learner's C level is unverified, and later chapters were not opened."
+  },
+  "cmu-15445": {
+   "title": "CMU 15-445/645 Database Systems (Fall 2024)",
+   "type": "course-site",
+   "url": "https://15445.courses.cs.cmu.edu/fall2024/schedule.html",
+   "checked_on": "2026-12-02",
+   "sections": [
+    "Schedule: lectures 00-25 with readings and project list"
+   ],
+   "verification_notes": "Opened the full schedule of this archived offering. Slides, notes, and videos were not opened."
+  },
+  "mit-6s081": {
+   "title": "MIT 6.S081 Operating System Engineering (Fall 2020)",
+   "type": "course-site",
+   "url": "https://pdos.csail.mit.edu/6.828/2020/schedule.html",
+   "checked_on": "2026-12-02",
+   "sections": [
+    "Schedule: lectures 1-3 rows and the lab list (utilities, system calls, page tables, traps, lazy allocation, copy-on-write, multithreading, locks, file system, mmap, network driver)"
+   ],
+   "verification_notes": "Opened the schedule page. Lecture notes, the xv6 book and lab pages were not opened. Labs use C on xv6 under an emulator."
+  },
+  "mit-6824": {
+   "title": "MIT 6.5840 Distributed Systems (Spring 2026)",
+   "type": "course-site",
+   "url": "https://pdos.csail.mit.edu/6.824/schedule.html",
+   "checked_on": "2026-12-02",
+   "sections": [
+    "Schedule: lectures 1-8 (MapReduce, RPC and threads, GFS, Paxos, Raft, linearizability) and labs 1-3 (MapReduce, key-value server, Raft)"
+   ],
+   "verification_notes": "Opened the schedule page. Lecture notes, papers and lab pages were not opened. Labs are in Go; the learner's Go experience is unverified."
+  },
+  "mit-18404": {
+   "title": "MIT 18.404J Theory of Computation (Fall 2020)",
+   "type": "course-site",
+   "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/pages/lecture-notes/",
+   "checked_on": "2026-12-02",
+   "sections": [
+    "Lecture index, lectures 1-10: finite automata, nondeterminism, pumping lemmas, pushdown automata, Turing machines, decidability, undecidability, reducibility, computation history method"
+   ],
+   "verification_notes": "Opened the lecture-notes index only. The PDFs were not opened."
+  },
+  "cs161-fa23": {
+   "title": "UC Berkeley CS 161 Computer Security (Fall 2023)",
+   "type": "course-site",
+   "url": "https://fa23.cs161.org/",
+   "checked_on": "2026-12-02",
+   "sections": [
+    "Calendar, weeks 1-3: security principles, x86 assembly and call stack, memory safety vulnerabilities, with textbook chapters 1-3 linked"
+   ],
+   "verification_notes": "Opened the calendar page of an archived offering. Textbook chapters and project pages were not opened. Exercises run only against toy programs the learner owns."
+  },
+  "mit-6042j": {
+   "title": "MIT 6.042J Mathematics for Computer Science (Fall 2010)",
+   "type": "course-site",
+   "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+   "checked_on": "2026-12-03",
+   "sections": [
+    "Course home: description, instructors, level",
+    "Calendar, lectures 1-25: proofs, induction, strong induction, number theory, graph theory, relations, sums, asymptotics, divide-and-conquer recurrences, counting rules, probability, expectation, random walks"
+   ],
+   "verification_notes": "Opened the course home and the calendar page. Lecture notes, problem sets and exams were not opened."
+  },
+  "nand2tetris": {
+   "title": "Nand to Tetris: Building a Modern Computer from First Principles",
+   "type": "course-site",
+   "url": "https://www.nand2tetris.org/course",
+   "checked_on": "2026-12-03",
+   "sections": [
+    "Projects page, all 12 projects: Boolean logic, Boolean arithmetic, memory, machine language, computer architecture, assembler; then VM stack arithmetic, VM program control, high-level language, compiler I-II, OS"
+   ],
+   "verification_notes": "Opened the projects page. Project guidelines, lecture slides and the book chapters were not opened."
+  },
+  "missing-semester": {
+   "title": "The Missing Semester of Your CS Education",
+   "type": "course-site",
+   "url": "https://missing.csail.mit.edu/",
+   "checked_on": "2026-12-03",
+   "sections": [
+    "Syllabus 2026: course shell, command-line environment, development environment and tools, debugging and profiling, version control and git, and later lectures"
+   ],
+   "verification_notes": "Opened the home page and syllabus list. Individual lecture pages and exercises were not opened."
+  },
+  "pro-git": {
+   "title": "Pro Git, 2nd edition",
+   "type": "book",
+   "url": "https://git-scm.com/book/en/v2",
+   "checked_on": "2026-12-03",
+   "sections": [
+    "Table of contents, chapters 1-2: about version control, Git basics, recording changes, viewing history, undoing things"
+   ],
+   "verification_notes": "Opened the book contents page only. No chapter was read in full."
+  },
+  "ossu-cs": {
+   "title": "Open Source Society University: Computer Science",
+   "type": "curriculum",
+   "url": "https://github.com/ossu/computer-science",
+   "checked_on": "2026-12-03",
+   "sections": [
+    "README curriculum: Intro CS; Core CS (programming, math, CS tools, systems, theory, security, applications, ethics); Advanced CS; Final project"
+   ],
+   "verification_notes": "Read the full curriculum outline. Course pages were not opened."
+  },
+  "cs-video-courses": {
+   "title": "Computer Science courses with video lectures",
+   "type": "curriculum",
+   "url": "https://github.com/Developer-Y/cs-video-courses",
+   "checked_on": "2026-12-03",
+   "sections": [
+    "README section list and course entries for every area used by this course"
+   ],
+   "verification_notes": "Read the section list and the entries for algorithms, systems, databases, networks, theory, security and architecture."
+  },
+  "my-cs-curriculum": {
+   "title": "MY-COMPUTER-SCIENCE-CURRICULUM (Open Bachelors in Computer Science)",
+   "type": "curriculum",
+   "url": "https://github.com/farhankarim/MY-COMPUTER-SCIENCE-CURRICULUM",
+   "checked_on": "2026-12-03",
+   "sections": [
+    "README years 1-3: the semester-by-semester course list"
+   ],
+   "verification_notes": "Read the year structure and course names; the linked courses were not opened."
+  },
+  "free-cs-university": {
+   "title": "Free-Computer-Science-University",
+   "type": "curriculum",
+   "url": "https://github.com/iteachmachines/Free-Computer-Science-University",
+   "checked_on": "2026-12-03",
+   "sections": [
+    "README ordering: intro, a language, a scripting language, mathematical thinking, algorithms, competitive programming, networking, OS, web, mobile, data science, security, working in a large codebase"
+   ],
+   "verification_notes": "Read the ordering and its headings; the linked courses were not opened."
+  },
+  "awesome-courses": {
+   "title": "Awesome CS Courses",
+   "type": "curriculum",
+   "url": "https://github.com/prakhar1989/awesome-courses",
+   "checked_on": "2026-12-03",
+   "sections": [
+    "README: a single-page catalogue of university courses"
+   ],
+   "verification_notes": "Opened the README. It is a course-level catalogue, not a sequence; no course pages were opened."
+  },
+  "cs-resources": {
+   "title": "Computer Science Resources (kirillbobyrev)",
+   "type": "curriculum",
+   "url": "https://github.com/kirillbobyrev/computer-science-resources",
+   "checked_on": "2026-12-03",
+   "sections": [
+    "README sections: algorithms and data structures, distributed systems, databases, programming languages, systems programming and networking"
+   ],
+   "verification_notes": "Read the section headings and sampled entries; no linked resource was opened."
+  },
+  "related-repos": {
+   "title": "relatedrepos: repositories related to MY-COMPUTER-SCIENCE-CURRICULUM",
+   "type": "reference",
+   "url": "https://relatedrepos.com/gh/farhankarim/MY-COMPUTER-SCIENCE-CURRICULUM",
+   "checked_on": "2026-12-03",
+   "sections": [
+    "Landing page listing related repositories"
+   ],
+   "verification_notes": "Opened the listing page. It duplicates the farhankarim curriculum as a starting point for related repositories."
+  }
+ },
+ "chapters": [
+  {
+   "id": "state-and-contracts",
+   "title": "State and Contracts",
+   "state": "current",
+   "topics": [
+    {
+     "id": "state-and-aliasing",
+     "title": "Traced State and Aliasing",
+     "state": "current",
+     "outcome": "Predict the effect of each line of a Python and a JavaScript snippet that aliases, mutates, and rebinds nested lists, and state the contract (inputs, outputs, mutations, failures) of a function that uses them.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.state-tracing",
+      "cs.aliasing-copying",
+      "cs.function-contracts"
+     ],
+     "prerequisites": [],
+     "minutes": 90,
+     "resource_ids": [
+      "python-tutorial"
+     ],
+     "exercise_ids": [
+      "trace-tag-all",
+      "repair-tag-contract"
+     ],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Given a function that takes a nested list and returns a modified copy, predict the output of a trace, find an input that breaks its stated contract, and write the repaired contract.",
+      "success_criteria": [
+       "Predicts which names share an object after each line.",
+       "Distinguishes mutation from rebinding in Python and JavaScript.",
+       "States inputs, outputs, mutations, and failure cases, including the empty input."
+      ],
+      "criteria": [
+       {
+        "id": "predict-sharing",
+        "description": "Predicts which names share an object after each line.",
+        "concepts": [
+         "cs.aliasing-copying"
+        ]
+       },
+       {
+        "id": "mutation-vs-rebinding",
+        "description": "Distinguishes mutation from rebinding in Python and JavaScript.",
+        "concepts": [
+         "cs.state-tracing"
+        ]
+       },
+       {
+        "id": "state-contract",
+        "description": "States inputs, outputs, mutations, and failure cases, including the empty input.",
+        "concepts": [
+         "cs.function-contracts"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "recursion-and-termination",
+     "title": "Recursion and Termination",
+     "state": "planned",
+     "outcome": "Write a recursive function with an explicit stopping case and a decreasing measure, argue that it terminates on its stated domain, and rewrite it with an explicit stack.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.recursion-termination",
+      "cs.explicit-stack"
+     ],
+     "prerequisites": [
+      "state-and-aliasing"
+     ],
+     "minutes": 90,
+     "resource_ids": [],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Write a recursive function over a nonnegative integer or a list, name its stopping case and decreasing measure, then rewrite it with an explicit stack and compare behavior on the empty input.",
+      "success_criteria": [
+       "Names a stopping case and a measure that strictly decreases on every call.",
+       "Produces an equivalent explicit-stack version and checks it on empty and singleton inputs."
+      ],
+      "criteria": [
+       {
+        "id": "termination-argument",
+        "description": "Names a stopping case and a measure that strictly decreases on every call."
+       },
+       {
+        "id": "explicit-stack",
+        "description": "Produces an equivalent explicit-stack version and checks it on empty and singleton inputs."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-contract-harness",
+     "title": "Project: Contract Harness",
+     "state": "planned",
+     "outcome": "Build a small property-checking harness that tests a function against empty, singleton, duplicate, and malformed inputs and reports a minimal failing input.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.property-testing",
+      "cs.counterexample-reduction"
+     ],
+     "prerequisites": [
+      "state-and-aliasing",
+      "recursion-and-termination"
+     ],
+     "minutes": 180,
+     "resource_ids": [],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit a harness that finds and reports a minimal failing input for a deliberately broken function and passes a correct one, with a README stating the contract it checks.",
+      "success_criteria": [
+       "Generates empty, singleton, duplicate, and malformed inputs from the stated contract.",
+       "Reduces a failing input to a smaller one and explains why that input is sufficient."
+      ],
+      "criteria": [
+       {
+        "id": "boundary-generators",
+        "description": "Generates empty, singleton, duplicate, and malformed inputs from the stated contract."
+       },
+       {
+        "id": "minimal-counterexample",
+        "description": "Reduces a failing input to a smaller one and explains why that input is sufficient."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "proof-counting-and-cost",
+   "title": "Proof, Counting, and Cost",
+   "state": "provisional",
+   "topics": [
+    {
+     "id": "induction-and-invariants",
+     "title": "Induction and Invariants",
+     "state": "provisional",
+     "outcome": "Prove a loop invariant and an inductive claim, and use the invariant to justify why an algorithm returns the right answer.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [
+      "math"
+     ],
+     "supporting_teachers": [
+      "math"
+     ],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md",
+      "skills/subject/subjects/math.md"
+     ],
+     "concepts": [
+      "cs.induction",
+      "cs.loop-invariant"
+     ],
+     "prerequisites": [
+      "recursion-and-termination"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "mit-6042j"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Prove that binary search's remaining interval contains the target whenever it was present, and that each step shrinks the interval.",
+      "success_criteria": [
+       "States the invariant as a claim about the variables at the top of each iteration.",
+       "Shows the invariant holds initially and is preserved, and that termination yields the answer."
+      ],
+      "criteria": [
+       {
+        "id": "invariant-stated",
+        "description": "States the invariant as a claim about the variables at the top of each iteration."
+       },
+       {
+        "id": "proof-both-directions",
+        "description": "Shows the invariant holds initially and is preserved, and that termination yields the answer."
+       }
+      ]
+     }
+    },
+    {
+     "id": "recurrences-and-asymptotics",
+     "title": "Recurrences and Asymptotics",
+     "state": "provisional",
+     "outcome": "Set up the recurrence for a divide-and-conquer algorithm, solve it, and separate a proven bound from a measured timing curve.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [
+      "math"
+     ],
+     "supporting_teachers": [
+      "math"
+     ],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md",
+      "skills/subject/subjects/math.md"
+     ],
+     "concepts": [
+      "cs.recurrence-solution",
+      "cs.asymptotics"
+     ],
+     "prerequisites": [
+      "induction-and-invariants"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "mit-6042j",
+      "mit-6006"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Derive the recurrence for merge sort, solve it, and say what a timing curve on one machine cannot establish.",
+      "success_criteria": [
+       "Derives the recurrence by counting the work at each level.",
+       "Distinguishes the solved bound from what measurements can and cannot show."
+      ],
+      "criteria": [
+       {
+        "id": "recurrence-derived",
+        "description": "Derives the recurrence by counting the work at each level."
+       },
+       {
+        "id": "bound-vs-measurement",
+        "description": "Distinguishes the solved bound from what measurements can and cannot show."
+       }
+      ]
+     }
+    },
+    {
+     "id": "counting-and-probability",
+     "title": "Counting and Probability",
+     "state": "provisional",
+     "outcome": "Count outcomes for a hashing scenario and compute the expected number of probes under explicitly stated assumptions.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [
+      "math"
+     ],
+     "supporting_teachers": [
+      "math"
+     ],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md",
+      "skills/subject/subjects/math.md"
+     ],
+     "concepts": [
+      "cs.counting",
+      "cs.expected-value"
+     ],
+     "prerequisites": [
+      "induction-and-invariants"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "mit-6042j"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Compute the expected number of probes for an unsuccessful lookup in a table with load factor 0.75, stating each assumption.",
+      "success_criteria": [
+       "Counts the outcomes without double counting.",
+       "States the independence and uniformity assumptions the expectation needs."
+      ],
+      "criteria": [
+       {
+        "id": "counts-outcomes",
+        "description": "Counts the outcomes without double counting."
+       },
+       {
+        "id": "expectation-assumptions",
+        "description": "States the independence and uniformity assumptions the expectation needs."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-cost-model",
+     "title": "Project: Cost Model Notebook",
+     "state": "provisional",
+     "outcome": "Build a notebook that predicts the cost of three implementations from recurrences and counts, checks the predictions against measurements, and explains every mismatch.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [
+      "math"
+     ],
+     "supporting_teachers": [
+      "math"
+     ],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md",
+      "skills/subject/subjects/math.md"
+     ],
+     "concepts": [
+      "cs.cost-model",
+      "cs.measurement"
+     ],
+     "prerequisites": [
+      "recurrences-and-asymptotics",
+      "counting-and-probability"
+     ],
+     "minutes": 240,
+     "resource_ids": [
+      "mit-6042j",
+      "mit-6006"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit a notebook with three predictions, three measurement plots, and a written explanation of each mismatch.",
+      "success_criteria": [
+       "Derives each prediction from a recurrence or a count rather than from a guess.",
+       "Explains each mismatch from cache, constant factors, or the input distribution, not by restating the plot."
+      ],
+      "criteria": [
+       {
+        "id": "prediction-from-model",
+        "description": "Derives each prediction from a recurrence or a count rather than from a guess."
+       },
+       {
+        "id": "mismatch-explained",
+        "description": "Explains each mismatch from cache, constant factors, or the input distribution, not by restating the plot."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "data-structures-and-cost",
+   "title": "Data Structures and Cost",
+   "state": "planned",
+   "topics": [
+    {
+     "id": "arrays-and-amortized-cost",
+     "title": "Arrays and Amortized Cost",
+     "state": "planned",
+     "outcome": "Implement a dynamic array, count element copies over n appends, and argue why geometric growth gives constant amortized append while a single append can still cost O(n).",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.dynamic-array",
+      "cs.amortized-cost"
+     ],
+     "prerequisites": [
+      "state-and-aliasing"
+     ],
+     "minutes": 90,
+     "resource_ids": [
+      "mit-6006"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Implement a dynamic array with a growth policy, count element copies for n appends, and explain why a constant-factor growth gives constant amortized cost while a fixed-increment growth does not.",
+      "success_criteria": [
+       "Derives the amortized cost of append under doubling from counted copies.",
+       "Shows how a fixed-increment policy changes the total cost."
+      ],
+      "criteria": [
+       {
+        "id": "amortized-argument",
+        "description": "Derives the amortized cost of append under doubling from counted copies."
+       },
+       {
+        "id": "growth-policy-contrast",
+        "description": "Shows how a fixed-increment policy changes the total cost."
+       }
+      ]
+     }
+    },
+    {
+     "id": "hash-tables",
+     "title": "Hash Tables",
+     "state": "planned",
+     "outcome": "Implement a hash table, state its load-factor invariant, and construct keys that force the worst case to separate expected cost from worst-case cost.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.hash-table",
+      "cs.load-factor"
+     ],
+     "prerequisites": [
+      "arrays-and-amortized-cost"
+     ],
+     "minutes": 120,
+     "resource_ids": [
+      "mit-6006"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Implement a hash table, state its load-factor invariant, then construct keys that force the worst case and measure the difference.",
+      "success_criteria": [
+       "States and maintains a load-factor invariant across insert and resize.",
+       "Separates expected cost under a hashing assumption from the worst case on adversarial keys."
+      ],
+      "criteria": [
+       {
+        "id": "table-invariant",
+        "description": "States and maintains a load-factor invariant across insert and resize."
+       },
+       {
+        "id": "worst-vs-expected",
+        "description": "Separates expected cost under a hashing assumption from the worst case on adversarial keys."
+       }
+      ]
+     }
+    },
+    {
+     "id": "trees-and-heaps",
+     "title": "Balanced Trees and Heaps",
+     "state": "planned",
+     "outcome": "Implement an AVL tree and a binary heap, state the invariant each operation preserves, and show an insertion order that degrades an unbalanced tree.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.balanced-tree",
+      "cs.binary-heap"
+     ],
+     "prerequisites": [
+      "arrays-and-amortized-cost"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "mit-6006"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Implement an AVL tree and a binary heap, then show a sorted insertion order that breaks an unbalanced tree but not yours.",
+      "success_criteria": [
+       "States the height-balance and heap-order invariants and shows each operation preserves them.",
+       "Explains why sorted insertion degrades an unbalanced tree to linear height."
+      ],
+      "criteria": [
+       {
+        "id": "tree-invariants",
+        "description": "States the height-balance and heap-order invariants and shows each operation preserves them."
+       },
+       {
+        "id": "degenerate-case",
+        "description": "Explains why sorted insertion degrades an unbalanced tree to linear height."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-ordered-store",
+     "title": "Project: Ordered Store",
+     "state": "planned",
+     "outcome": "Build an ordered key-value store, tabulate the cost of each operation with its assumption, and benchmark it without inferring complexity from the timing curve.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.ordered-map",
+      "cs.cost-model-benchmark"
+     ],
+     "prerequisites": [
+      "hash-tables",
+      "trees-and-heaps"
+     ],
+     "minutes": 240,
+     "resource_ids": [
+      "mit-6006"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit an ordered key-value store with tests, a written cost table per operation, and benchmarks that compare measured growth to the predicted bound.",
+      "success_criteria": [
+       "Gives the cost of each operation with the structure and assumption that produce it.",
+       "Treats a benchmark as evidence about one run and does not infer complexity from the timing curve alone."
+      ],
+      "criteria": [
+       {
+        "id": "cost-table",
+        "description": "Gives the cost of each operation with the structure and assumption that produce it."
+       },
+       {
+        "id": "measurement-vs-bound",
+        "description": "Treats a benchmark as evidence about one run and does not infer complexity from the timing curve alone."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "graphs-and-dynamic-programming",
+   "title": "Graphs and Dynamic Programming",
+   "state": "provisional",
+   "topics": [
+    {
+     "id": "graph-search-and-shortest-paths",
+     "title": "Graph Search and Shortest Paths",
+     "state": "provisional",
+     "outcome": "Run BFS, DFS, Dijkstra and Bellman-Ford on small graphs, state the invariant each relies on, and say when a negative edge breaks it.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.graph-search",
+      "cs.shortest-paths"
+     ],
+     "prerequisites": [
+      "trees-and-heaps"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "mit-6006"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Implement Dijkstra with a binary heap, state its invariant, and give a graph with a negative edge on which it returns a wrong answer.",
+      "success_criteria": [
+       "States why a finalized node holds its true shortest distance and where nonnegative weights are needed.",
+       "Builds a negative-edge graph where Dijkstra fails and shows Bellman-Ford handles it."
+      ],
+      "criteria": [
+       {
+        "id": "finalized-invariant",
+        "description": "States why a finalized node holds its true shortest distance and where nonnegative weights are needed."
+       },
+       {
+        "id": "negative-edge-counterexample",
+        "description": "Builds a negative-edge graph where Dijkstra fails and shows Bellman-Ford handles it."
+       }
+      ]
+     }
+    },
+    {
+     "id": "dynamic-programming",
+     "title": "Dynamic Programming",
+     "state": "provisional",
+     "outcome": "Turn a problem into subproblems with a recurrence, memoize it, and bound its cost by counting subproblems.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.recurrence",
+      "cs.memoization"
+     ],
+     "prerequisites": [
+      "graph-search-and-shortest-paths"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "mit-6006"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Write the recurrence for edit distance, justify that its cases are exhaustive and disjoint, implement it with memoization, and bound its cost.",
+      "success_criteria": [
+       "Justifies the recurrence from exhaustive, disjoint cases.",
+       "Bounds the cost by the number of subproblems times the work per subproblem."
+      ],
+      "criteria": [
+       {
+        "id": "justify-recurrence",
+        "description": "Justifies the recurrence from exhaustive, disjoint cases."
+       },
+       {
+        "id": "cost-from-subproblems",
+        "description": "Bounds the cost by the number of subproblems times the work per subproblem."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-route-planner",
+     "title": "Project: Route Planner",
+     "state": "provisional",
+     "outcome": "Build a route planner over a public street-network extract and compare measured run time with the predicted cost bound.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.route-planner",
+      "cs.cost-vs-measurement"
+     ],
+     "prerequisites": [
+      "graph-search-and-shortest-paths",
+      "dynamic-programming"
+     ],
+     "minutes": 300,
+     "resource_ids": [
+      "mit-6006"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit a planner that returns shortest routes on a real extract, with tests for unreachable and single-node cases and a short report on cost.",
+      "success_criteria": [
+       "Tests unreachable, single-node and duplicate-edge inputs against the stated contract.",
+       "Separates the proven cost bound from measured timings and says what the timings cannot show."
+      ],
+      "criteria": [
+       {
+        "id": "boundary-cases",
+        "description": "Tests unreachable, single-node and duplicate-edge inputs against the stated contract."
+       },
+       {
+        "id": "bound-vs-measurement",
+        "description": "Separates the proven cost bound from measured timings and says what the timings cannot show."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "machine-and-assembly",
+   "title": "Machine and Assembly",
+   "state": "provisional",
+   "topics": [
+    {
+     "id": "gates-and-machine",
+     "title": "Gates to Machine",
+     "state": "provisional",
+     "outcome": "Build an adder and a small ALU from gates, then decode a tiny instruction set by hand.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.gates",
+      "cs.instruction-set"
+     ],
+     "prerequisites": [
+      "state-and-aliasing"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "nand2tetris"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Compose an adder from gates and trace one instruction through fetch, decode and execute.",
+      "success_criteria": [
+       "Builds the adder from the stated gates and checks every input combination.",
+       "Traces one instruction field by field into its effect on registers and memory."
+      ],
+      "criteria": [
+       {
+        "id": "adder-from-gates",
+        "description": "Builds the adder from the stated gates and checks every input combination."
+       },
+       {
+        "id": "decode-trace",
+        "description": "Traces one instruction field by field into its effect on registers and memory."
+       }
+      ]
+     }
+    },
+    {
+     "id": "assembly-and-stack",
+     "title": "Assembly and the Call Stack",
+     "state": "provisional",
+     "outcome": "Read and write a small assembly routine, and trace its registers, stack frame and return address.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.assembly",
+      "cs.call-stack"
+     ],
+     "prerequisites": [
+      "gates-and-machine"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "nand2tetris"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Write a routine that calls a second one and trace the stack from entry to return, naming each slot.",
+      "success_criteria": [
+       "Names each stack slot and the value it holds at each step.",
+       "Explains how control returns and what happens if the return address is overwritten."
+      ],
+      "criteria": [
+       {
+        "id": "frame-trace",
+        "description": "Names each stack slot and the value it holds at each step."
+       },
+       {
+        "id": "return-address",
+        "description": "Explains how control returns and what happens if the return address is overwritten."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-tiny-vm",
+     "title": "Project: Tiny VM",
+     "state": "provisional",
+     "outcome": "Implement a virtual machine that runs a small bytecode with stack arithmetic, branches and function calls, and test it against hand-computed traces.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.virtual-machine",
+      "cs.bytecode"
+     ],
+     "prerequisites": [
+      "assembly-and-stack"
+     ],
+     "minutes": 300,
+     "resource_ids": [
+      "nand2tetris"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit a VM that runs a program with a function call and a loop, with hand-computed traces for each test.",
+      "success_criteria": [
+       "States the instruction formats, stack effects and failure behaviour.",
+       "Each test's actual trace matches the hand-computed one, including the call frames."
+      ],
+      "criteria": [
+       {
+        "id": "bytecode-contract",
+        "description": "States the instruction formats, stack effects and failure behaviour."
+       },
+       {
+        "id": "trace-matches",
+        "description": "Each test's actual trace matches the hand-computed one, including the call frames."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "systems-and-concurrency",
+   "title": "Systems and Concurrency",
+   "state": "provisional",
+   "topics": [
+    {
+     "id": "processes-and-memory",
+     "title": "Processes and Virtual Memory",
+     "state": "provisional",
+     "outcome": "Follow a system call and a memory access from a program through the OS, separating virtual addresses from physical ones.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.process-model",
+      "cs.virtual-memory"
+     ],
+     "prerequisites": [
+      "arrays-and-amortized-cost",
+      "assembly-and-stack"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "ostep",
+      "mit-6s081"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Trace a fork, exec and read in a small C program and explain which boundary each step crosses.",
+      "success_criteria": [
+       "Names each boundary crossing and its input and result.",
+       "Distinguishes a virtual address from the memory that backs it."
+      ],
+      "criteria": [
+       {
+        "id": "boundary-crossings",
+        "description": "Names each boundary crossing and its input and result."
+       },
+       {
+        "id": "virtual-vs-physical",
+        "description": "Distinguishes a virtual address from the memory that backs it."
+       }
+      ]
+     }
+    },
+    {
+     "id": "concurrency-and-races",
+     "title": "Concurrency and Races",
+     "state": "provisional",
+     "outcome": "Show a lost update between two threads, repair it with a lock, and state what the lock guarantees and costs.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.race-condition",
+      "cs.locking"
+     ],
+     "prerequisites": [
+      "processes-and-memory"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "ostep",
+      "mit-6s081"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Write two read-modify-write sequences that lose an update, fix them, and check the fix by changing the interleaving.",
+      "success_criteria": [
+       "Lays two interleaved sequences side by side to show the lost update.",
+       "States what the fix guarantees and what it leaves open."
+      ],
+      "criteria": [
+       {
+        "id": "lost-update-trace",
+        "description": "Lays two interleaved sequences side by side to show the lost update."
+       },
+       {
+        "id": "fix-guarantee",
+        "description": "States what the fix guarantees and what it leaves open."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-mini-shell",
+     "title": "Project: Mini Shell",
+     "state": "provisional",
+     "outcome": "Build a Unix shell with pipes, redirection and job control, written in C or Rust.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.shell-project"
+     ],
+     "prerequisites": [
+      "processes-and-memory",
+      "concurrency-and-races"
+     ],
+     "minutes": 300,
+     "resource_ids": [
+      "ostep",
+      "mit-6s081"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit a shell that runs pipelines and handles failing commands and closed pipes.",
+      "success_criteria": [
+       "Handles failed commands, closed pipes and signals as stated.",
+       "Shows that file descriptors and child processes are released."
+      ],
+      "criteria": [
+       {
+        "id": "failure-paths",
+        "description": "Handles failed commands, closed pipes and signals as stated."
+       },
+       {
+        "id": "resource-cleanup",
+        "description": "Shows that file descriptors and child processes are released."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "networks-and-distributed-systems",
+   "title": "Networks and Distributed Systems",
+   "state": "provisional",
+   "topics": [
+    {
+     "id": "sockets-and-protocols",
+     "title": "Sockets and Protocols",
+     "state": "provisional",
+     "outcome": "Write a TCP client and server that frame messages, and explain what the client knows after a timeout.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.sockets",
+      "cs.message-framing"
+     ],
+     "prerequisites": [
+      "processes-and-memory"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "beej-bgnet"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Implement a length-prefixed request protocol and show what a client can conclude when no response arrives.",
+      "success_criteria": [
+       "States how messages are delimited and what a partial read means.",
+       "Explains what a timeout does and does not tell the client."
+      ],
+      "criteria": [
+       {
+        "id": "framing-contract",
+        "description": "States how messages are delimited and what a partial read means."
+       },
+       {
+        "id": "timeout-knowledge",
+        "description": "Explains what a timeout does and does not tell the client."
+       }
+      ]
+     }
+    },
+    {
+     "id": "failure-and-retries",
+     "title": "Failure and Safe Retries",
+     "state": "provisional",
+     "outcome": "Make a retried request safe with an idempotency key and define what the server stores for it.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.idempotency",
+      "cs.failure-model"
+     ],
+     "prerequisites": [
+      "sockets-and-protocols",
+      "concurrency-and-races"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "mit-6824"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Show a request that is applied twice by a blind retry, then add a deduplication rule and state its persistence assumption.",
+      "success_criteria": [
+       "Traces how a lost response leads to a double apply.",
+       "States what the deduplication rule needs to persist."
+      ],
+      "criteria": [
+       {
+        "id": "double-apply-trace",
+        "description": "Traces how a lost response leads to a double apply."
+       },
+       {
+        "id": "dedup-assumption",
+        "description": "States what the deduplication rule needs to persist."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-replicated-kv",
+     "title": "Project: Replicated Key-Value Store",
+     "state": "provisional",
+     "outcome": "Build a replicated key-value store in Go with safe client retries, and test it under message loss and server crashes.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.replication-project"
+     ],
+     "prerequisites": [
+      "failure-and-retries"
+     ],
+     "minutes": 360,
+     "resource_ids": [
+      "mit-6824"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit a store whose tests inject lost messages and crashes, with a note on which guarantees hold.",
+      "success_criteria": [
+       "Tests lost messages, duplicates and crashes.",
+       "States the consistency guarantee and where the tests stop supporting it."
+      ],
+      "criteria": [
+       {
+        "id": "fault-injection-tests",
+        "description": "Tests lost messages, duplicates and crashes."
+       },
+       {
+        "id": "guarantee-stated",
+        "description": "States the consistency guarantee and where the tests stop supporting it."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "databases-and-transactions",
+   "title": "Databases and Transactions",
+   "state": "provisional",
+   "topics": [
+    {
+     "id": "relational-queries",
+     "title": "Relational Queries",
+     "state": "provisional",
+     "outcome": "Derive a join result from keys and rows, predict row multiplicity, and write the SQL.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.relational-model",
+      "cs.joins"
+     ],
+     "prerequisites": [
+      "hash-tables"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "cmu-15445"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Given two tables with a duplicate key, predict a join result row by row and write the query for distinct customers.",
+      "success_criteria": [
+       "Predicts how many result rows a join yields and why.",
+       "Explains the difference between inner and outer joins on a missing match."
+      ],
+      "criteria": [
+       {
+        "id": "row-multiplicity",
+        "description": "Predicts how many result rows a join yields and why."
+       },
+       {
+        "id": "inner-vs-outer",
+        "description": "Explains the difference between inner and outer joins on a missing match."
+       }
+      ]
+     }
+    },
+    {
+     "id": "indexes-and-transactions",
+     "title": "Indexes and Transactions",
+     "state": "provisional",
+     "outcome": "Explain what an ordered index changes and what atomicity, isolation and durability each guarantee.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.indexes",
+      "cs.transactions"
+     ],
+     "prerequisites": [
+      "relational-queries",
+      "trees-and-heaps",
+      "concurrency-and-races"
+     ],
+     "minutes": 180,
+     "resource_ids": [
+      "cmu-15445"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Trace a two-step transfer read by a competing transaction and say what the chosen isolation level permits.",
+      "success_criteria": [
+       "Separates atomicity, isolation and durability by the question each answers.",
+       "States what the chosen isolation level permits in the trace."
+      ],
+      "criteria": [
+       {
+        "id": "acid-separation",
+        "description": "Separates atomicity, isolation and durability by the question each answers."
+       },
+       {
+        "id": "isolation-permits",
+        "description": "States what the chosen isolation level permits in the trace."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-mini-database",
+     "title": "Project: Mini Storage Engine",
+     "state": "provisional",
+     "outcome": "Build a small storage engine with an ordered index and a write-ahead log, and test crash recovery.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.storage-engine-project"
+     ],
+     "prerequisites": [
+      "indexes-and-transactions",
+      "project-ordered-store"
+     ],
+     "minutes": 360,
+     "resource_ids": [
+      "cmu-15445"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit an engine that recovers a consistent state after a crash injected between log write and data write.",
+      "success_criteria": [
+       "Injects a crash between log and data writes and checks the recovered state.",
+       "Explains why the log record must reach storage before the data change."
+      ],
+      "criteria": [
+       {
+        "id": "recovery-test",
+        "description": "Injects a crash between log and data writes and checks the recovered state."
+       },
+       {
+        "id": "log-before-data",
+        "description": "Explains why the log record must reach storage before the data change."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "engineering-practice",
+   "title": "Engineering Practice",
+   "state": "provisional",
+   "topics": [
+    {
+     "id": "version-control-and-review",
+     "title": "Version Control and Review",
+     "state": "provisional",
+     "outcome": "Turn a messy working tree into a reviewable sequence of small commits, and review a change against its stated intent.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.version-control",
+      "cs.code-review"
+     ],
+     "prerequisites": [
+      "project-contract-harness"
+     ],
+     "minutes": 90,
+     "resource_ids": [
+      "missing-semester",
+      "pro-git"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Split a mixed change into three commits that each build and pass, and review a diff against the intent it claims.",
+      "success_criteria": [
+       "Each commit builds and does one thing, with a message that states the change.",
+       "Reviews the diff against the stated intent and names what the diff does not do."
+      ],
+      "criteria": [
+       {
+        "id": "atomic-history",
+        "description": "Each commit builds and does one thing, with a message that states the change."
+       },
+       {
+        "id": "review-against-intent",
+        "description": "Reviews the diff against the stated intent and names what the diff does not do."
+       }
+      ]
+     }
+    },
+    {
+     "id": "testing-strategy",
+     "title": "Testing Strategy",
+     "state": "provisional",
+     "outcome": "Choose unit, property and integration tests for a stated contract, and say what coverage does not establish.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.test-strategy",
+      "cs.coverage-limits"
+     ],
+     "prerequisites": [
+      "project-contract-harness"
+     ],
+     "minutes": 120,
+     "resource_ids": [
+      "missing-semester"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "For a parser, name the unit, property and integration tests it needs and the failures coverage would miss.",
+      "success_criteria": [
+       "Assigns each risk to a test layer and says why that layer sees it.",
+       "States a defect class that full line coverage would not catch."
+      ],
+      "criteria": [
+       {
+        "id": "layers-justified",
+        "description": "Assigns each risk to a test layer and says why that layer sees it."
+       },
+       {
+        "id": "coverage-limits",
+        "description": "States a defect class that full line coverage would not catch."
+       }
+      ]
+     }
+    },
+    {
+     "id": "reading-a-real-codebase",
+     "title": "Reading a Real Codebase",
+     "state": "provisional",
+     "outcome": "Trace one feature through an unfamiliar repository from the entry point to the code that implements it.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.codebase-navigation",
+      "cs.call-graph"
+     ],
+     "prerequisites": [
+      "version-control-and-review"
+     ],
+     "minutes": 120,
+     "resource_ids": [
+      "missing-semester"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Pick a small open-source project and write the path of one feature from command entry to its implementation, with file and line references.",
+      "success_criteria": [
+       "Names the real entry point and each hop with file and line references.",
+       "Notes the contracts and assumptions at the boundaries crossed."
+      ],
+      "criteria": [
+       {
+        "id": "entry-to-implementation",
+        "description": "Names the real entry point and each hop with file and line references."
+       },
+       {
+        "id": "contracts-noted",
+        "description": "Notes the contracts and assumptions at the boundaries crossed."
+       }
+      ]
+     }
+    },
+    {
+     "id": "debugging-and-profiling",
+     "title": "Debugging and Profiling",
+     "state": "provisional",
+     "outcome": "Reproduce a failure, bisect to the change that caused it, and separate measured time from an asymptotic claim.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.debugging",
+      "cs.profiling"
+     ],
+     "prerequisites": [
+      "testing-strategy"
+     ],
+     "minutes": 120,
+     "resource_ids": [
+      "missing-semester"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Given a regression between two commits, find the change that caused it and show the measurement that proves it.",
+      "success_criteria": [
+       "Reproduces the failure with a command another person can run.",
+       "Identifies the causing change and supports it with a measurement, not with a guess."
+      ],
+      "criteria": [
+       {
+        "id": "reproduces",
+        "description": "Reproduces the failure with a command another person can run."
+       },
+       {
+        "id": "bisect-and-measure",
+        "description": "Identifies the causing change and supports it with a measurement, not with a guess."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-shipped-library",
+     "title": "Project: Shipped Library",
+     "state": "provisional",
+     "outcome": "Ship a small library with a version, a changelog, CI that runs the tests, and documentation a stranger can follow.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.packaging",
+      "cs.ci"
+     ],
+     "prerequisites": [
+      "version-control-and-review",
+      "debugging-and-profiling"
+     ],
+     "minutes": 300,
+     "resource_ids": [
+      "pro-git"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit a repository whose CI fails on a broken test and passes on a good one, with a changelog and a README a stranger can install from.",
+      "success_criteria": [
+       "CI runs the tests and fails on a deliberately broken test.",
+       "The documented install steps work in a clean environment."
+      ],
+      "criteria": [
+       {
+        "id": "ci-gates",
+        "description": "CI runs the tests and fails on a deliberately broken test."
+       },
+       {
+        "id": "install-from-readme",
+        "description": "The documented install steps work in a clean environment."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "languages-and-interpreters",
+   "title": "Languages and Interpreters",
+   "state": "provisional",
+   "topics": [
+    {
+     "id": "scanning-and-parsing",
+     "title": "Scanning and Parsing",
+     "state": "provisional",
+     "outcome": "Turn source text into tokens and a syntax tree with a recursive-descent parser, and state the grammar it accepts.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.scanner",
+      "cs.recursive-descent"
+     ],
+     "prerequisites": [
+      "recursion-and-termination"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "crafting-interpreters"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Write the grammar for arithmetic with parentheses, implement a scanner and parser, and show how parentheses change the tree.",
+      "success_criteria": [
+       "Maps each grammar rule to a parser function.",
+       "Explains how grouping changes the tree and so the evaluation."
+      ],
+      "criteria": [
+       {
+        "id": "grammar-matches-parser",
+        "description": "Maps each grammar rule to a parser function."
+       },
+       {
+        "id": "grouping-vs-meaning",
+        "description": "Explains how grouping changes the tree and so the evaluation."
+       }
+      ]
+     }
+    },
+    {
+     "id": "evaluation-and-environments",
+     "title": "Evaluation and Environments",
+     "state": "provisional",
+     "outcome": "Evaluate a syntax tree with variables, scopes and closures, and trace which environment each name resolves in.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.evaluation",
+      "cs.environments-closures"
+     ],
+     "prerequisites": [
+      "scanning-and-parsing",
+      "state-and-aliasing"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "crafting-interpreters"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Trace a program with a closure captured in a loop, predict its output, then implement the environment chain that produces it.",
+      "success_criteria": [
+       "Traces which environment each name resolves in.",
+       "Predicts and explains what a closure keeps alive."
+      ],
+      "criteria": [
+       {
+        "id": "name-resolution-trace",
+        "description": "Traces which environment each name resolves in."
+       },
+       {
+        "id": "closure-capture",
+        "description": "Predicts and explains what a closure keeps alive."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-interpreter",
+     "title": "Project: Interpreter",
+     "state": "provisional",
+     "outcome": "Build an interpreter for a small language with functions and closures, with an error report that names the failing line.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.interpreter-project"
+     ],
+     "prerequisites": [
+      "scanning-and-parsing",
+      "evaluation-and-environments"
+     ],
+     "minutes": 300,
+     "resource_ids": [
+      "crafting-interpreters"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit an interpreter with a test suite covering empty programs, deep recursion and malformed input.",
+      "success_criteria": [
+       "Defines and tests the behavior on empty, malformed and deeply nested input.",
+       "States the scoping rules and shows a test for each."
+      ],
+      "criteria": [
+       {
+        "id": "malformed-input-behavior",
+        "description": "Defines and tests the behavior on empty, malformed and deeply nested input."
+       },
+       {
+        "id": "scope-rules-stated",
+        "description": "States the scoping rules and shows a test for each."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "theory-and-computability",
+   "title": "Theory and Computability",
+   "state": "provisional",
+   "topics": [
+    {
+     "id": "automata-and-regular-languages",
+     "title": "Automata and Regular Languages",
+     "state": "provisional",
+     "outcome": "Build a finite automaton for a stated language, trace it on inputs, and state its state invariant.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.automata",
+      "cs.regular-languages"
+     ],
+     "prerequisites": [
+      "recursion-and-termination"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "mit-18404"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Design an automaton for binary strings with an even number of ones and prove it accepts exactly that language.",
+      "success_criteria": [
+       "States what each state records about the input read so far.",
+       "Argues the machine accepts exactly the stated language."
+      ],
+      "criteria": [
+       {
+        "id": "state-invariant",
+        "description": "States what each state records about the input read so far."
+       },
+       {
+        "id": "accepts-exactly",
+        "description": "Argues the machine accepts exactly the stated language."
+       }
+      ]
+     }
+    },
+    {
+     "id": "undecidability-and-limits",
+     "title": "Undecidability and Limits",
+     "state": "provisional",
+     "outcome": "Explain why no program can decide whether another halts, and use a reduction to show a second problem undecidable.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.undecidability",
+      "cs.reduction"
+     ],
+     "prerequisites": [
+      "automata-and-regular-languages"
+     ],
+     "minutes": 150,
+     "resource_ids": [
+      "mit-18404"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Reduce a halting-style problem to a second problem and state what the reduction proves.",
+      "success_criteria": [
+       "Explains the diagonal argument for halting.",
+       "States which direction a reduction must go and why."
+      ],
+      "criteria": [
+       {
+        "id": "diagonal-argument",
+        "description": "Explains the diagonal argument for halting."
+       },
+       {
+        "id": "reduction-direction",
+        "description": "States which direction a reduction must go and why."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-regex-engine",
+     "title": "Project: Regex Engine",
+     "state": "provisional",
+     "outcome": "Build a regular-expression matcher from an automaton, with a test suite of pathological patterns.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.regex-project"
+     ],
+     "prerequisites": [
+      "automata-and-regular-languages",
+      "scanning-and-parsing"
+     ],
+     "minutes": 240,
+     "resource_ids": [
+      "mit-18404"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit a matcher whose run time is linear in the input, with tests that expose backtracking blowup in a naive version.",
+      "success_criteria": [
+       "Argues why the matcher runs in time linear in the input.",
+       "Shows a pattern that makes a backtracking matcher slow."
+      ],
+      "criteria": [
+       {
+        "id": "linear-time-argument",
+        "description": "Argues why the matcher runs in time linear in the input."
+       },
+       {
+        "id": "blowup-case",
+        "description": "Shows a pattern that makes a backtracking matcher slow."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "security-and-trust-boundaries",
+   "title": "Security and Trust Boundaries",
+   "state": "provisional",
+   "topics": [
+    {
+     "id": "memory-safety-and-boundaries",
+     "title": "Memory Safety and Trust Boundaries",
+     "state": "provisional",
+     "outcome": "Follow an untrusted value across a trust boundary in a toy program you own, and compare a vulnerable operation with its defense.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.memory-safety",
+      "cs.trust-boundary"
+     ],
+     "prerequisites": [
+      "processes-and-memory"
+     ],
+     "minutes": 180,
+     "resource_ids": [
+      "cs161-fa23"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Name the asset, attacker capability and boundary in a toy overflow, and show which defense addresses it.",
+      "success_criteria": [
+       "Names the asset, attacker capability and trust boundary.",
+       "States what the defense does and does not cover."
+      ],
+      "criteria": [
+       {
+        "id": "asset-attacker-boundary",
+        "description": "Names the asset, attacker capability and trust boundary."
+       },
+       {
+        "id": "defense-scope",
+        "description": "States what the defense does and does not cover."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-break-and-fix",
+     "title": "Project: Threat Model and Harden",
+     "state": "provisional",
+     "outcome": "Threat-model a service you wrote earlier, find a flaw in your own environment, and fix it with a regression test.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md"
+     ],
+     "concepts": [
+      "cs.hardening-project"
+     ],
+     "prerequisites": [
+      "memory-safety-and-boundaries",
+      "sockets-and-protocols"
+     ],
+     "minutes": 300,
+     "resource_ids": [
+      "cs161-fa23"
+     ],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit a threat model, a reproducer against your own service, a fix, and a test that fails before the fix.",
+      "success_criteria": [
+       "Traces the path from untrusted source to sink in the code.",
+       "Shows a test that fails before the fix and passes after it."
+      ],
+      "criteria": [
+       {
+        "id": "source-to-sink",
+        "description": "Traces the path from untrusted source to sink in the code."
+       },
+       {
+        "id": "regression-test",
+        "description": "Shows a test that fails before the fix and passes after it."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "machine-learning-pipeline",
+   "title": "Machine Learning Pipeline",
+   "state": "provisional",
+   "topics": [
+    {
+     "id": "learning-pipeline-basics",
+     "title": "Learning Pipeline Basics",
+     "state": "provisional",
+     "outcome": "Trace one prediction from features to output, with a baseline and a held-out case, and separate what the code computes from whether it generalizes.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [
+      "artificial-intelligence"
+     ],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md",
+      "skills/subject/subjects/artificial-intelligence.md"
+     ],
+     "concepts": [
+      "cs.ml-pipeline",
+      "cs.held-out-evaluation"
+     ],
+     "prerequisites": [
+      "arrays-and-amortized-cost"
+     ],
+     "minutes": 180,
+     "resource_ids": [],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Trace one prediction through a small pipeline and compare it with a baseline on held-out data.",
+      "success_criteria": [
+       "Matches each array shape to a variable and one numeric example.",
+       "Compares against a baseline on data not used in fitting."
+      ],
+      "criteria": [
+       {
+        "id": "shape-and-trace",
+        "description": "Matches each array shape to a variable and one numeric example."
+       },
+       {
+        "id": "baseline-and-holdout",
+        "description": "Compares against a baseline on data not used in fitting."
+       }
+      ]
+     }
+    },
+    {
+     "id": "project-evaluated-classifier",
+     "title": "Project: Evaluated Classifier",
+     "state": "provisional",
+     "outcome": "Build and evaluate a classifier and report error categories rather than one average.",
+     "subject": "computer-science",
+     "teacher": "computer-science",
+     "supporting_subjects": [
+      "artificial-intelligence"
+     ],
+     "supporting_teachers": [],
+     "skill_routes": [
+      "skills/subject/SKILL.md",
+      "skills/subject/subjects/computer-science.md",
+      "skills/subject/subjects/artificial-intelligence.md"
+     ],
+     "concepts": [
+      "cs.classifier-project"
+     ],
+     "prerequisites": [
+      "learning-pipeline-basics"
+     ],
+     "minutes": 300,
+     "resource_ids": [],
+     "exercise_ids": [],
+     "lesson_ids": [],
+     "assessment": {
+      "prompt": "Submit a classifier with a baseline, a held-out split and an error analysis by category.",
+      "success_criteria": [
+       "Checks and reports whether information leaked from held-out data.",
+       "Reports error categories and the most serious one."
+      ],
+      "criteria": [
+       {
+        "id": "leakage-check",
+        "description": "Checks and reports whether information leaked from held-out data."
+       },
+       {
+        "id": "error-categories",
+        "description": "Reports error categories and the most serious one."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "current": {
+  "chapter_id": "state-and-contracts",
+  "topic_id": "state-and-aliasing",
+  "next_step": "Predict each line's effect in three short Python and JavaScript snippets that alias, mutate, and rebind nested lists, then write the contract for one function that uses them."
+ }
+}

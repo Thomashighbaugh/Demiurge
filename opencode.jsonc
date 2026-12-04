@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["./skills"],
+  "mcp": {
+    "servers": {
+      "khan-academy": {
+        "type": "local",
+        "command": ["npx", "-y", "khanmcp"]
+      },
+      "excalidraw": {
+        "type": "remote",
+        "url": "https://mcp.excalidraw.com/mcp"
+      },
+      "pinepaper": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "-p",
+          "@pinepaper.studio/mcp-server@1.6.7",
+          "-p",
+          "puppeteer@25.9.0",
+          "pinepaper-mcp"
+        ],
+        "environment": {
+          "PINEPAPER_EXECUTION_MODE": "puppeteer",
+          "PINEPAPER_HEADLESS": "true",
+          "PINEPAPER_TOOLKIT": "agent",
+          "PINEPAPER_VERBOSITY": "compact",
+          "PINEPAPER_SCREENSHOT_MODE": "on_request"
+        }
+      }
+    }
+  },
+  "permissions": [
+    { "action": "read", "resource": ".env*", "effect": "deny" },
+    { "action": "read", "resource": ".env.example", "effect": "allow" }
+  ],
+  "watcher": {
+    "ignore": ["learners/**", "courses/**", "output/**", "media/**", "audio_out/**"]
+  }
+}

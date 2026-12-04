@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Create a Demiurge workspace outside the checkout: data here, tooling there."""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = True) -> dict:
+    repo = repo.resolve()
+    target = target.expanduser().resolve()
+    for required in (repo / 'AGENTS.md', repo / 'skills/learning-orchestrator/SKILL.md'):
+        if not required.is_file():
+            raise ValueError(f'{repo} is not a Demiurge checkout: missing {required.relative_to(repo)}')
+    if target == repo or repo in target.parents:
+        raise ValueError('Workspace must be outside the checkout; otherwise learner data re-enters the git tree')
+    config = {
+        '$schema': 'https://opencode.ai/config.json',
+        'skills': [str(repo / 'skills')],
+        'references': {
+            'demiurge': {
+                'path': str(repo),
+                'description': 'Demiurge harness source: teachers, references, and scripts',
+            },
+        },
+        'instructions': [str(repo / 'AGENTS.md')],
+    }
+    config_path = target / 'opencode.jsonc'
+    if config_path.exists() and not force:
+        raise ValueError(f'{config_path} already exists; pass --force to replace it')
+    if write:
+        target.mkdir(parents=True, exist_ok=True)
+        for folder in ('learners', 'courses'):
+            (target / folder).mkdir(exist_ok=True)
+        for source_dir, name in ((repo / '.opencode/commands', 'commands'),
+                                 (repo / '.opencode/agents', 'agents')):
+            if source_dir.is_dir():
+                destination = target / '.opencode' / name
+                destination.mkdir(parents=True, exist_ok=True)
+                for source in sorted(source_dir.glob('*.md')):
+                    (destination / source.name).write_text(source.read_text())
+        config_path.write_text(json.dumps(config, indent=2) + '\n')
+    return {'target': str(target), 'config': config}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repo', type=Path, default=ROOT)
+    parser.add_argument('--target', type=Path, default=Path.home() / 'Demiurge')
+    parser.add_argument('--force', action='store_true', help='Replace an existing opencode.jsonc')
+    parser.add_argument('--print', dest='print_only', action='store_true', help='Show the config without writing')
+    args = parser.parse_args()
+    try:
+        result = init_workspace(args.repo, args.target, args.force, write=not args.print_only)
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f'Workspace setup failed: {exc}\n')
+    if args.print_only:
+        print(json.dumps(result['config'], indent=2))
+        return
+    print(f'Workspace: {result["target"]}')
+    print('Next: cd there and run opencode.')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

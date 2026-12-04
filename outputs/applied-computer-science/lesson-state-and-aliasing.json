@@ -1,0 +1,818 @@
+{
+ "schema_version": 2,
+ "id": "traced-state-and-aliasing",
+ "course_id": "applied-computer-science",
+ "chapter_id": "state-and-contracts",
+ "topic_id": "state-and-aliasing",
+ "title": "Traced State and Aliasing",
+ "purpose": "Predict what each line of a list-mutating function does to every name that reaches the changed object, and write a contract that says who owns what.",
+ "concepts": [
+  "cs.state-tracing",
+  "cs.aliasing-copying",
+  "cs.function-contracts"
+ ],
+ "teacher": "computer-science",
+ "skill_routes": [
+  "skills/subject/SKILL.md",
+  "skills/subject/subjects/computer-science.md"
+ ],
+ "assumptions": [
+  "The learner writes Python and JavaScript, as the course records.",
+  "Unverified: prior study of object identity or copy depth; the lesson defines both before use.",
+  "The learner can run Python 3.14 and Node 24 locally to check traces, but the lesson does not require it."
+ ],
+ "blocks": [
+  {
+   "id": "course-orientation",
+   "type": "explanation",
+   "concepts": [
+    "cs.state-tracing"
+   ],
+   "purpose": "Say what this course is, how a chapter runs, and how long it lasts, before any code appears.",
+   "text": "You are starting a course that surveys applied computer science and turns each area into something you can show: a working artifact, its tests, and an argument about its cost and its failure behaviour. It runs thirteen chapters over roughly 130 hours at four or five hours a week, and it has no fixed end date. Each chapter takes one area, and this is the first: state and contracts. Data structures, algorithms, the machine, systems, networks, databases, engineering practice, languages, theory, security and machine learning follow.\n\nA chapter is not a lecture series, and you are not expected to watch one. You read a connected explanation built around one concrete case. You look at a picture or a trace of that same case. You change one control and predict the result before you look. Then you answer questions that ask for reasoning, and the chapter ends with a project whose cost and failure behaviour you can defend.\n\nOne habit runs through all of it: a passing example is evidence about that example, not about the program. Each chapter gives you a way to say something stronger \u2014 an invariant, a measured bound, a contract, a fault-injection test \u2014 and asks you to use it.",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Introduce the course, its length, its chapter pattern and its standard of evidence, in Theo Park's voice.",
+    "must_include": [
+     "Thirteen chapters, about 130 hours, open-ended",
+     "The chapter pattern: explanation, visual, control, exercises, project",
+     "The standard of evidence: one passing example is not correctness"
+    ],
+    "continuity": [
+     "No code, no variable names, no line numbers in this block.",
+     "Keep the chapter names in the order the course uses."
+    ],
+    "acceptance_checks": [
+     "The reader knows what the course is and what a chapter asks of them.",
+     "The block introduces no term that later blocks do not define."
+    ],
+    "depends_on_block_ids": []
+   }
+  },
+  {
+   "id": "course-format",
+   "type": "bullets",
+   "concepts": [
+    "cs.state-tracing"
+   ],
+   "purpose": "State the five things a topic asks the learner to do, so the page's shape is predictable.",
+   "items": [
+    "Read one explanation that stays with a single case from start to finish.",
+    "Inspect a diagram or a trace of that same case, with the same names and values.",
+    "Change one thing in a lab and predict the result before you look at it.",
+    "Answer exercises that ask for reasoning, not for a remembered value.",
+    "Finish the chapter with a project, and defend its cost and failure behaviour."
+   ],
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "List the five parts of a topic in the order the learner meets them.",
+    "must_include": [
+     "Five items, one action each",
+     "The same vocabulary the following lessons use: explanation, diagram or trace, lab, exercise, project"
+    ],
+    "continuity": [
+     "Do not add a sixth item or a study tip.",
+     "Keep the order: read, inspect, change, answer, build."
+    ],
+    "acceptance_checks": [
+     "Each item names an action the learner performs, not a feature of the page.",
+     "No item repeats another."
+    ],
+    "depends_on_block_ids": [
+     "course-orientation"
+    ]
+   }
+  },
+  {
+   "id": "topic-in-broad-strokes",
+   "type": "explanation",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.aliasing-copying",
+    "cs.function-contracts"
+   ],
+   "purpose": "Introduce state, aliasing and contracts in plain language and say why this is chapter one.",
+   "text": "A program is a description of change over time: objects are created, names are attached to them, and values move. This chapter asks the smallest form of the question every later chapter asks at a larger scale: when one name changes an object, who else can see the change?\n\nIn most languages a name refers to an object; it does not contain one. That single fact produces three situations you will meet for the rest of the course. Two names can reach the same object, so a change made through one appears through the other. A copy can duplicate one level of a structure and quietly share the levels below it. And a function can change data its caller still holds, with no error and no warning, because nothing in the language checks the promise the function appears to make.\n\nThe same question returns later with bigger machinery. Which node is shared between two trees. Which thread sees a half-finished update. Which transaction reads a row another transaction is changing. Which request the server applied twice because the response was lost. The names change; the reasoning does not. Chapter one builds it on lists in Python and JavaScript, where the structures are small enough to draw and the trace is short enough to hold in your head.\n\nBy the end of the chapter you will be able to read a short function, say which names reach which objects after each line, predict what a caller sees, and write a contract that states what the function does to the caller's data \u2014 including the empty input and the input that breaks it. You will also have built a small harness that tests a function against the inputs its contract promises. That harness is the first portfolio piece, and it is the reason the next chapter can talk about correctness instead of examples.",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Introduce state, aliasing and contracts in plain language, and say why this topic comes first.",
+    "must_include": [
+     "A program as change over time",
+     "A name refers to an object rather than containing one",
+     "The three consequences: shared objects, shallow copies, unchecked promises",
+     "The larger versions of the question in later chapters",
+     "What the chapter ends with: a trace, a contract, a harness"
+    ],
+    "continuity": [
+     "No code and no line numbers in this block.",
+     "Chapter names and the later examples stay consistent with the course plan."
+    ],
+    "acceptance_checks": [
+     "Each later-chapter example names a different area, not three versions of lists.",
+     "The block ends with the capability the chapter delivers, not with a summary of itself."
+    ],
+    "depends_on_block_ids": [
+     "course-format"
+    ]
+   }
+  },
+  {
+   "id": "opening-bug",
+   "type": "explanation",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.aliasing-copying",
+    "cs.function-contracts"
+   ],
+   "purpose": "Give the broken promise this lesson traces, and ask for a prediction before any code is read.",
+   "text": "A teammate hands you a helper with a one-line description: given a batch of groups and a tag, return a new list of groups with the tag added to each one, and leave the caller's data alone. The three lines of the helper look harmless, and every test your teammate wrote passes.\n\nThen a caller uses it on a list they need again later, and their list has changed. Nothing crashed, no exception, no warning. The function did exactly what its three lines say. That is the uncomfortable part: the description and the code disagree about what \"a new list of groups\" means, and only one of them is what the caller reads.\n\nThe next block is the exact code. Before you read the trace, write both printed lines down somewhere you can check them. Do not reason from the one-line description, and do not reason from what the function is called. Reason from what each name points at after each line.",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Pose the caller's failing expectation without showing the code yet, in Theo Park's voice.",
+    "must_include": [
+     "The promise: a new list of groups, caller's data untouched",
+     "The observation: the caller's list changed with no error",
+     "A prediction request for both printed lists"
+    ],
+    "continuity": [
+     "Call the names groups, tag, tagged, result exactly as the next code block does.",
+     "Do not name aliasing, shallow copy, or references yet; those terms enter after the trace."
+    ],
+    "acceptance_checks": [
+     "The block ends with an instruction to predict, not with an explanation of the bug.",
+     "No term appears that the following blocks do not define."
+    ],
+    "depends_on_block_ids": [
+     "topic-in-broad-strokes"
+    ]
+   }
+  },
+  {
+   "id": "tag-all-source",
+   "type": "code",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.aliasing-copying"
+   ],
+   "purpose": "Show the exact lines whose effects the learner must predict.",
+   "code": "def tag_all(groups, tag):\n    \"\"\"Return a new list of groups, each with tag appended.\"\"\"\n    result = groups.copy()          # line 1\n    for group in result:            # line 2\n        group.append(tag)           # line 3\n    return result                   # line 4\n\ngroups = [[\"x\"], [\"y\"]]\ntagged = tag_all(groups, \"z\")\nprint(groups)                       # line 5\nprint(tagged)                       # line 6",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Reproduce the helper and its call exactly, with line numbers 1 to 6 for later reference.",
+    "must_include": [
+     "The docstring promising a new list of groups",
+     "The four function lines labelled 1 to 4",
+     "The call site and the two prints labelled 5 and 6"
+    ],
+    "continuity": [
+     "Values are groups = [[\"x\"], [\"y\"]], tag = \"z\".",
+     "Line numbers 1 to 6 are fixed and every later block refers to them."
+    ],
+    "acceptance_checks": [
+     "Every line referenced later in the lesson appears with its number.",
+     "The code is valid Python and the docstring is quoted verbatim from the opening case."
+    ],
+    "depends_on_block_ids": [
+     "opening-bug"
+    ]
+   }
+  },
+  {
+   "id": "names-point-at-objects",
+   "type": "explanation",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.aliasing-copying"
+   ],
+   "purpose": "Establish that a name labels an object, so a copy of a list is a copy of references.",
+   "text": "Start with what a name is, because the rest of the trace depends on it. In Python, `groups` is not a container that holds a list. It is a label attached to an object that exists somewhere else. The setup line, `groups = [[\"x\"], [\"y\"]]`, builds three objects: one outer list with two slots, and two inner lists. The outer list's slots do not contain the letters `x` and `y`; each slot contains a reference to an inner list.\n\nNow line 1, `result = groups.copy()`. The `copy` method builds a fourth object: a new outer list. It fills that new list's two slots by copying the two references from `groups`. The inner lists are not duplicated. After line 1 there are two outer lists and still only two inner lists, and both outer lists hold references to the same pair.\n\nThis is why \"copy\" is an incomplete word here. A copy is only a copy at some depth. `groups.copy()` copies one level: the outer list. Nothing below that level was copied. A copy of only the outer level is a shallow copy, and the two inner lists are now aliases of the originals: different names, one object each, so a change made through one name is visible through the other.\n\nLine 2, `for group in result`, adds a third kind of name. On each pass, `group` is bound to the object in the current slot. It is another reference to an inner list, not a copy of one. So at the first pass, `group` and `groups[0]` and `result[0]` are three names for one object.\n\nLine 3, `group.append(tag)`, asks that object to change itself. It does not change the name `group`; it changes the list the name points at. Because both outer lists hold that same list, both now see a third element. No line in the function assigns to `groups`, and yet `groups` changes. That is the whole bug, and it has no syntax error in it.\n\nThe triple-quoted line under the function signature is the docstring: the description a caller reads before deciding to trust the function.\n\nTwo tests separate the ideas the rest of the lesson needs. `is` asks whether two names point at one object. `==` asks whether two objects hold equal values. Two distinct lists can be equal, and here the inner lists are not merely equal: they are identical. When a caller says \"my data must not change\", they mean identity, not equality, and a test that compares printed output cannot tell the difference.",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Explain names, objects, references, and copy depth on the tag_all case before any diagram.",
+    "must_include": [
+     "The three objects built by the setup line",
+     "What line 1 copies and what it does not",
+     "That group is another name for an inner list, not a copy",
+     "That line 3 mutates an object, not a name",
+     "The difference between is and =="
+    ],
+    "continuity": [
+     "Use line numbers 1 to 6 from tag-all-source.",
+     "Keep the names groups, result, group, tagged.",
+     "Inner lists hold [\"x\"] and [\"y\"] before line 3."
+    ],
+    "acceptance_checks": [
+     "A reader can state which object line 3 changes and why groups sees it.",
+     "The block does not merely define aliasing; it derives the observed change from the references.",
+     "is and == are distinguished by what question each answers."
+    ],
+    "depends_on_block_ids": [
+     "tag-all-source"
+    ]
+   }
+  },
+  {
+   "id": "identity-diagram",
+   "type": "diagram",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.aliasing-copying"
+   ],
+   "purpose": "Show which names reach which objects, before and after the append, as two inspectable states.",
+   "artifact_id": "alias-identity-diagram",
+   "caption": "Left, after line 1: `result` is a new outer list whose two slots reference the same inner lists that `groups` holds. Right, after line 6: the inner lists themselves changed on line 3, so `groups` and `tagged` both show the new values.",
+   "production": {
+    "skill_route": "skills/subject/SKILL.md",
+    "brief": "Draw two states of the tag_all case side by side, with names, outer lists, and shared inner lists as separate objects and every arrow a reference.",
+    "must_include": [
+     "Name boxes groups and result in the left state; groups and tagged in the right state",
+     "Two outer list objects, one per name, with slots index 0 and index 1",
+     "Two inner list objects shared by both outer lists",
+     "Left state values [\"x\"] and [\"y\"]; right state values [\"x\", \"z\"] and [\"y\", \"z\"]",
+     "A caption naming what the learner should compare"
+    ],
+    "continuity": [
+     "Same layout and colours in both states; only the inner list values change.",
+     "Inner lists are drawn once per state and highlighted as shared objects.",
+     "Values are monospace; names are sans-serif.",
+     "Palette: background #EFE9E1, ink #322D29, name boxes #D9D9D9, inner lists #D1C7BD, shared highlight #72383D.",
+     "Left panel is labelled 'After line 1' and shows result; right panel is labelled 'After line 6' and shows tagged."
+    ],
+    "acceptance_checks": [
+     "Every label appears verbatim in the delivered file.",
+     "Each arrow starts at a name or slot and ends at the object it references.",
+     "The right state differs from the left only in the inner list values.",
+     "The rendered image is legible at 700 pixels wide."
+    ],
+    "depends_on_block_ids": [
+     "names-point-at-objects"
+    ]
+   }
+  },
+  {
+   "id": "trace-table",
+   "type": "code",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.aliasing-copying"
+   ],
+   "purpose": "Record the trace as exact values: what each name reaches after every line.",
+   "code": "After            groups     result / tagged   inner 0      inner 1\nsetup            outer A    -                 ['x']        ['y']\nline 1           outer A    outer B           ['x']        ['y']\nline 2, pass 1   outer A    outer B           ['x']        ['y']\nline 3, pass 1   outer A    outer B           ['x', 'z']   ['y']\nline 2, pass 2   outer A    outer B           ['x', 'z']   ['y']\nline 3, pass 2   outer A    outer B           ['x', 'z']   ['y', 'z']\nline 5           prints [['x', 'z'], ['y', 'z']]\nline 6           prints [['x', 'z'], ['y', 'z']]   (outer list B)",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Record the tag_all trace as one aligned monospace table of names and values.",
+    "must_include": [
+     "Rows for setup, line 1, both passes of lines 2 and 3, and lines 5 and 6",
+     "Outer list A and outer list B named in the result column",
+     "The two printed values on their own rows"
+    ],
+    "continuity": [
+     "Values are [\"x\"], [\"y\"], and [\"x\", \"z\"], [\"y\", \"z\"]; tag is \"z\".",
+     "Line numbers 1 to 6 match tag-all-source and identity-diagram.",
+     "Printed values use Python repr with single quotes."
+    ],
+    "acceptance_checks": [
+     "Every row agrees with the diagram's two states and with the simulation's shallow-copy result.",
+     "The two print rows show identical values reached through different outer lists."
+    ],
+    "depends_on_block_ids": [
+     "identity-diagram"
+    ]
+   }
+  },
+  {
+   "id": "trace-line-by-line",
+   "type": "explanation",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.aliasing-copying"
+   ],
+   "purpose": "Turn the diagram into a line-by-line trace and read the printed output off it.",
+   "text": "The table above records what each name reaches, not what the values look like. On the first pass of line 2, `group` is a third name for inner list 0; on the second pass it is a third name for inner list 1.\n\nBoth prints show the same values, and that is the trap. A test written as `assert tagged == [['x', 'z'], ['y', 'z']]` passes. A test written as `assert groups == [['x'], ['y']]` fails, but only if someone thought to write it. A contract is what a function promises its caller: what it takes, what it returns, what it changes, and what it does on bad input. The docstring made a promise about mutation, and nothing in the function was checking that promise.\n\nNotice also what line 4 returns. `tagged` is outer list B, a genuinely new outer object. So the docstring's claim is half true: the caller does receive a new list, and every element inside it is an object the caller already owned. A contract that says \"new list\" without saying \"new elements\" has left the important half unsaid.",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Trace the case in a table of names and objects, then read both prints off it.",
+    "must_include": [
+     "The reading of both print rows",
+     "The observation that the docstring is half true",
+     "The contract definition"
+    ],
+    "continuity": [
+     "Outer list A is groups, outer list B is result and later tagged.",
+     "Line numbers 1 to 6 match tag-all-source and identity-diagram.",
+     "Use monospace for printed values."
+    ],
+    "acceptance_checks": [
+     "Every row is consistent with the diagram's two states.",
+     "The block explains why an equality test can pass while the promise is broken."
+    ],
+    "depends_on_block_ids": [
+     "trace-table"
+    ]
+   }
+  },
+  {
+   "id": "mutation-vs-rebinding",
+   "type": "explanation",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.aliasing-copying"
+   ],
+   "purpose": "Separate changing a name from changing an object, so the learner can repair the right line.",
+   "text": "Two operations look similar in code and behave differently through a second name.\n\nRebinding changes what one name points at. If you write `result = result + [[\"w\"]]`, Python builds a new outer list, then attaches the name `result` to it. `groups` still points at outer list A, untouched. Rebinding is invisible to every other name, because it only moves a label.\n\nMutation changes an object. `result.append([\"w\"])` leaves the name `result` where it is and adds a slot to the object it points at. Any other name that reaches that object sees the new slot. `group.append(tag)` on line 3 is mutation for the same reason.\n\nThis distinction explains a repair that looks right and does nothing. Suppose you change line 3 to `group = group + [tag]`. That rebinds the loop variable `group` to a fresh list. Trace it rather than take that on faith:\nTo change a slot, assign to the slot. With `for i, group in enumerate(result)`, the line `result[i] = group + [tag]` mutates outer list B at position `i` and leaves outer list A alone. That is one legal repair, and it costs one new list per group. The repaired version below is the same repair written shorter.\n\nKeep the rule: rebinding moves a label; mutation edits an object that some name still reaches. When a caller is surprised, find the mutation, not the assignment.\n\nThe same three lines in JavaScript, with `slice` in place of `copy`, behave the same way:",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Separate rebinding from mutation using the same case, including the repair that silently does nothing.",
+    "must_include": [
+     "A rebinding example that leaves groups unchanged",
+     "A mutation example that both names see",
+     "The group = group + [tag] trap and why it changes nothing",
+     "The slot assignment as a legal repair"
+    ],
+    "continuity": [
+     "Names groups, result, group, tagged, tag; line numbers unchanged.",
+     "Values [\"x\"], [\"y\"], and [\"w\"] as in the earlier blocks."
+    ],
+    "acceptance_checks": [
+     "The trap trace table shows group rebound on each pass while both inner lists keep their values.",
+     "The printed tagged value matches the table's last row.",
+     "A reader can say which operation is visible through another name."
+    ],
+    "depends_on_block_ids": [
+     "trace-line-by-line"
+    ]
+   }
+  },
+  {
+   "id": "trap-trace",
+   "type": "code",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.aliasing-copying"
+   ],
+   "purpose": "Show that rebinding the loop variable leaves both inner lists unchanged.",
+   "code": "After         group                 inner 0   inner 1\nfirst pass    ['x', 'z'] (rebound)   ['x']     ['y']\nsecond pass   ['y', 'z'] (rebound)   ['x']     ['y']\nloop ends     discarded             ['x']     ['y']\n\nprint(tagged)  ->  [['x'], ['y']]",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Record the rebinding trap as a table of group, inner 0, inner 1, then the printed result.",
+    "must_include": [
+     "Three rows: first pass, second pass, loop ends",
+     "The printed value of tagged"
+    ],
+    "continuity": [
+     "The trap replaces line 3 with group = group + [tag].",
+     "Inner lists stay ['x'] and ['y']; the tag never enters either."
+    ],
+    "acceptance_checks": [
+     "The table shows group rebound on each pass with neither inner list changed.",
+     "The printed value matches the last row."
+    ],
+    "depends_on_block_ids": [
+     "mutation-vs-rebinding"
+    ]
+   }
+  },
+  {
+   "id": "trap-result",
+   "type": "explanation",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.function-contracts"
+   ],
+   "purpose": "Read the trap's output and name the repair that actually changes a slot.",
+   "text": "`tagged` prints `[['x'], ['y']]`: a new outer list with no tags in it. Neither inner list changed, because nothing mutated them. The rebinding is discarded when the next pass overwrites `group`, and the last one is discarded when the loop ends. The test on `groups` passes now, and the function is worse.\n\nTo change a slot, assign to the slot. With `for i, group in enumerate(result)`, the line `result[i] = group + [tag]` mutates outer list B at position `i` and leaves outer list A alone. That is one legal repair, and it costs one new list per group. The repaired version later in the lesson is the same repair written shorter.\n\nKeep the rule: rebinding moves a label; mutation edits an object that some name still reaches. When a caller is surprised, find the mutation, not the assignment.\n\nThe same three lines in JavaScript, with `slice` in place of `copy`, behave the same way:",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Interpret the trap's printed output, name the slot-assignment repair, and hand off to the JavaScript block.",
+    "must_include": [
+     "The printed value and why neither inner list changed",
+     "The enumerate plus slot-assignment repair",
+     "The rebinding-versus-mutation rule"
+    ],
+    "continuity": [
+     "Values [\"x\"], [\"y\"]; tag \"z\".",
+     "Do not restate the table; refer to it as the table above."
+    ],
+    "acceptance_checks": [
+     "The block explains the printed value from the table rather than asserting it.",
+     "The last sentence introduces the JavaScript listing that follows."
+    ],
+    "depends_on_block_ids": [
+     "trap-trace"
+    ]
+   }
+  },
+  {
+   "id": "js-parallel",
+   "type": "code",
+   "concepts": [
+    "cs.aliasing-copying",
+    "cs.state-tracing"
+   ],
+   "purpose": "Show the same model in a second language so the learner separates the model from Python's syntax.",
+   "code": "const groups = [[\"x\"], [\"y\"]];\nconst tagged = groups.slice();     // new outer array, same inner arrays\n\nfor (const group of tagged) {\n  group.push(\"z\");                 // mutates the shared inner array\n}\n\nconsole.log(groups);               // [ [ 'x', 'z' ], [ 'y', 'z' ] ]\nconsole.log(tagged);               // [ [ 'x', 'z' ], [ 'y', 'z' ] ]",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Reproduce the tag_all case in JavaScript with slice instead of copy.",
+    "must_include": [
+     "const bindings for groups and tagged",
+     "slice() labelled as a one-level copy",
+     "The loop with push, annotated as mutation",
+     "Both printed values"
+    ],
+    "continuity": [
+     "Same values and tag as the Python case.",
+     "The comment states that the outer array is new and the inner arrays are shared."
+    ],
+    "acceptance_checks": [
+     "The JavaScript output matches the Python output for the same reason, not by coincidence.",
+     "The annotations name the copy depth, not just the method."
+    ],
+    "depends_on_block_ids": [
+     "mutation-vs-rebinding"
+    ]
+   }
+  },
+  {
+   "id": "js-const-and-copy-depth",
+   "type": "explanation",
+   "concepts": [
+    "cs.aliasing-copying",
+    "cs.function-contracts"
+   ],
+   "purpose": "Explain what const does and does not protect, and what a deep copy costs.",
+   "text": "Both prints show `[['x', 'z'], ['y', 'z']]` for the same reason as the Python version: `slice()` built a new outer array and left the inner arrays shared. JavaScript adds a word that looks like a guarantee and is not one. `const tagged` prevents rebinding the name `tagged`. It does not freeze the array. `tagged = []` is an error; `tagged.push([\"w\"])` is legal, and so is `tagged[0].push(\"z\")`. The keyword protects the label, exactly the operation that was never the problem in this lesson.\n\nThe copy methods follow the same depth rule as Python. `groups.slice()`, `[...groups]`, and `Array.from(groups)` each build a new outer array whose slots hold the same inner arrays. `Object.freeze(groups)` is also shallow: it stops new slots being added to the outer array, and leaves the inner arrays writable.\n\nA deep copy is a different operation with a different price. `structuredClone(groups)` walks the whole structure and builds new objects at every level, so mutating the clone cannot reach the original. In older code you will meet `JSON.parse(JSON.stringify(groups))`, which is deep for plain data and wrong for everything else: a `Date` becomes a string, `undefined` and functions disappear, and a cyclic structure throws.\n\nThe price matters because the choice belongs to the contract. A shallow copy costs time proportional to the number of slots in the outer list. A deep copy costs time proportional to everything reachable from it. If a caller only needs a new outer list and never mutates the inner ones, a shallow copy is correct and cheap. If the function promises that nothing the caller owns will change, a shallow copy does not keep that promise. Decide which promise you are making before you pick the method.",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Explain const, the shallow copy methods, deep copy options and their costs, tied to the contract.",
+    "must_include": [
+     "const prevents rebinding, not mutation",
+     "slice, spread, Array.from, and Object.freeze are shallow",
+     "structuredClone is deep; the JSON trick has data-type limits",
+     "Shallow and deep copy costs"
+    ],
+    "continuity": [
+     "Keep the names groups and tagged and the values from the JavaScript block.",
+     "Do not introduce a new example; every claim is about the same structure."
+    ],
+    "acceptance_checks": [
+     "Each claim about a method is stated at the correct depth.",
+     "The cost comparison is tied to a contract decision, not offered as trivia."
+    ],
+    "depends_on_block_ids": [
+     "js-parallel"
+    ]
+   }
+  },
+  {
+   "id": "copy-depth-lab",
+   "type": "simulation",
+   "concepts": [
+    "cs.aliasing-copying",
+    "cs.state-tracing"
+   ],
+   "purpose": "Let the learner choose a copy depth and an operation, then see which name the change reaches.",
+   "artifact_id": "copy-depth-lab",
+   "production": {
+    "skill_route": "skills/subject/SKILL.md",
+    "brief": "Build one self-contained HTML experiment: choose a copy depth and an operation on tagged, then show whether groups changes and which objects are shared.",
+    "must_include": [
+     "Three copy modes: alias, shallow, deep",
+     "Three operations: push to inner list 0, push to outer list, rebind tagged",
+     "Two value panes labelled groups and tagged showing array contents",
+     "Identity badges for the outer pair and the inner pair: same object or different object",
+     "A one-sentence result naming which name sees the change and why",
+     "Reset returning to the initial state, and a short model note mapping each mode to Python and JavaScript"
+    ],
+    "continuity": [
+     "Initial state: groups = [[\"x\"], [\"y\"]], tag value \"z\".",
+     "Palette luxe: background #EFE9E1, ink #322D29, accent #72383D, muted #AC9C8D, panel #D1C7BD.",
+     "Values in monospace; controls at least 44 pixels high; text at least 14 pixels.",
+     "No external requests, no web fonts, no images.",
+     "1280 by 800 design target; stack panes below 760 pixels wide with no scrolling."
+    ],
+    "acceptance_checks": [
+     "Each mode and operation pair produces the state the lesson's trace predicts.",
+     "Identity badges match the copy depth: alias shares both, shallow shares inner lists, deep shares nothing.",
+     "Reset restores the initial arrays and clears the result sentence.",
+     "The file runs inside a sandboxed iframe and makes no network requests."
+    ],
+    "depends_on_block_ids": [
+     "js-const-and-copy-depth"
+    ]
+   }
+  },
+  {
+   "id": "lab-interpretation",
+   "type": "explanation",
+   "concepts": [
+    "cs.aliasing-copying",
+    "cs.state-tracing"
+   ],
+   "purpose": "Interpret one lab result, connect it to the contract question, and name what the lab cannot show.",
+   "text": "Pick the combination your teammate's helper uses: shallow copy, then push to an inner list. The lab shows `tagged` gaining `\"z\"` inside its first group, `groups` gaining it too, and the identity badge for the inner pair reading \"same object\". The outer badge reads \"different object\". Both readings are correct at once, which is why a single word like \"copy\" cannot describe this state.\n\nThat is why the helper is broken. Now switch the copy depth to deep and choose push to inner list 0 again, because changing the depth clears the operation. The outer pair is still different, the inner pair becomes different, and `groups` no longer changes. Nothing about the operation changed; the depth did. That is the decision your contract has to make explicit.\n\nSwitch instead to alias and push to the outer array. Both names show the extra slot, because there was never a second outer array. Three modes and three operations produce nine outcomes, and every one of them follows from two questions: how many objects exist, and which name reaches the one being changed.\n\nThe lab cannot tell you which promise is right for your caller. It cannot show the cost of a deep copy on a large structure either, since it works on two groups. Use it to see the mechanism; decide the contract from what the caller needs to keep.",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Interpret the shallow, deep and alias outcomes from the lab and return to the contract question.",
+    "must_include": [
+     "The shallow-copy result with both badges read correctly",
+     "The deep-copy comparison where only the depth changed",
+     "The alias result where the outer object is shared",
+     "A statement of what the lab cannot decide"
+    ],
+    "continuity": [
+     "Modes are named alias, shallow, deep exactly as the lab labels them.",
+     "Values stay [[\"x\"], [\"y\"]] with tag \"z\"."
+    ],
+    "acceptance_checks": [
+     "Each interpretation matches what the lab computes for that mode and operation.",
+     "The block separates the mechanism from the contract decision."
+    ],
+    "depends_on_block_ids": [
+     "copy-depth-lab"
+    ]
+   }
+  },
+  {
+   "id": "contract-statement",
+   "type": "explanation",
+   "concepts": [
+    "cs.function-contracts",
+    "cs.aliasing-copying"
+   ],
+   "purpose": "Write the repaired contract and the implementation that keeps it, including the case an empty test misses.",
+   "text": "A contract is what a caller is allowed to rely on. For a function it names four things: what the caller passes, what comes back, what is mutated, and what fails. The original docstring named one and a half of them. \"Return a new list of groups, each with tag appended\" says something about the return value and nothing about the arguments, so a caller who reads only the docstring cannot know whether their list is safe.\n\nHere is the repaired statement:\n\n`tag_all(groups, tag)` returns a new outer list whose elements are new lists, each the corresponding input group with `tag` appended. It does not mutate `groups` or any list reachable from it. `groups` may be empty, in which case it returns `[]`. `tag` may be any value. `groups` must be a sequence of lists; if it is not, the function raises `TypeError` before returning anything.\n\nThe implementation that keeps it is short enough to read as the contract in code:",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "State the four parts of a contract, write the repaired one for tag_all, and show the empty input does not expose the bug.",
+    "must_include": [
+     "The four things a contract names",
+     "The repaired contract as a quoted statement",
+     "The list-comprehension implementation",
+     "Why the empty input passes and the singleton group fails",
+     "Why the comprehension is cheaper than deepcopy"
+    ],
+    "continuity": [
+     "Function name tag_all, parameter names groups and tag, values [\"x\"], [\"y\"], tag \"z\".",
+     "The repaired contract must mention the empty case and the no-mutation promise."
+    ],
+    "acceptance_checks": [
+     "The repaired implementation is checked against the stated contract for empty, singleton and multi-group input.",
+     "The block shows the empty test passing on the broken function, not just asserting it."
+    ],
+    "depends_on_block_ids": [
+     "lab-interpretation",
+     "mutation-vs-rebinding"
+    ]
+   }
+  },
+  {
+   "id": "repaired-source",
+   "type": "code",
+   "concepts": [
+    "cs.function-contracts",
+    "cs.aliasing-copying"
+   ],
+   "purpose": "Show the smallest implementation that keeps the repaired contract.",
+   "code": "def tag_all(groups, tag):\n    return [[*group, tag] for group in groups]",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Show the repaired implementation as three lines of Python.",
+    "must_include": [
+     "The function signature",
+     "The comprehension that builds new inner lists"
+    ],
+    "continuity": [
+     "Function and parameter names match the contract statement.",
+     "Values and tag are unchanged from the earlier case."
+    ],
+    "acceptance_checks": [
+     "Every group in the result is a new list, so the caller's lists are unreachable from it.",
+     "The code matches the contract's return and no-mutation clauses."
+    ],
+    "depends_on_block_ids": [
+     "contract-statement"
+    ]
+   }
+  },
+  {
+   "id": "contract-close",
+   "type": "explanation",
+   "concepts": [
+    "cs.function-contracts",
+    "cs.state-tracing"
+   ],
+   "purpose": "Explain why the comprehension is enough, and why an empty-input test misses the bug.",
+   "text": "The comprehension builds a new inner list for every group, so no object the caller owns is reachable from the result. It is also cheaper than a deep copy: it copies each group once, which is exactly the work the contract requires and no more. `copy.deepcopy(groups)` would also keep the promise, and would also copy anything else the caller had attached to those groups, which this contract never mentions.\n\nRun the original function on `[]`. It returns `[]`, and it mutates nothing, because there was nothing to mutate. The empty input passes. The bug needs at least one group, so a test suite that starts from the empty case, adds the singleton case, and stops there can still ship this function. Boundary cases are not a checklist to complete; each one has to exercise the promise that can break. Here the promise is about objects the caller still holds, and the smallest input that tests it is `[[\"x\"]]`.",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Explain the comprehension's cost and why the empty input does not expose the bug.",
+    "must_include": [
+     "Why no caller-owned object is reachable from the result",
+     "The cost comparison with deepcopy",
+     "The empty-input run and the smallest input that tests the promise"
+    ],
+    "continuity": [
+     "Values [\"x\"], [\"y\"]; tag \"z\".",
+     "The smallest failing input is [[\"x\"]]."
+    ],
+    "acceptance_checks": [
+     "The empty case is shown to pass on the broken function.",
+     "The cost claim is tied to the contract, not offered as trivia."
+    ],
+    "depends_on_block_ids": [
+     "repaired-source"
+    ]
+   }
+  },
+  {
+   "id": "label-rows-source",
+   "type": "code",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.aliasing-copying"
+   ],
+   "purpose": "Show the second helper the exercises ask about, with the same shape as tag_all.",
+   "code": "def label_rows(rows, label):\n    \"\"\"Return a new list of rows, each with label inserted first.\"\"\"\n    result = rows.copy()\n    for row in result:\n        row.insert(0, label)\n    return result\n\nrows = [[\"a\", \"b\"], [\"c\"]]\nlabeled = label_rows(rows, \"L\")\nprint(rows)\nprint(labeled)",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Reproduce the label_rows helper and its call exactly, as the exercises' case.",
+    "must_include": [
+     "The docstring",
+     "The four function lines",
+     "The call and the two prints"
+    ],
+    "continuity": [
+     "rows = [[\"a\", \"b\"], [\"c\"]], label = \"L\".",
+     "Same shape as tag_all: copy the outer list, then act on each row."
+    ],
+    "acceptance_checks": [
+     "The code is valid Python.",
+     "The values match the exercise prompts exactly."
+    ],
+    "depends_on_block_ids": [
+     "contract-close"
+    ]
+   }
+  },
+  {
+   "id": "trace-exercise",
+   "type": "exercise",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.aliasing-copying"
+   ],
+   "purpose": "Check that the learner can predict the trace and locate the mutation without running it.",
+   "exercise_id": "trace-tag-all",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Present the transfer exercise on the unseen label_rows helper, with its four numbered parts.",
+    "must_include": [
+     "A reference to the label_rows code above",
+     "Four numbered parts in one prompt: outputs, mutating line, docstring truth, JavaScript comparison"
+    ],
+    "continuity": [
+     "The helper has the same shape as tag_all but a different operation (insert at index 0).",
+     "Do not reveal the outputs, the mutating line, or the JavaScript answer in the prompt."
+    ],
+    "acceptance_checks": [
+     "The prompt is answerable from the lesson's rules and does not repeat the tag_all values.",
+     "Part 4 asks for the observable difference between rebinding and mutation in JavaScript."
+    ],
+    "depends_on_block_ids": [
+     "label-rows-source"
+    ]
+   }
+  },
+  {
+   "id": "repair-exercise",
+   "type": "exercise",
+   "concepts": [
+    "cs.function-contracts",
+    "cs.aliasing-copying"
+   ],
+   "purpose": "Check independent repair: a correct implementation, an explicit contract, and the smallest failing input.",
+   "exercise_id": "repair-tag-contract",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Present the repair exercise for label_rows: rewritten function, contract with failure cases, smallest failing input, and why empty passes.",
+    "must_include": [
+     "The requirement to submit working code as text",
+     "The four contract parts, including failure cases and the empty input",
+     "The request for the smallest failing input"
+    ],
+    "continuity": [
+     "Function name and values match the lesson; the answer may use any correct implementation.",
+     "Do not include the solution in the prompt."
+    ],
+    "acceptance_checks": [
+     "The prompt can be answered from the lesson's rules without repeating its worked example.",
+     "The prompt requires a failure clause, not only the happy path."
+    ],
+    "depends_on_block_ids": [
+     "label-rows-source"
+    ]
+   }
+  },
+  {
+   "id": "closing",
+   "type": "explanation",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.function-contracts"
+   ],
+   "purpose": "Say what the trace now makes possible in the next topic and in the project.",
+   "text": "You can now answer the caller's question with a mechanism rather than a guess: which objects exist, which names reach them, and which line mutates one that another name still holds. That is the same question you will ask of every structure in this course, and it is the reason the next topic is recursion. A recursive call does not create a second copy of the world; it adds names to a call stack that already holds state, and the same discipline applies to what each frame can reach.\n\nIt also sets up the first project, a small harness that tests a function against the inputs its contract promises to handle. You now know why a harness that only tries the empty input can certify a broken function: the contract named a mutation promise, and the tests never exercised it. When you build that harness, the contract will decide the inputs, not the other way round.\n\nOne habit to carry out of this lesson. After you write a function that takes a container, ask which objects the caller still owns when it returns, and write that answer next to the docstring. If the answer is \"all of them\", the code must build new objects at every level the caller can still reach.",
+   "production": {
+    "skill_route": "skills/subject/subjects/computer-science.md",
+    "brief": "Close by naming what the trace enables in recursion and the contract harness, and give one habit.",
+    "must_include": [
+     "The link to recursion: frames add names to existing state",
+     "The link to the harness project: the contract chooses the inputs",
+     "The habit of stating ownership after a function returns"
+    ],
+    "continuity": [
+     "No new example; refer to tag_all and the empty-input observation.",
+     "Keep the voice plain; do not summarise the whole lesson again."
+    ],
+    "acceptance_checks": [
+     "Each forward link names a concrete next topic or project already in the course.",
+     "The habit is stated as an action, not a slogan."
+    ],
+    "depends_on_block_ids": [
+     "contract-close"
+    ]
+   }
+  }
+ ],
+ "artifacts": [
+  {
+   "id": "alias-identity-diagram"
+  },
+  {
+   "id": "copy-depth-lab"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "trace-tag-all",
+   "concepts": [
+    "cs.state-tracing",
+    "cs.aliasing-copying"
+   ],
+   "prompt": "The block above defines `label_rows`, a second helper with the same shape as `tag_all` but a different operation. Answer without running it. (1) Write the exact output of both prints. (2) Name the line that changes `rows`, the object it modifies, and every name that reaches that object. (3) The docstring says \"a new list of rows\". Is that true of the outer list? Is it true of the rows? (4) In JavaScript, with `let b = rows.slice(); const c = b;`, compare `b = b.concat([[\"new\"]])` with `b.push([[\"new\"]])`. In each case, what does `c` show afterwards, and why does only one of them change `c`?",
+   "response_type": "long-text",
+   "reference_block_ids": [
+    "label-rows-source",
+    "trace-line-by-line",
+    "trap-result",
+    "js-const-and-copy-depth"
+   ],
+   "evaluation": {
+    "mode": "manual"
+   },
+   "success_criteria": [
+    "Both outputs are `[['L', 'a', 'b'], ['L', 'c']]`, and the answer says the two names reach different outer lists whose values match because the rows are shared.",
+    "Identifies `row.insert(0, label)` as the mutation and names the shared rows as the objects it changes, reached by `rows[0]`, `result[0]`, and `row`.",
+    "Says the docstring is true for the outer list and false for the rows, because the caller's rows are the same objects.",
+    "Explains that `concat` rebinds `b` so `c` keeps two rows, while `push` mutates the array `c` also names, so `c` gains the row."
+   ],
+   "solution": "1. Both prints show `[['L', 'a', 'b'], ['L', 'c']]`. `rows` reaches outer list A, `labeled` reaches outer list B; the values match because the two rows are shared objects.\n\n2. `row.insert(0, label)` mutates the row that `row` points at. `rows[0]`, `result[0]`, and `row` are three names for that one list, and `rows[1]`, `result[1]`, and the second pass of `row` are three names for the other. Both outer lists reach the rows, so both show the change.\n\n3. True of the outer list: `labeled` is a new outer object. False of the rows: they are the caller's own row objects, now changed. That is the same half-true promise as `tag_all`.\n\n4. `b = b.concat([[\"new\"]])` builds a new array and moves the name `b`; `c` still shows `[[\"a\", \"b\"], [\"c\"]]` with the two original rows. `b.push([\"new\"])` mutates the array that `c` also names, so `c` shows three rows. Rebinding is invisible through another name; mutation is not."
+  },
+  {
+   "id": "repair-tag-contract",
+   "concepts": [
+    "cs.function-contracts",
+    "cs.aliasing-copying"
+   ],
+   "prompt": "Write a repaired `label_rows` as code text, for the same case as the previous exercise. Then state its contract in one or two sentences covering four things: inputs, return value, mutations, and failure cases, including the empty input.\n\nFinally, give the smallest input on which the original `label_rows` breaks its promise, and say why `[]` does not reveal the bug.",
+   "response_type": "code-text",
+   "reference_block_ids": [
+    "label-rows-source",
+    "contract-statement",
+    "repaired-source",
+    "contract-close"
+   ],
+   "evaluation": {
+    "mode": "manual"
+   },
+   "success_criteria": [
+    "The implementation returns new rows (for example `[[label, *row] for row in rows]`) and leaves the caller's rows unchanged.",
+    "The contract names the no-mutation promise, a concrete failure such as `TypeError` for a non-sequence, and the empty input.",
+    "The smallest failing input is one row such as `[[\"a\"]]`, and the answer explains that `[]` mutates nothing so the original passes it."
+   ],
+   "solution": "```python\ndef label_rows(rows, label):\n    \"\"\"Return a new outer list of new rows, each input row with label first.\n    Does not mutate rows or any list reachable from it. Empty rows returns [].\n    Raises TypeError if rows is not a sequence of lists.\n    \"\"\"\n    return [[label, *row] for row in rows]\n```\n\nContract: `label_rows(rows, label)` accepts a sequence of lists and any label value, returns a new outer list of new rows with `label` first, mutates nothing the caller can still reach, returns `[]` for an empty input, and raises `TypeError` if `rows` is not a sequence of lists.\n\nSmallest failing input for the original: `[[\"a\"]]`. The original inserts into the caller's row, so `rows` becomes `[[\"L\", \"a\"]]`. `[]` does not reveal it because the loop body never runs, so the broken insert never executes."
+  }
+ ],
+ "publication": "ready",
+ "created_at": "2026-12-03T02:20:00Z",
+ "updated_at": "2026-12-03T05:25:00Z",
+ "design_receipt": {
+  "schema_version": 2,
+  "designed_at": "2026-12-03T05:25:00Z",
+  "course_fingerprint": "ee968995d90cba8f41b30183f4442cd2f72c085c24a85a7cad78d40f60de250f",
+  "lesson_content_fingerprint": "68ac9b7e28620d72b26f9a31457d9b2fb58255060c2870be41c84f8f88faceed",
+  "skill_route": "skills/lesson-design/SKILL.md",
+  "review": "pass"
+ }
+}
