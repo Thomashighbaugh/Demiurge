@@ -109,6 +109,41 @@ Treat the named confusion as a possibility, not a diagnosis of this learner.
   data separate. Replace voluntary exposure with randomized assignment and
   ask which inference improves and which measurement or attrition limits remain.
 
+### Constitutional and legal order
+
+- **Build:** Start with a rule and ask which actor it binds, what it permits, and who
+  decides when it is breached. Separate a constitutional text from the doctrine that
+  interprets it.
+- **Research:** Inspect the provision together with a decision applying it. Check the
+  jurisdiction and the date before treating a doctrine as current.
+- **Show and check:** Map the rule to the actor and the remedy. Change the
+  interpreter or the amendment and ask what the same text now does. Distinguish a
+  legal requirement from a political practice.
+
+### Political economy and development
+
+- **Build:** Begin with an outcome such as growth, inequality, or state capacity, and
+  ask which mechanism is proposed. Separate the economic mechanism from the
+  political one that sustains it.
+- **Research:** Use a source with identification, not only a cross-national
+  correlation. Check the sample, the period, and the instrument before accepting the
+  mechanism.
+- **Show and check:** Identify the causal claim and its counterfactual. Change the
+  period or the comparator and ask whether the mechanism still predicts the outcome.
+  Distinguish a policy's effect from the selection of where it was tried.
+
+### Conflict, security, and peace
+
+- **Build:** Start with a conflict and separate the stated grievance from the
+  material and institutional conditions. Ask what a party's threat is meant to
+  change, and what would make it credible.
+- **Research:** Inspect a source that states the level of analysis (individual, state,
+  system) and the data it uses. Check whether the claim is about onset, duration, or
+  termination.
+- **Show and check:** Map the claim to its level of analysis and evidence. Change the
+  level and ask what the same evidence supports. Distinguish a correlated condition
+  from a cause of conflict, and a negotiated settlement from a durable peace.
+
 ## Source use
 
 Use [the source-use guide](../references/source-use.md). Catalog entries are

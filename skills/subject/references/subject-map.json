@@ -8,7 +8,9 @@
         {"id": "accounting.financial-accounting", "section": "Financial accounting", "aliases": ["accrual", "financial statements"], "capability": "Recognize one transaction and reconcile its entries and statements."},
         {"id": "accounting.managerial-cost", "section": "Managerial and cost accounting", "aliases": ["cost accounting", "relevant costs", "break-even"], "capability": "Compare the costs that change under a stated operating decision.", "bridges": [{"subject": "business", "when": "The operating alternatives and decision boundary need definition."}]},
         {"id": "accounting.audit-controls", "section": "Audit and controls", "aliases": ["auditing", "internal controls"], "capability": "Connect an assertion and control test to actual transaction evidence."},
-        {"id": "accounting.tax-reporting", "section": "Tax and reporting", "aliases": ["tax", "book-to-tax"], "capability": "Apply an inspected rule for the entity, jurisdiction, and reporting period."}
+        {"id": "accounting.tax-reporting", "section": "Tax and reporting", "aliases": ["tax", "book-to-tax"], "capability": "Apply an inspected rule for the entity, jurisdiction, and reporting period."},
+        {"id": "accounting.financial-analysis", "section": "Financial statement analysis", "aliases": ["financial analysis", "ratios", "liquidity", "profitability"], "capability": "Interpret a ratio from its inputs, basis, and period rather than as a verdict."},
+        {"id": "accounting.sustainability-reporting", "section": "Non-financial and sustainability reporting", "aliases": ["sustainability reporting", "ESG", "emissions", "non-financial"], "capability": "Trace a disclosed non-financial figure to its boundary and estimation method."}
       ]
     },
     "artificial-intelligence": {
@@ -48,7 +50,10 @@
         {"id": "business.operations", "section": "Operations", "aliases": ["operations management", "throughput", "queues"], "capability": "Identify which process constraint changes throughput or waiting time."},
         {"id": "business.marketing", "section": "Marketing", "aliases": ["conversion", "customer acquisition", "attribution"], "capability": "Connect a customer outcome to the cohort and comparison that support it.", "bridges": [{"subject": "psychology", "when": "A behavioral mechanism needs measured support."}, {"subject": "math", "when": "Sampling uncertainty blocks the experiment comparison."}]},
         {"id": "business.organizations", "section": "Organizations", "aliases": ["organizational behavior", "management"], "capability": "Trace authority, information, and incentives through an observed workflow."},
-        {"id": "business.finance-entrepreneurship", "section": "Finance and entrepreneurship", "aliases": ["runway", "unit economics", "startup finance"], "capability": "Compare profit, cash timing, and financing needs under stated assumptions.", "bridges": [{"subject": "accounting", "when": "Recognition and collection must be reconciled."}]}
+        {"id": "business.finance-entrepreneurship", "section": "Finance and entrepreneurship", "aliases": ["runway", "unit economics", "startup finance"], "capability": "Compare profit, cash timing, and financing needs under stated assumptions.", "bridges": [{"subject": "accounting", "when": "Recognition and collection must be reconciled."}]},
+        {"id": "business.analytics-decisions", "section": "Analytics and evidence in decisions", "aliases": ["analytics", "metrics", "decision analysis", "evidence"], "capability": "Connect a metric to the decision it would change and the assumption it rests on.", "bridges": [{"subject": "math", "when": "The estimator or its uncertainty is the blocking step."}]},
+        {"id": "business.negotiation-incentives", "section": "Negotiation and incentives", "aliases": ["negotiation", "incentives", "contracts", "principal-agent"], "capability": "Predict behavior from the incentive a contract creates and check it against the outcome.", "bridges": [{"subject": "economics", "when": "The mechanism needs a formal incentive or equilibrium argument."}]},
+        {"id": "business.global-regulatory", "section": "Global and regulatory context", "aliases": ["regulation", "global business", "trade", "compliance"], "capability": "Identify which rule binds a cross-border decision and which body enforces it.", "bridges": [{"subject": "political-science", "when": "Institutions or jurisdiction decide what is permitted."}]}
       ]
     },
     "chemical-engineering": {
@@ -113,6 +118,7 @@
       "title": "Mathematics",
       "guide": "skills/subject/subjects/math.md",
       "subfields": [
+        {"id": "math.logic-proof", "section": "Logic and proof", "aliases": ["logic", "proof", "quantifiers", "induction", "counterexample"], "capability": "Identify the inference rule a proof uses and test whether a claim survives a counterexample.", "bridges": [{"subject": "philosophy", "when": "The validity of the argument form, not the object, is what fails."}]},
         {"id": "math.arithmetic-algebra", "section": "Arithmetic and algebra", "aliases": ["algebra", "arithmetic", "equations"], "capability": "Justify symbolic operations and check the conditions they preserve."},
         {"id": "math.geometry-trigonometry", "section": "Geometry and trigonometry", "aliases": ["geometry", "trigonometry", "vectors"], "capability": "Relate geometric constraints to a calculation or proof."},
         {"id": "math.calculus", "section": "Calculus", "aliases": ["derivatives", "integrals", "limits"], "capability": "Explain local change or accumulation from a stated function."},
@@ -149,7 +155,10 @@
         {"id": "political-science.international-relations", "section": "International relations", "aliases": ["IR", "diplomacy", "geopolitics"], "capability": "Weigh explanations of a dated international decision against discriminating evidence."},
         {"id": "political-science.policy-administration", "section": "Public policy and administration", "aliases": ["public policy", "public administration"], "capability": "Separate policy adoption, delivery, take-up, and measured outcomes."},
         {"id": "political-science.political-behavior", "section": "Political behavior", "aliases": ["voting", "elections", "polling"], "capability": "Interpret a political measure using its population, coverage, and question."},
-        {"id": "political-science.research-methods", "section": "Research methods", "aliases": ["political methodology", "causal inference", "research methods"], "capability": "Assess a political claim through selection, measurement, and identification.", "bridges": [{"subject": "math", "when": "A statistical assumption or uncertainty calculation blocks the political inference."}]}
+        {"id": "political-science.research-methods", "section": "Research methods", "aliases": ["political methodology", "causal inference", "research methods"], "capability": "Assess a political claim through selection, measurement, and identification.", "bridges": [{"subject": "math", "when": "A statistical assumption or uncertainty calculation blocks the political inference."}]},
+        {"id": "political-science.constitutional-law", "section": "Constitutional and legal order", "aliases": ["constitution", "constitutional law", "legal order", "judicial review"], "capability": "Map a rule to the actor it binds, the remedy, and the interpreter."},
+        {"id": "political-science.political-economy", "section": "Political economy and development", "aliases": ["political economy", "development", "state capacity", "growth"], "capability": "Separate an economic mechanism from the political one that sustains it."},
+        {"id": "political-science.conflict-security", "section": "Conflict, security, and peace", "aliases": ["conflict", "security", "war", "peace"], "capability": "State the level of analysis and whether the claim concerns onset, duration, or termination."}
       ]
     },
     "psychology": {
@@ -161,7 +170,24 @@
         {"id": "psychology.social-personality", "section": "Social and personality", "aliases": ["social psychology", "personality", "traits"], "capability": "Weigh trait and situation explanations using repeated, comparable observations."},
         {"id": "psychology.biological-psychology", "section": "Biological psychology", "aliases": ["neuroscience", "neural signals"], "capability": "Connect a biological measurement to the behavioral claim it can support.", "bridges": [{"subject": "biology", "when": "The proposed biological mechanism needs a bounded explanation."}]},
         {"id": "psychology.clinical", "section": "Clinical psychology", "aliases": ["clinical psychology", "diagnostic criteria"], "capability": "Interpret educational clinical evidence without diagnosing a person from a case."},
-        {"id": "psychology.research-methods", "section": "Research methods", "aliases": ["psychometrics", "measurement", "research methods"], "capability": "Assess a construct measure through reliability, validity, comparison, and replication.", "bridges": [{"subject": "math", "when": "An inference or measurement calculation blocks the psychological claim."}]}
+        {"id": "psychology.research-methods", "section": "Research methods", "aliases": ["psychometrics", "measurement", "research methods"], "capability": "Assess a construct measure through reliability, validity, comparison, and replication.", "bridges": [{"subject": "math", "when": "An inference or measurement calculation blocks the psychological claim."}]},
+        {"id": "psychology.perception", "section": "Sensation and perception", "aliases": ["perception", "sensation", "illusions", "psychophysics"], "capability": "Locate an effect at the sensory, perceptual, or decisional stage."},
+        {"id": "psychology.motivation-emotion", "section": "Motivation, emotion, and stress", "aliases": ["motivation", "emotion", "stress", "arousal"], "capability": "Separate physiological, behavioral, and self-reported channels of an affective claim."},
+        {"id": "psychology.language-thought", "section": "Language and thought", "aliases": ["language", "psycholinguistics", "comprehension", "cognition"], "capability": "Map a linguistic task to the process it isolates and to the alternative that fits the same data."},
+        {"id": "psychology.individual-differences", "section": "Individual differences and assessment", "aliases": ["personality", "intelligence", "individual differences", "assessment"], "capability": "Read a score against its norm group, reliability, and validity evidence."}
+      ]
+    },
+    "philosophy": {
+      "title": "Philosophy",
+      "guide": "skills/subject/subjects/philosophy.md",
+      "subfields": [
+        {"id": "philosophy.logic-argument", "section": "Logic and argument form", "aliases": ["logic", "validity", "fallacies", "argument"], "capability": "Reconstruct an argument in premise-conclusion form and name the inference rule that licenses it."},
+        {"id": "philosophy.formal-systems", "section": "Truth, validity, and formal systems", "aliases": ["truth tables", "predicate logic", "modal logic", "completeness", "soundness"], "capability": "Separate syntax, semantics, and proof for a formal claim and test it in a model.", "bridges": [{"subject": "math", "when": "A proof-technique or quantifier step is the actual difficulty."}]},
+        {"id": "philosophy.epistemology", "section": "Epistemology", "aliases": ["knowledge", "justification", "skepticism", "testimony", "evidence"], "capability": "State what justifies a belief and name a defeater that would remove it.", "bridges": [{"subject": "psychology", "when": "The evidence claim depends on how people actually form and report beliefs."}]},
+        {"id": "philosophy.metaphysics-ontology", "section": "Metaphysics and ontology", "aliases": ["ontology", "existence", "identity", "personal identity", "modality", "causation"], "capability": "State what a theory is committed to existing and test that commitment against a hard case."},
+        {"id": "philosophy.ethics-political", "section": "Ethics and political philosophy", "aliases": ["ethics", "morality", "justice", "political philosophy", "normative"], "capability": "Apply a stated normative criterion to a case and locate the premise in dispute.", "bridges": [{"subject": "political-science", "when": "Institutions, feasibility, or measured political behavior decide the claim."}]},
+        {"id": "philosophy.science-mind", "section": "Philosophy of science and mind", "aliases": ["philosophy of science", "philosophy of mind", "consciousness", "induction", "explanation"], "capability": "Name the inference form in a scientific or mental-state claim and its failure mode.", "bridges": [{"subject": "artificial-intelligence", "when": "A capability or evaluation claim about a system is doing the philosophical work."}]},
+        {"id": "philosophy.method-interpretation", "section": "Philosophical method and interpretation", "aliases": ["exegesis", "interpretation", "thought experiment", "conceptual analysis"], "capability": "Reconstruct a text's argument and steelman its strongest objection before judging it.", "bridges": [{"subject": "history", "when": "The text's own vocabulary and period constrain what it could have meant."}]}
       ]
     }
   }

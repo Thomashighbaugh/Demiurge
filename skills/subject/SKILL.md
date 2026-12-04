@@ -80,6 +80,7 @@ implementation while biology owns the claim.
 | chemical-engineering | [Chemical engineering](subjects/chemical-engineering.md) | `teachers/chemical-engineering/SOUL.md` |
 | political-science | [Political science](subjects/political-science.md) | `teachers/political-science/SOUL.md` |
 | psychology | [Psychology](subjects/psychology.md) | `teachers/psychology/SOUL.md` |
+| philosophy | [Philosophy](subjects/philosophy.md) | `teachers/philosophy/SOUL.md` |
 
 Every subject above has a lead teacher. A teacher's SOUL states how the field
 judges evidence: its inference forms, burden of proof, and characteristic

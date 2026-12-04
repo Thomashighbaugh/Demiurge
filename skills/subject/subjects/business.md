@@ -95,6 +95,41 @@ Treat the named confusion as a possibility, not a diagnosis of this learner.
   margin, cash needs, or both change. Any runway graph must use the same
   financing and operating assumptions.
 
+### Analytics and evidence in decisions
+
+- **Build:** Start with a decision and the quantity that would change it. Separate
+  the metric, the model, and the decision rule. A dashboard does not decide; ask
+  which reading of it would reverse the choice.
+- **Research:** Inspect a source on decision analysis or applied statistics that
+  states the estimator and its assumptions. Check whether the evidence is an
+  experiment, an observational study, or a simulation before using it.
+- **Show and check:** Map the metric to the decision, then to the assumption that
+  makes it informative. Change the sample or the period and ask whether the same
+  decision follows. Distinguish correlation with the outcome from an effect on it.
+
+### Negotiation and incentives
+
+- **Build:** Begin with two parties, their alternatives, and their information.
+  Distinguish the position from the interest, and the surplus from its division.
+  Name the incentive a contract creates before judging the behavior it produced.
+- **Research:** Use a negotiation or contract-theory source that states the
+  reservation value, the information asymmetry, and the mechanism.
+- **Show and check:** Write the walk-away alternative for each side, then ask which
+  agreement beats both. Change who holds information and ask which offers become
+  credible. Predict behavior from the incentive, then check it against the outcome.
+
+### Global and regulatory context
+
+- **Build:** Start with a decision whose terms cross a border or a regulator.
+  Separate the market question from the legal and political one, and the tariff from
+  the currency and the compliance cost.
+- **Research:** Inspect the actual rule or agreement in force, with its jurisdiction
+  and date. Check whether a claim about "global markets" rests on a specific treaty,
+  standard, or local law.
+- **Show and check:** Identify which constraint binds and which body enforces it.
+  Change the jurisdiction and ask what survives. Distinguish a legal requirement
+  from a practice that is merely common.
+
 ## Source use
 
 Use [the source-use guide](../references/source-use.md). Catalog entries are

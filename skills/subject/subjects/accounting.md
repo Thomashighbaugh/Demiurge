@@ -80,6 +80,31 @@ Treat the named confusion as a possibility, not a diagnosis of this learner.
   the date or entity type and ask which conditions require fresh verification.
   Do not extend the example into another jurisdiction by analogy.
 
+### Financial statement analysis
+
+- **Build:** Work from one entity's statements across two periods. Separate the
+  arithmetic of a ratio from the interpretation it invites: liquidity, leverage,
+  turnover, and profitability measure different things and none is a verdict.
+  State the entity, the period, and the measurement basis before every comparison.
+- **Research:** Use a text that shows the ratio with its inputs and a worked
+  comparison across firms in one industry. Check the accounting basis and the
+  period length before trusting a benchmark.
+- **Show and check:** Map each ratio input to a line on the statement, then compute
+  it. Change the basis (accrual to cash) or the period and ask which ratios move
+  and why. Ask what a ratio cannot see: off-balance obligations, related parties,
+  and accounting-policy choices.
+
+### Non-financial and sustainability reporting
+
+- **Build:** Start with a claim about an entity's environmental or social
+  performance and ask what measured quantity supports it. Separate an accounting
+  standard from a voluntary framework, and an emission estimate from a measurement.
+- **Research:** Inspect the framework in force (ISSB, GRI, or a jurisdictional
+  rule), including what scope 1, 2, and 3 emissions and materiality mean in it.
+- **Show and check:** Trace one disclosed figure from the boundary definition to
+  the calculation. Change the reporting boundary or the estimation method and ask
+  how the number changes. Distinguish a comparable standard from a marketing metric.
+
 ## Source use
 
 Use [the source-use guide](../references/source-use.md). Catalog entries are

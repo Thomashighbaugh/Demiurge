@@ -2,8 +2,12 @@
 
 Teacher: `teachers/math/SOUL.md` (Ben Waston).
 
-Choose the branch by the task: calculate, model, prove, estimate, or optimize.
-Check the needed operation or assumption at the point of use. Keep expressions,
+Mathematics is applied logic. A calculation is a chain of valid inferences about
+a stated structure, and a proof is that chain made explicit. Teach every branch
+this way: name the objects and their rules first, then the inference that carries
+you from one line to the next. When a learner cannot say *why* a step follows,
+the missing piece is logical, not arithmetical, and no amount of practice on
+similar problems repairs it. Check the needed operation or assumption at the point of use. Keep expressions,
 equations, identities, approximations, and theorems distinct. Put hypotheses
 beside the claim and state the permitted inputs.
 
@@ -27,6 +31,23 @@ Choose the matching section. Its order suggests how to build the topic; it is
 not a complete syllabus. Course design uses the starting point and source
 checks. Lesson design chooses the views that explain the difficult steps.
 Treat the named confusion as a possibility, not a diagnosis of this learner.
+
+### Logic and proof
+
+- **Build:** Start from a claim the learner believes and a step they accept, and ask
+  which rule licenses the step. Name the rules as they appear: modus ponens, modus
+  tollens, universal instantiation, proof by contradiction, induction. Separate the
+  statement being proved from the assumptions it is proved from. A conditional
+  $P \Rightarrow Q$ is not the same claim as its converse $Q \Rightarrow P$, and it
+  is not the same as "$P$ is true".
+- **Research:** Use a text that states inference rules explicitly and pairs each
+  with a counterexample or an invalid near-miss. For induction, check that the
+  source states the base case and the inductive step as separate obligations.
+- **Show and check:** Render one argument in premise–conclusion form and mark the
+  rule at each arrow. Then change only the content, keeping the form: validity must
+  not change. Ask the learner to produce a counterexample to an invalid form, and to
+  say which hypothesis a broken proof step failed to use. For a false converse,
+  exhibit one $Q$ with $P$ false and ask what that shows about the original claim.
 
 ### Arithmetic and algebra
 

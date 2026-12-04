@@ -87,7 +87,7 @@ class LearnerTests(unittest.TestCase):
         harness = ROOT / "skills/learning-orchestrator/scripts/validate_harness.py"
         result = subprocess.run([sys.executable, str(harness)], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("12 subjects, 12 teachers", result.stdout)
+        self.assertIn("13 subjects, 13 teachers", result.stdout)
 
     def test_harness_validates_version_two_examples_and_composed_lessons(self):
         harness = ROOT / "skills/learning-orchestrator/scripts/validate_harness.py"

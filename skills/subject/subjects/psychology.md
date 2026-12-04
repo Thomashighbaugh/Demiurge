@@ -114,6 +114,51 @@ Treat the named confusion as a possibility, not a diagnosis of this learner.
   Inspect actual protocol, uncertainty, and replication evidence separately
   from any toy model.
 
+### Sensation and perception
+
+- **Build:** Start with a physical stimulus and a reported experience, and keep
+  them separate. Show that perception is inference: constant objects from changing
+  retinal images, and boundaries imposed on a continuous signal.
+- **Research:** Use a perception text that states the stimulus parameters and the
+  measured response. Check whether the effect is sensory, perceptual, or decisional.
+- **Show and check:** Vary one stimulus dimension and predict the report before
+  showing it. Ask which stage the illusion locates — encoding, inference, or
+  judgment — and what measurement would separate them.
+
+### Motivation, emotion, and stress
+
+- **Build:** Begin with a behavior that needs explaining and ask what energy,
+  direction, and persistence it shows. Distinguish a physiological response from a
+  self-reported feeling and from an inferred motive.
+- **Research:** Inspect a source that states the arousal or appraisal model and the
+  measure used. Check whether the evidence is physiological, behavioral, or
+  self-report before combining them.
+- **Show and check:** Separate the three channels and ask whether they agree. Change
+  the appraisal or the context and predict which channel moves. Distinguish a
+  correlate of stress from a causal contributor to it.
+
+### Language and thought
+
+- **Build:** Start with a sentence the learner produces and ask what representation
+  it requires. Separate competence from performance, and comprehension from
+  production.
+- **Research:** Use a psycholinguistics or cognitive text that states the task, the
+  reaction-time or error measure, and the model it supports.
+- **Show and check:** Map the task to the process it is meant to isolate, then ask
+  what else could produce the same latency. Change the task demand and predict the
+  effect. Distinguish a linguistic universal from a property of the sampled language.
+
+### Individual differences and assessment
+
+- **Build:** Compare two people on one measured trait. Separate the construct from
+  the instrument, and a rank difference from an absolute one. Ask whether the score
+  is norm-referenced or criterion-referenced.
+- **Research:** Inspect a source that reports reliability, validity evidence, and
+  the norming sample for the instrument. Check the population before generalizing.
+- **Show and check:** Trace a score from item responses to the reported value. Change
+  the norm group and ask what the same score now means. Distinguish a stable trait
+  from a claim about one response, and a group difference from a claim about a person.
+
 ## Source use
 
 Use [the source-use guide](../references/source-use.md). Catalog entries are
