@@ -17,9 +17,11 @@ fi
 shift || true
 
 FORCE=""
+GITFLAG=""
 for arg in "$@"; do
 	case "$arg" in
 	--force) FORCE="--force" ;;
+	--git) GITFLAG="--git" ;;
 	*)
 		echo "unknown option: $arg" >&2
 		exit 2
@@ -52,9 +54,20 @@ else
 fi
 
 python3 "$REPO/skills/demiurge-init/scripts/init_workspace.py" \
-	--repo "$REPO" --target "$TARGET" $FORCE
+	--repo "$REPO" --target "$TARGET" $FORCE $GITFLAG
+
+# Re-lock the workspace flake so nix develop uses the harness we just updated.
+rm -f "$TARGET/flake.lock"
 
 echo
 echo "Workspace ready: $TARGET"
+if command -v nix >/dev/null 2>&1; then
+	echo "Environment: cd $(printf '%q' "$TARGET") && nix develop    # then run opencode"
+else
+	echo "Environment: install Nix, then run 'nix develop' in the workspace; or install python3 and ffmpeg yourself"
+fi
+if [[ -z "$GITFLAG" ]]; then
+	echo "Version control: none by default. Run 'git init' in the workspace for your own history."
+fi
 echo "Start it with:  cd $(printf '%q' "$TARGET") && opencode"
 echo "Then run:       /demiurge-teach <what you want to learn>"

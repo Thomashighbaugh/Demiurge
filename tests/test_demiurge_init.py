@@ -39,6 +39,38 @@ class WorkspaceTests(unittest.TestCase):
             init_workspace(ROOT, target, force=True)
             self.assertIn("$schema", (target / "opencode.jsonc").read_text())
 
+    def test_workspace_links_the_harness_and_ignores_learner_data(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "ws"
+            init_workspace(ROOT, target)
+            self.assertTrue((target / "skills").is_symlink())
+            self.assertTrue((target / "skills/learning-orchestrator/SKILL.md").is_file())
+            self.assertTrue((target / "teachers").is_symlink())
+            self.assertTrue((target / "AGENTS.md").is_file())
+            self.assertIn("learners/", (target / ".gitignore").read_text())
+            self.assertIn("/demiurge-teach", (target / "README.md").read_text())
+            flake = (target / "flake.nix").read_text()
+            self.assertIn(f'path:{ROOT}', flake)
+            self.assertIn("devShells = demiurge.devShells;", flake)
+
+    def test_git_flag_initialises_an_empty_repository(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "ws"
+            result = init_workspace(ROOT, target, git_init=True)
+            self.assertTrue((target / ".git").is_dir())
+            self.assertTrue(any("git repository" in note for note in result["notes"]))
+
+    def test_inherited_harness_git_directory_is_removed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "copy"
+            (target / "skills/learning-orchestrator").mkdir(parents=True)
+            (target / "skills/learning-orchestrator/SKILL.md").write_text("x")
+            (target / "AGENTS.md").write_text("x")
+            (target / ".git").mkdir()
+            result = init_workspace(ROOT, target)
+            self.assertFalse((target / ".git").exists())
+            self.assertTrue(any("Removed" in note for note in result["notes"]))
+
     def test_print_mode_writes_nothing(self):
         with tempfile.TemporaryDirectory() as temporary:
             target = Path(temporary) / "Demiurge"
