@@ -14,3 +14,4 @@ __pycache__/
 docs/superpowers/
 .opencode/state/
 node_modules/
+outputs/
