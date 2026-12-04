@@ -11,6 +11,10 @@
    xmlns:svg="http://www.w3.org/2000/svg">
   <defs
      id="defs1" />
+  <style type="text/css">
+    path { fill: #000000; }
+    @media (prefers-color-scheme: dark) { path { fill: #ffffff; } }
+  </style>
   <g
      id="layer1"
      transform="translate(-4.3860331,173.23515)">
