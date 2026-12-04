@@ -49,6 +49,9 @@ class WorkspaceTests(unittest.TestCase):
             self.assertTrue((target / "AGENTS.md").is_file())
             self.assertIn("learners/", (target / ".gitignore").read_text())
             self.assertIn("/demiurge-teach", (target / "README.md").read_text())
+            flake = (target / "flake.nix").read_text()
+            self.assertIn(f'path:{ROOT}', flake)
+            self.assertIn("devShells = demiurge.devShells;", flake)
 
     def test_git_flag_initialises_an_empty_repository(self):
         with tempfile.TemporaryDirectory() as temporary:

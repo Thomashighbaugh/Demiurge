@@ -78,7 +78,7 @@ opencode
 
 The script clones Demiurge under `~/.local/share/demiurge/repo`, writes an `opencode.jsonc` that points at that clone, and copies the commands and agents into the workspace. It also links `skills/`, `teachers/`, and `AGENTS.md` back to the clone, so the commands' relative paths work, and writes a `.gitignore` that keeps learner data out of version control. Courses and learner records stay in the workspace; the checkout stays clean.
 
-For the full environment (Python, ffmpeg, Node, Chrome), run `nix develop ~/.local/share/demiurge/repo` in the workspace before starting OpenCode. Without Nix, install `python3` and `ffmpeg` yourself.
+For the full environment (Python, ffmpeg, Node, Chrome), run `cd ~/Demiurge && nix develop`. The workspace's `flake.nix` delegates to the harness's devShell, so no path argument is needed. Without Nix, install `python3` and `ffmpeg` yourself.
 
 No version control is created for the workspace. If you installed into a copy of the checkout, the inherited `.git` is removed; run `git init` in the workspace to keep your own history, or pass `--git` to the installer to do it for you. Pass `--force` to rewrite an existing config.
 

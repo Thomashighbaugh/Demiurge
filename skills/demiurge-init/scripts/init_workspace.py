@@ -67,6 +67,16 @@ def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = 
                     (destination / source.name).write_text(source.read_text())
         (target / '.gitignore').write_text(
             'learners/\ncourses/\noutput/\nmedia/\naudio_out/\n.opencode/state/\n')
+        flake = target / 'flake.nix'
+        if not flake.exists():
+            flake.write_text(
+                '{\n'
+                '  description = "Demiurge workspace environment";\n'
+                f'  inputs.demiurge.url = "path:{repo}";\n'
+                '  outputs = { self, demiurge }: {\n'
+                '    devShells = demiurge.devShells;\n'
+                '  };\n'
+                '}\n')
         if git_init and not (target / '.git').exists():
             subprocess.run(['git', 'init', '-q', str(target)], check=True)
             notes.append('Initialised an empty git repository')
@@ -82,8 +92,9 @@ def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = 
             'Learner records live in `learners/`; course plans live in `courses/`.\n'
             f'The harness itself stays in `{repo}`, linked here as `skills/`, `teachers/`, '
             'and `AGENTS.md`.\n\n'
-            'Environment: run `nix develop ' + str(repo) + '` before starting OpenCode to get '
-            'Python, ffmpeg, Node, and Chrome. Without Nix, install `python3` and `ffmpeg` '
+            'Environment: run `nix develop` in this directory before starting OpenCode to get '
+            'Python, ffmpeg, Node, and Chrome (`flake.nix` delegates to '
+            f'`{repo}`). Without Nix, install `python3` and `ffmpeg` '
             'yourself.\n\n'
             + vcs_note +
             'Start OpenCode in this directory and run `/demiurge-teach <topic>`.\n')
