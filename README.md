@@ -76,7 +76,7 @@ cd ~/Demiurge-workspace
 opencode
 ```
 
-The script clones Demiurge under `~/.local/share/demiurge/repo`, writes an `opencode.jsonc` that points at that clone, and copies the commands and agents into the workspace. Courses and learner records stay in the workspace; the checkout stays clean. Pass `--force` to rewrite an existing config.
+The script clones Demiurge under `~/.local/share/demiurge/repo`, writes an `opencode.jsonc` that points at that clone, and copies the commands and agents into the workspace. It also links `skills/`, `teachers/`, and `AGENTS.md` back to the clone, so the commands' relative paths work, and writes a `.gitignore` that keeps learner data out of version control. Courses and learner records stay in the workspace; the checkout stays clean. Pass `--force` to rewrite an existing config.
 
 ### Or use the checkout directly
 

@@ -34,6 +34,15 @@ def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = 
         target.mkdir(parents=True, exist_ok=True)
         for folder in ('learners', 'courses'):
             (target / folder).mkdir(exist_ok=True)
+        # The commands and skills address `skills/...` relative to the workspace
+        # root, so link the harness in rather than duplicating it.
+        for name in ('skills', 'teachers'):
+            link = target / name
+            if not link.exists() and not link.is_symlink():
+                link.symlink_to(repo / name, target_is_directory=True)
+        agents_md = target / 'AGENTS.md'
+        if not agents_md.exists() and not agents_md.is_symlink():
+            agents_md.symlink_to(repo / 'AGENTS.md')
         for source_dir, name in ((repo / '.opencode/commands', 'commands'),
                                  (repo / '.opencode/agents', 'agents')):
             if source_dir.is_dir():
@@ -41,8 +50,16 @@ def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = 
                 destination.mkdir(parents=True, exist_ok=True)
                 for source in sorted(source_dir.glob('*.md')):
                     (destination / source.name).write_text(source.read_text())
+        (target / '.gitignore').write_text(
+            'learners/\ncourses/\noutput/\nmedia/\naudio_out/\n.opencode/state/\n')
+        (target / 'README.md').write_text(
+            '# Demiurge workspace\n\n'
+            'Learner records live in `learners/`; course plans live in `courses/`.\n'
+            f'The harness itself stays in `{repo}`, linked here as `skills/`, `teachers/`, '
+            'and `AGENTS.md`.\n\n'
+            'Start OpenCode in this directory and run `/demiurge-teach <topic>`.\n')
         config_path.write_text(json.dumps(config, indent=2) + '\n')
-    return {'target': str(target), 'config': config}
+    return {'target': str(target), 'config': config, 'repo': str(repo)}
 
 
 def main():
@@ -60,7 +77,12 @@ def main():
         print(json.dumps(result['config'], indent=2))
         return
     print(f'Workspace: {result["target"]}')
-    print('Next: cd there and run opencode.')
+    print(f'Harness:   {result["repo"]}')
+    commands = Path(result["target"]) / '.opencode/commands'
+    count = len(list(commands.glob('*.md'))) if commands.is_dir() else 0
+    print(f'Commands:  {count} in .opencode/commands')
+    print(f'Skills:    skills -> {result["repo"]}/skills')
+    print('Next: cd there, run opencode, then /demiurge-teach <topic>.')
     return 0
 
 
