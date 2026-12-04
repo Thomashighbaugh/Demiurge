@@ -82,6 +82,8 @@ For the full environment (Python, ffmpeg, Node, Chrome), run `cd ~/Demiurge && n
 
 No version control is created for the workspace. If you installed into a copy of the checkout, the inherited `.git` is removed; run `git init` in the workspace to keep your own history, or pass `--git` to the installer to do it for you. Pass `--force` to rewrite an existing config.
 
+The installer reloads OpenCode when `opencode2` is on `PATH`. If a background service started before the workspace existed, it can keep the location it first resolved; `opencode2 reload` (or `opencode2 service restart`) makes it discover `~/Demiurge` and its `.opencode/commands`.
+
 ### Or use the checkout directly
 
 Clone Demiurge once and use this folder as your learning workspace:

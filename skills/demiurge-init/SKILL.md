@@ -23,6 +23,8 @@ It also creates `learners/` and `courses/`, writes a `.gitignore` that excludes 
 
 For the full environment (Python, ffmpeg, Node, Chrome), run `nix develop` in the workspace; its `flake.nix` delegates to the checkout's devShell. Without Nix, install `python3` and `ffmpeg` yourself.
 
+If the workspace opens without the `/demiurge-*` commands, run `opencode2 reload` (or `opencode2 service restart`). A background service that started before the workspace existed can hold the location it first resolved, so it never reads the workspace's `.opencode/commands`.
+
 Then start OpenCode from the target:
 
 ```bash

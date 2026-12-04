@@ -97,7 +97,11 @@ def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = 
             f'`{repo}`). Without Nix, install `python3` and `ffmpeg` '
             'yourself.\n\n'
             + vcs_note +
-            'Start OpenCode in this directory and run `/demiurge-teach <topic>`.\n')
+            'Start OpenCode in this directory and run `/demiurge-teach <topic>`.\n\n'
+            'If OpenCode opens here without the `/demiurge-*` commands, run '
+            '`opencode2 reload` or `opencode2 service restart` once: a background '
+            'service started before this directory existed can keep the location it '
+            'first resolved.\n')
         config_path.write_text(json.dumps(config, indent=2) + '\n')
     return {'target': str(target), 'config': config, 'repo': str(repo),
             'notes': notes if write else []}

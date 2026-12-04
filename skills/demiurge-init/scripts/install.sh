@@ -69,5 +69,11 @@ fi
 if [[ -z "$GITFLAG" ]]; then
 	echo "Version control: none by default. Run 'git init' in the workspace for your own history."
 fi
+if command -v opencode2 >/dev/null 2>&1; then
+	echo "Reloading OpenCode so it discovers $TARGET"
+	opencode2 reload >/dev/null 2>&1 || true
+elif command -v opencode >/dev/null 2>&1; then
+	opencode reload >/dev/null 2>&1 || true
+fi
 echo "Start it with:  cd $(printf '%q' "$TARGET") && opencode"
 echo "Then run:       /demiurge-teach <what you want to learn>"
