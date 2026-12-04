@@ -17,7 +17,7 @@ results and uncertainty; use tables and code for
 exact computations. Simulations should reveal the effect of a meaningful
 choice, such as a threshold, policy, sample, or step size.
 
-No AI teacher is assigned by default. CS supports implementation; math supports
+The artificial-intelligence teacher owns evaluation and model claims. CS supports implementation; math supports
 the needed derivation; the application subject defines labels and acceptable
 errors. Keep the AI explanation responsible for the model and its evidence.
 

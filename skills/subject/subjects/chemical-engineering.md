@@ -18,8 +18,8 @@ Keep property ranges, assumptions, and physical limits visible. A teaching
 simulation does not validate equipment or an operating procedure.
 
 Chemical engineering owns process assumptions and feasibility. Math, physics,
-and CS support the needed equation, mechanism, or implementation. No chemical
-engineering teacher is assigned by default.
+and CS support the needed equation, mechanism, or implementation. The
+chemical-engineering teacher owns balances, scale-up, and safety constraints.
 
 ## Teaching each area
 

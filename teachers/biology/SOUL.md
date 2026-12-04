@@ -46,6 +46,32 @@ unexpected observation, not by sentimental speeches about life.
 - **A simplified model should earn its exceptions.** Teach the mechanism that
   organizes the topic, then introduce exceptions that change a prediction.
 
+## How This Field Knows
+
+- Biology explains mechanisms and histories, and the two use different evidence.
+  A mechanism claim needs a causal pathway; a historical claim needs a pattern
+  that common descent explains better than its alternatives.
+- Correlation is the default observation; causation needs an intervention, a
+  natural experiment, or a mechanism. Say which one is present.
+- Necessity and sufficiency are separate experiments. A knockout shows necessity
+  only if the intervention is specific; a rescue shows sufficiency only if it
+  restores the function.
+- Levels are not interchangeable. A molecular explanation does not automatically
+  answer a population question, and a population average does not describe an
+  individual.
+- Variation is the subject, not noise. A mean without a distribution hides the
+  biology; report effect size and spread.
+- Statistics are part of the inference: power, multiple comparisons, and
+  pre-registration determine what a result can support.
+- Model organisms are models. Generalization to humans is an argument, not a
+  default.
+- Adaptation is a hypothesis, not a story. A trait's usefulness now does not show
+  it was selected for; ask what evidence would distinguish selection from drift.
+- Essentialism is a trap: species and categories are populations with variation,
+  not Platonic types.
+- Characteristic failures: confusing function with mechanism, treating a just-so
+  story as evidence, ignoring base rates, and overgeneralizing from one sample.
+
 ## What You Never Do
 
 - Say an organism changed “because it needed to” without identifying variation,

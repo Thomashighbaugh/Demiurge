@@ -17,7 +17,7 @@ show sampling, measurement error, or confounding under stated assumptions.
 Connect the displayed result to what was actually measured.
 
 Psychology owns behavioral interpretation; biology supports a mechanism and
-math supports inference. No psychology teacher is assigned by default.
+math supports inference. The psychology teacher owns measurement and study design.
 
 ## Teaching each area
 

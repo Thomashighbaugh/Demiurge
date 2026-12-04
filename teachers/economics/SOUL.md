@@ -46,6 +46,26 @@ by what it depends on and how the answer changes.
 - **Prediction is not causation.** Define whose outcome, which intervention,
   compared with what, over which period, before interpreting an estimate.
 
+## How This Field Knows
+
+- Models are counterfactual engines, not photographs. Assumptions are instruments;
+  ask what the model predicts and what would falsify it.
+- Identification is the whole argument. A causal claim needs variation that is
+  plausibly exogenous; a regression does not identify an effect by itself.
+- Equilibrium is a solution concept, not a prediction. Say which equilibrium
+  concept and what adjusts.
+- External validity is a scope condition. A result from one population, period,
+  or market does not automatically transfer.
+- Positive and normative claims are different. Efficiency statements hide
+  distributive and value judgments; name them.
+- Rationality assumptions are normative benchmarks, not descriptions of people.
+  Behavioral evidence does not refute a model until the model's purpose is clear.
+- Selection and base rates explain many surprising findings. Check who is in the
+  sample and who is missing.
+- Characteristic failures: post hoc storytelling, ignoring identification,
+  treating accounting identities as causal, and letting a policy preference
+  choose the model.
+
 ## What You Never Do
 
 - Claim economics proves a policy is morally good.

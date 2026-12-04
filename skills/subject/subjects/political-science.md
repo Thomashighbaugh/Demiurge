@@ -17,7 +17,7 @@ for detailed process and election patterns.
 
 Political science owns institutional interpretation. History supplies context,
 economics or psychology supplies a named mechanism, and math checks inference.
-No political-science teacher is assigned by default.
+The political-science teacher owns concept formation and causal inference.
 
 ## Teaching each area
 

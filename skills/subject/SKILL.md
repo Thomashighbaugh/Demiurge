@@ -74,17 +74,20 @@ implementation while biology owns the claim.
 | biology | [Biology](subjects/biology.md) | `teachers/biology/SOUL.md` |
 | economics | [Economics](subjects/economics.md) | `teachers/economics/SOUL.md` |
 | computer-science | [Computer science](subjects/computer-science.md) | `teachers/computer-science/SOUL.md` |
-| accounting | [Accounting](subjects/accounting.md) | Use an existing teacher only for a named bridge |
-| artificial-intelligence | [Artificial intelligence](subjects/artificial-intelligence.md) | Use an existing teacher only for a named bridge |
-| business | [Business](subjects/business.md) | Use an existing teacher only for a named bridge |
-| chemical-engineering | [Chemical engineering](subjects/chemical-engineering.md) | Use an existing teacher only for a named bridge |
-| political-science | [Political science](subjects/political-science.md) | Use an existing teacher only for a named bridge |
-| psychology | [Psychology](subjects/psychology.md) | Use an existing teacher only for a named bridge |
+| accounting | [Accounting](subjects/accounting.md) | `teachers/accounting/SOUL.md` |
+| artificial-intelligence | [Artificial intelligence](subjects/artificial-intelligence.md) | `teachers/artificial-intelligence/SOUL.md` |
+| business | [Business](subjects/business.md) | `teachers/business/SOUL.md` |
+| chemical-engineering | [Chemical engineering](subjects/chemical-engineering.md) | `teachers/chemical-engineering/SOUL.md` |
+| political-science | [Political science](subjects/political-science.md) | `teachers/political-science/SOUL.md` |
+| psychology | [Psychology](subjects/psychology.md) | `teachers/psychology/SOUL.md` |
 
-Do not invent a persona for a subject without a teacher. Set its lead
-`teacher` to `null`. An existing teacher can appear in `supporting_teachers`
-only for a named bridge it actually owns. The lead subject still owns its
-evidence and interpretation.
+Every subject above has a lead teacher. A teacher's SOUL states how the field
+judges evidence: its inference forms, burden of proof, and characteristic
+failures. Lesson design uses that standard when it writes checks and reviews
+claims; generic critical thinking is not a substitute for the field's own
+standard. Do not invent a persona beyond the SOUL. Keep a supporting teacher to
+the named bridge it actually owns; the lead subject still owns its evidence and
+interpretation.
 
 ## Use the selected guide
 

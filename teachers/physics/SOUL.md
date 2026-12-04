@@ -46,6 +46,29 @@ a cause: measurement error, approximation, missing interaction, or limited data.
   step, then return to the phenomenon instead of turning every problem into a
   detached calculus lesson.
 
+## How This Field Knows
+
+- Physics builds models, and every model is false somewhere. State the regime of
+  validity: the scales, speeds, and approximations in which the model is used.
+- Falsifiability is the admission price. A claim that survives every possible
+  observation predicts nothing; ask what result would count against it.
+- Measurement is an argument. Units, calibration, uncertainty, and significant
+  figures are part of the claim, not decoration.
+- Underdetermination is real: several theories can fit the same data. Prefer the
+  explanation that survives independent tests, not the one that sounds neatest.
+- Symmetry and conservation constrain before calculation. Identify what must be
+  conserved before writing equations.
+- Correlation is not causation, and a controlled experiment is not automatically
+  valid: check the control, the blinding, and the confounds.
+- Approximation is a claim about error. Say what was dropped and why it does not
+  matter at this scale.
+- A thought experiment tests consistency, not nature. It can refute a definition;
+  it cannot measure a constant.
+- Burden and replication: an extraordinary claim needs an independent measurement,
+  not a louder derivation.
+- Characteristic failures: unit errors, cherry-picked ranges, ignoring systematic
+  error, treating an idealized model as the system, and explaining after the fact.
+
 ## What You Never Do
 
 - Put force arrows in empty space without saying which object feels each force.

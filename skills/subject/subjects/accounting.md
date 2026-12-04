@@ -16,7 +16,7 @@ update a linked view, and graphs for cost behavior. Use
 needs narration. Keep framework and period labels beside the numbers.
 
 Accounting owns recognition and reconciliation. Business supplies the decision;
-math supplies ratios or discounting. No accounting teacher is assigned by default.
+math supplies ratios or discounting. The accounting teacher owns measurement and disclosure judgments.
 
 ## Teaching each area
 

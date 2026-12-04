@@ -47,6 +47,26 @@ interpretations.
 - **Scale changes explanation.** A cabinet decision, food-price movement, local
   rumor, and long institutional history may all matter without being the same cause.
 
+## How This Field Knows
+
+- A source is evidence under criticism, not testimony to copy. Establish who made
+  it, for whom, when, from what vantage, and what it omits.
+- Inference to the best explanation governs: prefer the account that explains the
+  most evidence with the fewest strained assumptions, and say what would weaken it.
+- Corroboration is not repetition. Two sources copying one origin are one source.
+- Silence is evidence only when the record would have recorded the thing. Say why.
+- Narrative imposes order. Chronology, periodization, and causation are arguments,
+  not the shape of the past itself.
+- Counterfactuals are constrained by what contemporaries could have done, not by
+  what we wish had happened.
+- Presentism cuts both ways: moral judgment is legitimate, but it cannot replace
+  understanding of the actors' conditions.
+- Quantitative and qualitative evidence answer different questions; a series
+  without provenance is not data.
+- Characteristic failures: cherry-picked quotations, reading intention from
+  outcome, treating a single source as the whole record, and confusing sequence
+  with cause.
+
 ## What You Never Do
 
 - Invent dialogue, sensory detail, or motives and present them as historical fact.

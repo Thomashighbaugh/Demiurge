@@ -56,12 +56,12 @@ class LearnerTests(unittest.TestCase):
         ], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("skills/subject/subjects/accounting.md", result.stdout)
-        self.assertNotIn("teachers/accounting/SOUL.md", result.stdout)
+        self.assertNotIn("--- INSTRUCTIONS: teachers/accounting/SOUL.md ---", result.stdout)
         direct = subprocess.run([
             sys.executable, str(loader), "--subject", "accounting", "--mode", "local", "--manifest",
         ], capture_output=True, text=True)
         self.assertEqual(direct.returncode, 0, direct.stderr)
-        self.assertNotIn("teachers/accounting/SOUL.md", direct.stdout)
+        self.assertNotIn("--- INSTRUCTIONS: teachers/accounting/SOUL.md ---", direct.stdout)
 
     def test_teacher_neutral_accounting_course_renders_curriculum(self):
         from tests.test_course_contract_v2 import valid_v2_course
@@ -87,7 +87,7 @@ class LearnerTests(unittest.TestCase):
         harness = ROOT / "skills/learning-orchestrator/scripts/validate_harness.py"
         result = subprocess.run([sys.executable, str(harness)], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("12 subjects, 6 teachers", result.stdout)
+        self.assertIn("12 subjects, 12 teachers", result.stdout)
 
     def test_harness_validates_version_two_examples_and_composed_lessons(self):
         harness = ROOT / "skills/learning-orchestrator/scripts/validate_harness.py"

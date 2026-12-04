@@ -16,7 +16,7 @@ illustrative numbers; a polished map does not establish actual behavior.
 
 Business owns the operating decision. Accounting checks recognition, economics
 supports the market mechanism, and psychology supports behavioral claims.
-No business teacher is assigned by default.
+The business teacher owns decision and evidence standards.
 
 ## Teaching each area
 
