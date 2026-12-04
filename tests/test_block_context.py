@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from tests.test_lesson_contract import valid_lesson, valid_v2_course
+from tests.test_lesson_contract import rebuild_glossary, valid_lesson, valid_v2_course
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "skills/lesson-design/scripts/build_block_context.py"
@@ -28,6 +28,7 @@ class BlockContextTests(unittest.TestCase):
         unrelated = copy.deepcopy(self.lesson["blocks"][0])
         unrelated.update(id="unrelated", text="A separate example not used here.")
         self.lesson["blocks"].insert(2, unrelated)
+        rebuild_glossary(self.lesson)
         packet = self.compiler.build_context(self.lesson, self.course, "exercise-block")
         self.assertEqual([b["id"] for b in packet["dependencies"]], ["intro", "video", "graph"])
         self.assertIn("x=2", packet["dependencies"][0]["text"])

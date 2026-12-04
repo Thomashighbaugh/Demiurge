@@ -41,6 +41,11 @@ def valid_lesson(course=None):
         "exercises": [{"id": "predict-change", "concepts": ["math.derivative"], "prompt": "Predict the sign.",
             "response_type": "numeric", "evaluation": {"mode": "numeric", "answer": 1, "tolerance": 0.1},
             "success_criteria": ["Uses the sign of slope."], "reference_block_ids": ["intro", "graph"]}],
+        "glossary": [
+            {"term": "Slope", "definition": "The local rate at which the output changes as the input moves."},
+            {"term": "Local change", "definition": "How a quantity responds over a small interval around a point."},
+            {"term": "Change", "definition": "The difference between two values of the same quantity."},
+        ],
         "publication": "ready", "created_at": "2026-09-12T16:00:00Z", "updated_at": "2026-09-12T16:00:00Z"}
     target = course if course is not None else validate_course(valid_v2_course())
     for index, block in enumerate(lesson["blocks"]):
@@ -481,3 +486,23 @@ class LessonContractTests(unittest.TestCase):
 
 
 if __name__ == "__main__": unittest.main()
+
+
+def rebuild_glossary(lesson, count=3):
+    """Rebuild a fixture glossary from a lesson's own prose after a content edit."""
+    import re
+    parts = [lesson.get("title", ""), lesson.get("purpose", "")]
+    for block in lesson.get("blocks", []):
+        for field in ("text", "caption", "label", "equation", "code"):
+            if isinstance(block.get(field), str):
+                parts.append(block[field])
+    words = []
+    for word in re.findall(r"[A-Za-z][A-Za-z-]{3,}", " ".join(parts)):
+        if word.casefold() not in {w.casefold() for w in words}:
+            words.append(word)
+        if len(words) >= count:
+            break
+    lesson["glossary"] = [{"term": word,
+                           "definition": f"Fixture definition of {word.lower()}."}
+                          for word in words]
+    return lesson

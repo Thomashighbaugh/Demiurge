@@ -204,6 +204,57 @@ def _validate_production(production, lesson_routes, label, *, require_dependenci
     return dependencies
 
 
+def _lesson_prose(data):
+    """Every learner-visible string, used to check that a glossary term is used."""
+    parts = [data.get("title", ""), data.get("purpose", "")]
+    for block in data.get("blocks", []):
+        if not isinstance(block, dict):
+            continue
+        for field in ("text", "caption", "label", "equation", "code"):
+            value = block.get(field)
+            if isinstance(value, str):
+                parts.append(value)
+        items = block.get("items")
+        if isinstance(items, list):
+            parts.extend(item for item in items if isinstance(item, str))
+    return "\n".join(parts)
+
+
+def _validate_glossary(glossary, prose, lesson_concepts, publication):
+    """The lesson's keyword list: real terms, used in the lesson, defined once."""
+    if glossary is None:
+        glossary = []
+    if not isinstance(glossary, list):
+        raise ValueError("glossary must be a list")
+    seen = set()
+    haystack = prose.casefold()
+    for entry in glossary:
+        if not isinstance(entry, dict):
+            raise ValueError("each glossary entry must be an object")
+        term = entry.get("term")
+        definition = entry.get("definition")
+        if not isinstance(term, str) or not term.strip():
+            raise ValueError("glossary entries need a nonempty term")
+        if len(term) > 80:
+            raise ValueError(f"glossary term is too long: {term[:40]!r}")
+        if term.strip().casefold() in seen:
+            raise ValueError(f"duplicate glossary term: {term!r}")
+        seen.add(term.strip().casefold())
+        if not isinstance(definition, str) or not definition.strip():
+            raise ValueError(f"glossary term {term!r} needs a definition")
+        if len(definition) > 600:
+            raise ValueError(f"glossary definition is too long for {term!r}")
+        if term.strip().casefold() not in haystack:
+            raise ValueError(f"glossary term {term!r} does not appear in the lesson")
+        concepts = entry.get("concepts")
+        if concepts is not None:
+            _strings(concepts, f"glossary {term}.concepts")
+            if any(concept not in lesson_concepts for concept in concepts):
+                raise ValueError(f"glossary {term}.concepts must belong to the lesson")
+    if publication == "ready" and len(glossary) < 3:
+        raise ValueError("a ready lesson needs a glossary of at least three identified keywords")
+
+
 def validate_lesson(data, course, *, require_content_binding=False):
     """Validate a lesson against an already validated version-two course."""
     if not isinstance(data, dict) or data.get("schema_version") not in (1, LESSON_SCHEMA_VERSION):
@@ -375,6 +426,8 @@ def validate_lesson(data, course, *, require_content_binding=False):
         if len(forms) < 2:
             raise ValueError("ready lesson needs at least two distinct teaching forms; "
                              "exercise and feedback blocks do not count")
+    _validate_glossary(data.get("glossary"), _lesson_prose(data), lesson_concepts,
+                       data["publication"])
     return data
 
 
@@ -412,6 +465,8 @@ def public_lesson(data):
             "chapter_id": data["chapter_id"], "topic_id": data["topic_id"], "title": data["title"],
             "purpose": data["purpose"], "concepts": list(data["concepts"]), "teacher": data["teacher"],
             "blocks": [public_block(block) for block in data["blocks"]],
+            "glossary": [{"term": entry["term"], "definition": entry["definition"]}
+                         for entry in data.get("glossary") or []],
             "exercises": [public_exercise(exercise) for exercise in data["exercises"]],
             "publication": data["publication"], "updated_at": data["updated_at"]}
     for exercise in result['exercises']:

@@ -124,8 +124,18 @@ exercise. If a planned representation is wrong, revise and validate
 A `lesson.json` holds `id`, `course_id`, `chapter_id`, `topic_id`,
 readable `title`, observable `purpose`, `concepts` from the topic, the
 topic's `teacher` (or `null`), `skill_routes` carrying the topic guidance and chosen media producers,
-`assumptions`, ordered `blocks`, detailed `exercises`, `publication`
+`assumptions`, ordered `blocks`, detailed `exercises`, a `glossary` of
+identified keywords, `publication`
 (`draft`, `ready`, or `archived`), and real UTC timestamps.
+
+Identify the lesson's keywords before you finish drafting. A keyword is a term
+the learner must be able to use to follow the rest of the course: a technical
+noun, a named method, a symbol with a specific meaning, or a distinction the
+lesson depends on. List each one in `glossary` with a one-sentence definition
+that a learner could apply, not a dictionary gloss. Every term must actually
+appear in the lesson text, because the validator rejects a term the lesson never
+uses. A ready lesson needs at least three. The viewer prints the glossary as the
+review section at the end of the lesson.
 
 Order blocks by reasoning, not by file type. A good order names the
 claim, lets the learner inspect its changing parts, then asks for a
@@ -214,6 +224,9 @@ path, course id, and assembled content, and require findings as
 `{location, severity, problem, fix}`. Repair its concrete findings while
 preserving one connected voice; if the subagent is unavailable, do the same
 review yourself and say so. Block-level acceptance alone does not complete this review.
+Confirm the glossary names the lesson's real keywords, that each definition is
+usable without rereading the lesson, and that no term is defined twice or left
+out. A keyword the lesson relies on but the glossary omits is a review finding.
 
 After repairs, remove any old receipt, keep the lesson as `draft`, and calculate
 its authored-content fingerprint with `validate_lesson.py --design-fingerprint`.

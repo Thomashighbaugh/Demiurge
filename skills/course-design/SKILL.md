@@ -26,6 +26,20 @@ Use these answers to choose the scope, pace, research, and useful media.
 A shorter course should cover fewer ideas well rather than abbreviating every
 explanation.
 
+## Decompose the subject first
+
+Before research, decompose the subject into a semantic tree with
+[semantic-tree](../semantic-tree/SKILL.md). The tree names the territory the
+subject covers and the leaves a lesson can teach; it is what stops a broad
+request from becoming a course about one corner of it.
+
+Write the tree to `semantic-tree.md`, normalise it with
+`python3 skills/semantic-tree/scripts/semantic_tree.py semantic-tree.md --normalise`,
+and check coverage after the plan exists with `--course course.json`. Every
+top-level branch becomes a chapter or carries an explicit out-of-scope reason for
+the agreed depth. Every leaf is a candidate topic; an omission nobody decided is
+a coverage gap. A bounded local question needs no tree.
+
 ## Research and plan the course
 
 Read [course-research.md](references/course-research.md). Consult accessible

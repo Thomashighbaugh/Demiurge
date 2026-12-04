@@ -358,3 +358,26 @@ arithmetic and `abs`, `sin`, `cos`, `tan`, `sqrt`, `exp`, and `log` are allowed.
 Validation fails when the value differs from `expected` beyond `tolerance`, so a
 scene cannot publish with arithmetic that contradicts its own model. The claim
 checks the stated mathematics; it does not prove the drawing matches it.
+
+## Glossary
+
+`glossary` is the lesson's keyword list, printed as the review section at the end
+of the lesson:
+
+```json
+[{"term": "Slope", "definition": "The local rate at which the output changes as the input moves."}]
+```
+
+Rules the validator enforces:
+
+- `term` and `definition` are required nonempty text; `term` is at most 80
+  characters and `definition` at most 600.
+- Terms are unique, compared case-insensitively.
+- Each term must appear in the lesson's visible text, so the glossary cannot list
+  a keyword the lesson never uses.
+- A `ready` lesson needs at least three entries. A `draft` may omit the list.
+- An optional `concepts` array must name concepts already declared by the lesson.
+
+The public projection keeps only `term` and `definition`. The review asks whether
+the definitions are usable without rereading the lesson and whether a keyword the
+lesson depends on is missing.

@@ -148,6 +148,11 @@ def valid_lesson(publication="draft", course=None):
             "success_criteria": ["Uses the sign of slope."],
         }],
         "publication": publication,
+        "glossary": [
+            {"term": "Slope", "definition": "The local rate at which the output changes as the input moves."},
+            {"term": "Local change", "definition": "How a quantity responds over a small interval around a point."},
+            {"term": "Change", "definition": "The difference between two values of the same quantity."},
+        ],
         "created_at": "2026-09-12T16:00:00Z",
         "updated_at": "2026-09-12T16:00:00Z",
     }

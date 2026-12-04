@@ -19,5 +19,6 @@ Check, in order:
 3. Representation: at least two distinct teaching forms, each exposing something the others do not, and no duplicate rebuild of the same visual.
 4. Consistency: one example, one symbol set, and one unit system across blocks.
 5. First lesson: when this is the course's first topic, the lesson is a broad overview — field and question, route map, shared vocabulary, one central idea — not a specialization or a prerequisite drill.
+6. Glossary: the lesson identifies its keywords, each definition is usable without rereading the lesson, no term is duplicated, and no term the lesson depends on is missing.
 
 Report findings as `{location, severity, problem, fix}` entries. Do not restate the lesson. If nothing fails, say so in one line.

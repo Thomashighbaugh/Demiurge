@@ -51,7 +51,7 @@ def validate():
     skills = sorted((ROOT / 'skills').glob('*/SKILL.md'))
     expected = ('course-design', 'course-viewer', 'excalidraw', 'demiurge-init', 'jsxgraph', 'khan-academy',
                 'learner-tracking', 'learning-orchestrator', 'lesson-design', 'manim-voice-animation',
-                'pdf', 'pinepaper', 'subject')
+                'pdf', 'pinepaper', 'semantic-tree', 'subject')
     found = {path.parent.name for path in skills}
     # A compatibility entry may route older invocations to the orchestrator.
     optional = {'learning'}
@@ -77,7 +77,9 @@ def validate():
         ('skills/lesson-design/SKILL.md', 'Choose the block type while drafting'),
         ('skills/lesson-design/SKILL.md', 'Only the coordinator'),
         ('skills/course-design/SKILL.md', 'The first topic of the first chapter is always a broad overview'),
+        ('skills/course-design/SKILL.md', '## Decompose the subject first'),
         ('skills/lesson-design/SKILL.md', '## First lesson of a course'),
+        ('skills/lesson-design/SKILL.md', 'Identify the lesson\'s keywords before you finish drafting'),
     ):
         path = ROOT / required[0]
         if path.is_file() and required[1] not in path.read_text():

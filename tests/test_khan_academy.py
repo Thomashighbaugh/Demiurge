@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / 'skills/khan-academy/scripts'))
 
 from probe_mcp import inspect_result, probe
 from review_video_blocks import review
-from tests.test_lesson_contract import valid_lesson, valid_v2_course
+from tests.test_lesson_contract import rebuild_glossary, valid_lesson, valid_v2_course
 
 
 class KhanProbeTests(unittest.TestCase):
@@ -112,6 +112,7 @@ class VideoReviewTests(unittest.TestCase):
         lesson['blocks'] = [lesson['blocks'][1]]
         lesson['blocks'][0]['production']['depends_on_block_ids'] = []
         lesson['exercises'] = []
+        rebuild_glossary(lesson)
         report = review(course, lesson)
         self.assertTrue(report['warnings'])
         self.assertIsNone(report['videos'][0]['next_block'])

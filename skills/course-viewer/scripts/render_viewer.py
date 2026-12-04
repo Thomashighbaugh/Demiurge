@@ -906,11 +906,24 @@ def render_lesson(lesson, index, total, previous_id, next_id, artifacts, sources
              if next_id else "<span></span>")
     nav = (f'<div class="lesson-nav">{left}<span>{index:02d} / {total:02d}</span>{right}</div>'
            if previous_id or next_id else "")
+    glossary = [entry for entry in lesson.get("glossary") or [] if isinstance(entry, dict)
+                and entry.get("term") and entry.get("definition")]
+    review = ""
+    if glossary:
+        entries = "".join(
+            f'<div class="gloss-entry"><dt>{render_rich_text(entry["term"])}</dt>'
+            f'<dd>{render_rich_text(entry["definition"])}</dd></div>'
+            for entry in glossary)
+        review = ('<section class="lesson-review" aria-label="Lesson review">'
+                  '<h4>Review</h4>'
+                  '<p class="review-note">Keywords from this lesson. Say each one back in '
+                  'your own words before moving on.</p>'
+                  f'<dl class="glossary">{entries}</dl></section>')
     return (f'<section class="lesson" id="lesson-{index - 1}">'
             f'<h3>{render_rich_text(lesson.get("title", lesson["id"]))}</h3>'
             f'<div class="purpose">{render_rich_text(lesson.get("purpose", ""))}</div>'
             f'<div class="meta">{meta}</div>'
-            + chips + "".join(blocks) + nav + "</section>")
+            + chips + "".join(blocks) + review + nav + "</section>")
 
 
 def ordered_lessons(view, plan):
@@ -1374,7 +1387,7 @@ def render_body(view, plan, workspace):
         '<ul><li><kbd>/</kbd> search lessons</li><li><kbd>j</kbd> / <kbd>k</kbd> next or previous lesson</li>'
         '<li><kbd>?</kbd> toggle this help</li><li><kbd>Esc</kbd> close</li></ul></div>',
         '<div class="footer">Demiurge · learn, practice, and revisit</div>',
-        f"<style>{_EXERCISE_CSS} .exercise-history p {{white-space:pre-wrap;overflow-wrap:anywhere}} .course-review-status {{margin:1rem 0;overflow-wrap:anywhere}} .lesson-tools {{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin:1rem 0}} .course-switcher-label {{font-size:13px;color:var(--ink-muted)}} .demiurge-wordmark {{font-family:var(--title-font);text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:18px;color:var(--teal)}}</style>",
+        f"<style>{_EXERCISE_CSS} .exercise-history p {{white-space:pre-wrap;overflow-wrap:anywhere}} .course-review-status {{margin:1rem 0;overflow-wrap:anywhere}} .lesson-tools {{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin:1rem 0}} .course-switcher-label {{font-size:13px;color:var(--ink-muted)}} .demiurge-wordmark {{font-family:var(--title-font);text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:18px;color:var(--teal)}} .lesson-review {{margin:2rem 0 0;padding-top:1.25rem;border-top:1px solid var(--divider)}} .lesson-review h4 {{font-family:var(--title-font);font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 .4rem}} .review-note {{margin:0 0 .9rem;font-size:14px;color:var(--ink-muted)}} .glossary {{margin:0;display:grid;gap:.7rem}} .gloss-entry {{margin:0}} .glossary dt {{font-weight:600;font-family:var(--mono-font);font-size:13px}} .glossary dd {{margin:.15rem 0 0;font-size:15px;line-height:1.5}}</style>",
         f"<style>{_MATH_CSS}</style>",
         f"<script>{_EXERCISE_JS}</script>",
         f"<script>{_VIEWER_EXTRAS}</script>",
