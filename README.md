@@ -1,10 +1,5 @@
 <p align="center">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1735.0184 308.55414" width="560" height="99" role="img" aria-label="Demiurge">
-    <g transform="translate(-4.3860331,173.23515)">
-      <text x="15.534246" y="51.780823" xml:space="preserve"
-            style="font-family:BeyondControl,Oxanium,Montserrat,sans-serif;font-size:254px;fill:#000000">demiurge</text>
-    </g>
-  </svg>
+  <img src="assets/logo.svg" alt="Demiurge" width="560">
 </p>
 
 <p align="center">
