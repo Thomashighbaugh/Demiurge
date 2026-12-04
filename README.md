@@ -76,7 +76,7 @@ cd ~/Demiurge-workspace
 opencode
 ```
 
-The script clones Demiurge under `~/.local/share/demiurge/repo`, writes an `opencode.jsonc` that points at that clone, and copies the commands and agents into the workspace. It also links `skills/`, `teachers/`, and `AGENTS.md` back to the clone, so the commands' relative paths work, and writes a `.gitignore` that keeps learner data out of version control. Courses and learner records stay in the workspace; the checkout stays clean.
+The script clones Demiurge under `~/.local/share/demiurge/repo`, writes an `opencode.jsonc` that points at that clone, and copies the commands and agents into the workspace. It also links `skills/`, `teachers/`, and `AGENTS.md` back to the clone, so the commands' relative paths work, and writes a `.gitignore` that keeps learner data out of version control. The workspace config inherits the harness `mcp.servers` (Khan Academy, Excalidraw, Pinepaper) plus its permission and watcher rules, so diagrams work without extra setup. Courses and learner records stay in the workspace; the checkout stays clean.
 
 For the full environment (Python, ffmpeg, Node, Chrome), run `cd ~/Demiurge && nix develop`. The workspace's `flake.nix` delegates to the harness's devShell, so no path argument is needed. Without Nix, install `python3` and `ffmpeg` yourself.
 

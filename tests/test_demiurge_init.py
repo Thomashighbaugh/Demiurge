@@ -26,6 +26,8 @@ class WorkspaceTests(unittest.TestCase):
             commands = target / ".opencode/commands"
             self.assertTrue((commands / "demiurge-teach.md").is_file())
             self.assertTrue((target / ".opencode/agents/lesson-worker.md").is_file())
+            servers = set(config["mcp"]["servers"])
+            self.assertEqual(servers, {"khan-academy", "excalidraw", "pinepaper"})
 
     def test_refuses_a_target_inside_the_checkout(self):
         with self.assertRaisesRegex(ValueError, "outside the checkout"):

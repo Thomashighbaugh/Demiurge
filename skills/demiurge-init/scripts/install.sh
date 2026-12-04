@@ -50,7 +50,7 @@ if [[ ! -d "$REPO/.git" ]]; then
 else
 	echo "Updating $REPO"
 	git -C "$REPO" fetch --depth 1 origin "$REF"
-	git -C "$REPO" checkout --detach "origin/$REF"
+	git -C "$REPO" checkout -f --detach "origin/$REF"
 fi
 
 python3 "$REPO/skills/demiurge-init/scripts/init_workspace.py" \

@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -16,6 +17,19 @@ def _is_harness_copy(target: Path) -> bool:
     return bool((target / '.git').exists() and not skills.is_symlink()
                 and (skills / 'learning-orchestrator/SKILL.md').is_file()
                 and (target / 'AGENTS.md').is_file())
+
+
+def _harness_config(repo: Path) -> dict:
+    """Read the harness config so the workspace inherits its servers and guards."""
+    path = repo / 'opencode.jsonc'
+    if not path.is_file():
+        return {}
+    try:
+        text = re.sub(r'^\s*//.*$', '', path.read_text(), flags=re.M)
+        data = json.loads(text)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = True,
@@ -38,6 +52,12 @@ def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = 
         },
         'instructions': [str(repo / 'AGENTS.md')],
     }
+    # Without this, the workspace has skills but no MCP servers, so diagrams fall
+    # back to hand-authored SVG. Permissions and watcher travels with them.
+    harness = _harness_config(repo)
+    for key in ('mcp', 'permissions', 'watcher'):
+        if key in harness:
+            config[key] = harness[key]
     config_path = target / 'opencode.jsonc'
     if config_path.exists() and not force:
         raise ValueError(f'{config_path} already exists; pass --force to replace it')
