@@ -1,6 +1,7 @@
 """Workspace setup must point at the checkout without putting data inside it."""
 import json
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
@@ -53,6 +54,7 @@ class WorkspaceTests(unittest.TestCase):
             self.assertIn(f'path:{ROOT}', flake)
             self.assertIn("devShells = demiurge.devShells;", flake)
 
+    @unittest.skipUnless(shutil.which("git"), "git is unavailable")
     def test_git_flag_initialises_an_empty_repository(self):
         with tempfile.TemporaryDirectory() as temporary:
             target = Path(temporary) / "ws"

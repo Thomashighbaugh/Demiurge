@@ -81,7 +81,7 @@
         in
         {
           suite = pkgs.runCommand "demiurge-suite" {
-            nativeBuildInputs = [ python pkgs.ffmpeg pkgs.tzdata ];
+            nativeBuildInputs = [ python pkgs.ffmpeg pkgs.tzdata pkgs.git ];
           } ''
             cp -r ${self} source
             chmod -R u+w source
