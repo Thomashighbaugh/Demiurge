@@ -1,10 +1,20 @@
 {
   description = "Demiurge teaching harness: Python, Node, ffmpeg and a browser for the test suite";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    llm-agents.url = "github:numtide/llm-agents.nix";
+  };
+
+  nixConfig = {
+    extra-substituters = [ "https://cache.numtide.com" ];
+    extra-trusted-public-keys = [
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+    ];
+  };
 
   outputs =
-    { self, nixpkgs }:
+    { self, nixpkgs, llm-agents }:
     let
       systems = [
         "x86_64-linux"
@@ -32,8 +42,10 @@
       devShells = forAllSystems (
         pkgs:
         let
+          system = pkgs.stdenv.hostPlatform.system;
           browser = if pkgs.stdenv.hostPlatform.isx86_64 then pkgs.google-chrome else pkgs.chromium;
           browserPath = "${browser}/bin/${if pkgs.stdenv.hostPlatform.isx86_64 then "google-chrome" else "chromium"}";
+          opencode2 = llm-agents.packages.${system}.opencode2 or null;
         in
         {
           default = pkgs.mkShell {
@@ -50,7 +62,7 @@
               pkgs.nodejs
               browser
               pkgs.git
-            ];
+            ] ++ nixpkgs.lib.optional (opencode2 != null) opencode2;
 
             shellHook = ''
               export Demiurge_CHROME_PATH="${browserPath}"
@@ -60,6 +72,23 @@
               echo "  ffmpeg  $(ffmpeg -version | head -1 | cut -d' ' -f3)"
               echo "  node    $(node -v)"
               echo "  chrome  $Demiurge_CHROME_PATH"
+              ${nixpkgs.lib.optionalString (opencode2 != null) ''
+                echo "  opencode2 $(opencode2 --version 2>/dev/null | head -1)"
+              ''}
+              # Interactive shells hand off to the login shell instead of staying in bash.
+              case "$-" in *i*) demiurge_interactive=1 ;; *) demiurge_interactive=0 ;; esac
+              if [ "$demiurge_interactive" = 1 ] && [ -z "''${DEMIURGE_SHELL_EXEC:-}" ]; then
+                target="''${SHELL:-}"
+                # nix exports SHELL as the bash it started; prefer the real login shell.
+                if [ -z "$target" ] || [ "$(basename "$target")" = "bash" ]; then
+                  login="$(getent passwd "''${USER:-}" 2>/dev/null | cut -d: -f7)"
+                  [ -n "$login" ] && target="$login"
+                fi
+                if [ -n "$target" ] && [ -x "$target" ] && [ "$(basename "$target")" != "$(basename "$0")" ]; then
+                  export DEMIURGE_SHELL_EXEC=1
+                  exec "$target"
+                fi
+              fi
             '';
           };
         }

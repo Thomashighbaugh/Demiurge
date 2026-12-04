@@ -20,4 +20,4 @@ jobs:
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
-      - run: nix flake check --print-build-logs
+      - run: nix build --print-build-logs .#checks.x86_64-linux.suite

@@ -96,7 +96,7 @@ opencode
 
 Run `opencode` from the repository root. `opencode.jsonc` registers `skills/` as a skill source and configures the diagram servers, and its relative skill path resolves from the working directory.
 
-For the full test suite — Chrome, ffmpeg, Node, and Playwright — enter the pinned environment:
+For the full environment — Chrome, ffmpeg, Node, Playwright, and `opencode2` — enter the pinned shell. An interactive shell hands back to your login shell when it opens:
 
 ```sh
 nix develop

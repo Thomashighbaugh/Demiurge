@@ -93,7 +93,8 @@ def init_workspace(repo: Path, target: Path, force: bool = False, write: bool = 
             f'The harness itself stays in `{repo}`, linked here as `skills/`, `teachers/`, '
             'and `AGENTS.md`.\n\n'
             'Environment: run `nix develop` in this directory before starting OpenCode to get '
-            'Python, ffmpeg, Node, and Chrome (`flake.nix` delegates to '
+            'Python, ffmpeg, Node, Chrome, and `opencode2`; an interactive shell returns you to '
+            'your login shell (`flake.nix` delegates to '
             f'`{repo}`). Without Nix, install `python3` and `ffmpeg` '
             'yourself.\n\n'
             + vcs_note +

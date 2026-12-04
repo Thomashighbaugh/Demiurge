@@ -21,7 +21,7 @@ The script writes `opencode.jsonc` in the target with three entries that point b
 
 It also creates `learners/` and `courses/`, writes a `.gitignore` that excludes them, and links `skills/`, `teachers/`, and `AGENTS.md` back to the checkout so the commands' relative paths resolve. No version control is created: an inherited `.git` from a copied checkout is removed, and `--git` initialises an empty repository for the learner. It refuses to overwrite an existing `opencode.jsonc` without `--force`, and refuses a target inside the checkout, because that recreates the problem it solves.
 
-For the full environment (Python, ffmpeg, Node, Chrome), run `nix develop` in the workspace; its `flake.nix` delegates to the checkout's devShell. Without Nix, install `python3` and `ffmpeg` yourself.
+For the full environment (Python, ffmpeg, Node, Chrome, `opencode2`), run `nix develop` in the workspace; its `flake.nix` delegates to the checkout's devShell, and an interactive shell hands back to your login shell. Without Nix, install `python3` and `ffmpeg` yourself.
 
 If the workspace opens without the `/demiurge-*` commands, run `opencode2 reload` (or `opencode2 service restart`). A background service that started before the workspace existed can hold the location it first resolved, so it never reads the workspace's `.opencode/commands`.
 
