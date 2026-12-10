@@ -11,6 +11,8 @@ Ask only for the depth and time information the learner has not already given, a
 
 Record both in `course.json` the same turn. Do not build the first lesson until the course is enrolled.
 
+When the topic is too large for one route and its branches can be studied in different orders, build a series instead: `references/series-contract.md`. Write and validate the series, then enroll only the overview — an aspect course is designed when the learner chooses it after the overview.
+
 Popup format: `skills/learning-orchestrator/references/asking-the-learner.md`.
 
 Goal and constraints:

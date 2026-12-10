@@ -169,12 +169,29 @@ def _validate_revision_notes(notes):
         nonempty(note.get("reason"), "revision_notes.reason")
 
 
+def _validate_series_block(block):
+    """A course that belongs to a series names the series and its role.
+
+    The series file owns the aspect list; this block is the back-reference that
+    lets a course answer "which series am I in" without scanning every file.
+    """
+    if block is None:
+        return
+    if not isinstance(block, dict):
+        raise ValueError('series must be an object')
+    slug(block.get('id'))
+    if block.get('role') not in ('overview', 'aspect'):
+        raise ValueError('series.role must be overview or aspect')
+
+
 def _validate_v2(data):
     if not isinstance(data, dict) or data.get("schema_version") != COURSE_SCHEMA_VERSION:
         raise ValueError("Course requires schema_version 1 or 2")
     slug(data.get("id"))
     for key in ("title", "goal"):
         nonempty(data.get(key), key)
+    if "series" in data:
+        _validate_series_block(data["series"])
     if "vision" in data and data["vision"] is not None:
         nonempty(data.get("vision"), "vision")
     depth = data.get("depth")

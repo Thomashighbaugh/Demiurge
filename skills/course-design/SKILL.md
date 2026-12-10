@@ -43,6 +43,23 @@ top-level branch becomes a chapter or carries an explicit out-of-scope reason fo
 the agreed depth. Every leaf is a candidate topic; an omission nobody decided is
 a coverage gap. A bounded local question needs no tree.
 
+## Series of courses
+
+When the topic is too large for one route and its branches can be studied in
+different orders, design a **series**: one overview course, then aspect courses
+the learner chooses between after the overview. Read
+[series-contract.md](references/series-contract.md) before writing one.
+
+The decomposition is already there: the semantic tree's top-level branches are
+the aspects. Write `learners/<learner>/series/<id>.json`, validate it against
+the tree, then design and enroll the overview with `series.role: overview`.
+Design an aspect only when the learner chooses it; an unread plan goes stale.
+
+After the overview is completed, offer the available aspects with the `question`
+tool and design the chosen one with `series.role: aspect`, carrying the
+overview's demonstrated concepts into its starting evidence. A bounded goal is
+still one course; a doubt is still answered in chat.
+
 ## Research and plan the course
 
 Read [course-research.md](references/course-research.md). Consult accessible

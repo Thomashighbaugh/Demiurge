@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Series of courses: one overview, then aspects the learner chooses between.
+
+A series is the answer to a topic too large for one course. It records the
+overview course and the aspect courses that may follow it. Membership is not
+stored twice: whether an aspect is started or finished is read from the
+learner's enrollment, so the series cannot drift from the courses.
+"""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'skills/course-design/scripts'))
+
+from course_contract import slug, nonempty  # noqa: E402
+
+SCHEMA_VERSION = 1
+DEPTHS = ('survey', 'working', 'mastery')
+UNSTARTED = 'not-enrolled'
+
+
+def _course_entry(value, label):
+    if not isinstance(value, dict):
+        raise ValueError(f'{label} must be an object')
+    entry = {
+        'course_id': slug(value.get('course_id')),
+        'title': nonempty(value.get('title'), f'{label}.title'),
+    }
+    goal = value.get('goal')
+    if goal is not None:
+        entry['goal'] = nonempty(goal, f'{label}.goal')
+    return entry
+
+
+def validate_series(data, branches=None):
+    """Validate and normalise a series record.
+
+    `branches` is the set of top-level semantic-tree branches the series was
+    decomposed from. When supplied, each aspect must name one of them, so an
+    aspect course cannot quietly cover territory nobody planned.
+    """
+    if not isinstance(data, dict):
+        raise ValueError('Series must be an object')
+    if data.get('schema_version') != SCHEMA_VERSION:
+        raise ValueError(f'Series requires schema_version {SCHEMA_VERSION}')
+    depth = data.get('depth')
+    if depth is not None and depth not in DEPTHS:
+        raise ValueError('depth must be survey, working, or mastery')
+    overview = _course_entry(data.get('overview'), 'overview')
+    aspects_raw = data.get('aspects')
+    if not isinstance(aspects_raw, list) or not aspects_raw:
+        raise ValueError('aspects must be a nonempty list')
+    aspects = []
+    seen = {overview['course_id']}
+    for index, raw in enumerate(aspects_raw, start=1):
+        aspect = _course_entry(raw, f'aspects[{index}]')
+        if aspect['course_id'] in seen:
+            raise ValueError(f'Duplicate series course: {aspect["course_id"]}')
+        seen.add(aspect['course_id'])
+        branch = raw.get('branch')
+        if branch is None:
+            raise ValueError(f'aspects[{index}].branch must name a semantic-tree branch')
+        branch = nonempty(branch, f'aspects[{index}].branch')
+        if branches is not None and branch not in branches:
+            raise ValueError(f'aspects[{index}].branch is not a top-level branch: {branch}')
+        aspect['branch'] = branch
+        aspects.append(aspect)
+    return {
+        'schema_version': SCHEMA_VERSION,
+        'id': slug(data.get('id')),
+        'title': nonempty(data.get('title'), 'title'),
+        'topic': nonempty(data.get('topic'), 'topic'),
+        'depth': depth,
+        'overview': overview,
+        'aspects': aspects,
+    }
+
+
+def tree_branches(path):
+    """Top-level branch labels of a semantic tree (indented two levels deep)."""
+    branches = set()
+    if path is None:
+        return branches
+    for line in Path(path).read_text(encoding='utf-8').splitlines():
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip(' '))
+        if indent == 0 and line.lstrip().startswith('- '):
+            branches.add(line.lstrip()[2:].strip())
+    return branches
+
+
+def course_states(series, enrollments):
+    """Map every course in the series to its enrollment state.
+
+    `enrollments` is `{course_id: {"status": "active"|"completed"}}` — the
+    learner's saved courses. Nothing about progress is copied into the series.
+    """
+    states = {}
+    for course_id in [series['overview']['course_id']] + [a['course_id'] for a in series['aspects']]:
+        entry = (enrollments or {}).get(course_id)
+        states[course_id] = entry.get('status', UNSTARTED) if entry else UNSTARTED
+    return states
+
+
+def aspect_view(series, enrollments):
+    """Aspect entries with derived state and whether the learner may start one.
+
+    An aspect becomes available once the overview is completed and that course
+    is not enrolled yet. Unstarted aspects that do not depend on the overview
+    (a learner who skips ahead) stay `available: false`; the caller may still
+    offer them with a warning, but the default route is overview first.
+    """
+    states = course_states(series, enrollments)
+    overview_done = states[series['overview']['course_id']] == 'completed'
+    rows = []
+    for aspect in series['aspects']:
+        state = states[aspect['course_id']]
+        rows.append({
+            **aspect,
+            'state': state,
+            'available': overview_done and state == UNSTARTED,
+        })
+    return rows
+
+
+def next_action(series, enrollments):
+    """What the learner can do next: start the overview, choose an aspect, or nothing."""
+    states = course_states(series, enrollments)
+    overview_id = series['overview']['course_id']
+    if states[overview_id] == UNSTARTED:
+        return {'kind': 'start-overview', 'course_id': overview_id,
+                'title': series['overview']['title']}
+    if states[overview_id] != 'completed':
+        active = [row for row in aspect_view(series, enrollments) if row['state'] == 'active']
+        if active:
+            return {'kind': 'continue-aspect', 'course_id': active[0]['course_id'],
+                    'title': active[0]['title']}
+        return {'kind': 'continue-overview', 'course_id': overview_id,
+                'title': series['overview']['title']}
+    choices = [row for row in aspect_view(series, enrollments) if row['available']]
+    if choices:
+        return {'kind': 'choose-aspect', 'options': choices}
+    remaining = [row for row in aspect_view(series, enrollments) if row['state'] == 'active']
+    if remaining:
+        return {'kind': 'continue-aspect', 'course_id': remaining[0]['course_id'],
+                'title': remaining[0]['title']}
+    return {'kind': 'series-complete'}
+
+
+def series_path(root, learner, series_id):
+    return Path(root) / slug(learner) / 'series' / f'{slug(series_id)}.json'
+
+
+def load(path, branches=None):
+    return validate_series(json.loads(Path(path).read_text(encoding='utf-8')), branches)
+
+
+def _enrollments(root, learner):
+    sys.path.insert(0, str(ROOT / 'skills/learner-tracking/scripts'))
+    import learner_state
+    data = learner_state.read_state(Path(root), learner)
+    return data.get('courses', {}), data.get('learner_id', learner)
+
+
+def render(series, enrollments, learner):
+    states = course_states(series, enrollments)
+    overview = series['overview']
+    lines = [f'series: {series["id"]}  {series["title"]}  ({series["topic"]})',
+             f'overview: {overview["course_id"]}  [{states[overview["course_id"]]}]  {overview["title"]}']
+    for row in aspect_view(series, enrollments):
+        marks = [row['state']]
+        if row['available']:
+            marks.append('available')
+        lines.append(f'aspect: {row["course_id"]}  [{" ".join(marks)}]  {row["title"]}'
+                     + (f'  — {row["goal"]}' if row.get('goal') else ''))
+    action = next_action(series, enrollments)
+    if action['kind'] == 'choose-aspect':
+        lines.append('next: choose an aspect — ' + ', '.join(o['title'] for o in action['options']))
+    elif action['kind'] == 'series-complete':
+        lines.append('next: series complete')
+    else:
+        lines.append(f'next: {action["kind"].replace("-", " ")} — {action["title"]}')
+    return '\n'.join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest='command', required=True)
+
+    check = sub.add_parser('validate', help='validate a series file')
+    check.add_argument('path', type=Path)
+    check.add_argument('--semantic-tree', type=Path)
+
+    status = sub.add_parser('status', help='series position for one learner')
+    status.add_argument('path', type=Path)
+    status.add_argument('--root', type=Path, default=Path.cwd() / 'learners')
+    status.add_argument('--learner', required=True)
+    status.add_argument('--json', action='store_true')
+
+    avail = sub.add_parser('available', help='aspects the learner may choose now')
+    avail.add_argument('path', type=Path)
+    avail.add_argument('--root', type=Path, default=Path.cwd() / 'learners')
+    avail.add_argument('--learner', required=True)
+
+    args = parser.parse_args()
+    branches = tree_branches(args.semantic_tree) if getattr(args, 'semantic_tree', None) else None
+    try:
+        series = load(args.path, branches)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        parser.exit(1, f'Invalid series: {exc}\n')
+    if args.command == 'validate':
+        print(f'series ok: {series["id"]}  overview + {len(series["aspects"])} aspect(s)')
+        return 0
+    try:
+        enrollments, learner = _enrollments(args.root, args.learner)
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f'Cannot read learner: {exc}\n')
+    if args.command == 'available':
+        print(json.dumps([row for row in aspect_view(series, enrollments) if row['available']], indent=2))
+        return 0
+    if getattr(args, 'json', False):
+        print(json.dumps({'series': series, 'states': course_states(series, enrollments),
+                          'aspects': aspect_view(series, enrollments),
+                          'next': next_action(series, enrollments)}, indent=2))
+    else:
+        print(render(series, enrollments, learner))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

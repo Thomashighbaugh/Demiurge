@@ -10,7 +10,7 @@ RULE = ROOT / 'skills/learning-orchestrator/references/asking-the-learner.md'
 class CommandPopupTests(unittest.TestCase):
     def test_every_command_names_the_question_tool(self):
         command_files = sorted(COMMANDS.glob('demiurge-*.md'))
-        self.assertEqual(len(command_files), 8, [path.name for path in command_files])
+        self.assertEqual(len(command_files), 9, [path.name for path in command_files])
         for path in command_files:
             with self.subTest(command=path.name):
                 self.assertIn('`question` tool', path.read_text())

@@ -77,6 +77,7 @@ def validate():
         ('skills/lesson-design/SKILL.md', 'Choose the block type while drafting'),
         ('skills/lesson-design/SKILL.md', 'Only the coordinator'),
         ('skills/course-design/SKILL.md', 'The first topic of the first chapter is always a broad overview'),
+        ('skills/course-design/SKILL.md', '## Series of courses'),
         ('skills/course-design/SKILL.md', '## Decompose the subject first'),
         ('skills/lesson-design/SKILL.md', '## First lesson of a course'),
         ('skills/lesson-design/SKILL.md', 'Identify the lesson\'s keywords before you finish drafting'),

@@ -36,7 +36,11 @@ Paths below are relative to the repository root.
    justified. It writes the route and enrolls it. For a broad or vague topic,
    course design first builds a semantic tree with
    [semantic-tree](../semantic-tree/SKILL.md) so the route covers the subject
-   instead of one corner of it. Then use
+   instead of one corner of it. When those branches each justify their own
+   course, course design writes a series
+   ([series contract](../course-design/references/series-contract.md)): the
+   overview is enrolled now, the aspect courses wait for the learner's choice
+   after it, and that choice is a `question` popup. Then use
    `skills/lesson-design/SKILL.md` to build the lesson at the current
    step. For a local doubt, keep the small plan inside this
    conversation and answer right away. Before designing a course, ask

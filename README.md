@@ -111,12 +111,13 @@ Then ask:
 /demiurge-teach recursion, starting from where I get lost
 ```
 
-Eight commands cover the harness:
+Nine commands cover the harness:
 
 | Command | Does |
 | --- | --- |
 | `/demiurge-teach <request>` | Routes through the orchestrator and teaches |
 | `/demiurge-course <goal>` | Designs and enrolls a multi-session course |
+| `/demiurge-series <topic>` | Splits a broad topic into an overview plus aspect courses |
 | `/demiurge-study` | Renders the enrolled course in the browser |
 | `/demiurge-harness <request>` | Changes Demiurge itself, then runs both checks |
 | `/demiurge-status` | Shows courses, evidence count, and the next step |
@@ -130,7 +131,7 @@ The lesson page supports `/` to search, `j`/`k` to move between lessons, `?` for
 
 **Visual tools:** `opencode.jsonc` connects Khan Academy, Excalidraw, and Pinepaper under `mcp.servers`; run `/mcps` to inspect their status. Pinepaper needs Node.js/npm; image generation uses your agent's available tools, while PDF and video lessons need their own dependencies.
 
-For a course, share your goal, starting point, depth, and available time. Demiurge first decomposes the subject into a semantic tree so the route covers the field rather than one corner of it, then builds the first lesson. To study the result, run `/demiurge-study`.
+For a broad topic, a **series** starts with one overview course and then lets the learner choose an aspect (supervised learning, evaluation, ...) as its own course; each aspect is designed only when picked. For a course, share your goal, starting point, depth, and available time. Demiurge first decomposes the subject into a semantic tree so the route covers the field rather than one corner of it, then builds the first lesson. To study the result, run `/demiurge-study`.
 
 Demiurge is plain files, so another agent that reads `AGENTS.md` and can run local commands can still use it, but the supported setup is OpenCode.
 
