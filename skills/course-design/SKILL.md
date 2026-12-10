@@ -22,8 +22,10 @@ depth as `survey` / `working` / `mastery`, lessons as concrete counts (`4`, `6`,
 - `depth`: `survey` for understanding the central ideas and connections,
   `working` for applying them independently, or `mastery` for justifying
   methods and examining their limits.
-- `lessons`: the number of lessons the course covers. Lessons are the unit, not
-  calendar time: learners move at different paces, so a duration in weeks
+- `lessons`: the number of lessons the course covers. Plan exactly that many
+  topics, because one lesson develops one topic; a count that does not match
+  the topics promises a course the plan does not contain. Lessons are the unit,
+  not calendar time: learners move at different paces, so a duration in weeks
   measures nothing the plan controls.
 
 Use these answers to choose the scope, research, and useful media. Fewer lessons
@@ -52,9 +54,20 @@ the learner chooses between after the overview. Read
 [series-contract.md](references/series-contract.md) before writing one.
 
 The decomposition is already there: the semantic tree's top-level branches are
-the aspects. Write `learners/<learner>/series/<id>.json`, validate it against
-the tree, then design and enroll the overview with `series.role: overview`.
+the aspects, checked against two published curricula for the field (see
+[curriculum recon](references/curriculum-recon.md)). Write
+`learners/<learner>/series/<id>.json`, validate it against the tree, then design
+and enroll the overview with `series.role: overview`.
 Design an aspect only when the learner chooses it; an unread plan goes stale.
+
+**The overview covers the whole map.** Give it one chapter per top-level branch
+and one lesson per chapter, so `lessons` equals the branch count (or the agreed
+budget, with branches explicitly merged into a named lesson). Run
+`semantic_tree.py <tree> --course course.json` and treat a non-zero exit as a
+blocking failure: a two-chapter "survey" of an eight-branch field is the
+hollow tour this rule exists to prevent. Depth governs what each lesson does
+with its branch — a survey introduces the area's question with one worked
+instance; the aspect course is where it is studied properly.
 
 After the overview is completed, offer the available aspects with the `question`
 tool and design the chosen one with `series.role: aspect`, carrying the
@@ -63,10 +76,18 @@ still one course; a doubt is still answered in chat.
 
 ## Research and plan the course
 
-Read [course-research.md](references/course-research.md). Consult accessible
+First run [curriculum reconnaissance](references/curriculum-recon.md): open the
+field's published self-led curricula, roadmaps, and open course material, then
+compare your branch list and order against them. A branch that two independent
+curricula teach and your tree omits is a decomposition error, not a choice.
+Record the comparison in `RESEARCH.md`.
+
+Then read [course-research.md](references/course-research.md). Consult accessible
 books, course materials, or documentation to check prerequisites, definitions,
 and suitable exercises. Record what you actually opened and which sections
-the course will use.
+the course will use. Send the recorded URLs to `@source-verifier` before
+enrolling; a source that does not resolve is removed, not described as
+"widely available".
 
 When a current topic or its blocking prerequisite might have a Khan Academy
 resource, send lesson design to check [the Khan Academy skill](../khan-academy/SKILL.md).

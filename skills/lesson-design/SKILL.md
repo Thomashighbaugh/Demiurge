@@ -57,12 +57,26 @@ target-topic coverage from prerequisite-only coverage. Keep diagrams, code,
 derivations, simulations, and other forms where they serve the remaining
 reasoning. Do not add a generic resource list or assume watching proves understanding.
 
-`depth` and `length` were agreed during course design. Use them to decide how
+`depth` and `lessons` were agreed during course design. Use them to decide how
 far to develop the reasoning and each representation. A survey needs a
 carefully chosen central case; working depth needs application under changed
 conditions; mastery needs closer examination of assumptions and limits.
 Choose complementary forms for those jobs, including within one concept.
 Duration alone neither requires more media nor limits a useful combination.
+
+## Research the lesson before drafting
+
+Every lesson opens at least one source for its own topic. A lesson written from
+recall is a lesson the learner cannot check.
+
+1. Search the concept plus `explain`, `example`, `from scratch`, and the field's
+   own term for itself; for software, the exact installed version's docs.
+2. Open the section, not the landing page: inspect its explanation, notation,
+   assumptions, and worked example.
+3. Record it in the lesson's `sources` with what it does for this lesson and
+   when you checked it. If nothing usable exists, record that finding and say
+   what the explanation is built from instead. An unresolvable citation is
+   worse than an honest gap.
 
 ## First lesson of a course
 

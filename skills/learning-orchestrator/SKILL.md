@@ -33,8 +33,10 @@ Paths below are relative to the repository root.
 3. For a new goal, first tell apart a small local target from study that
    lasts several lessons or depends on a chain of prerequisites. Use
    `skills/course-design/SKILL.md` only when a persistent route is
-   justified. It writes the route and enrolls it. For a broad or vague topic,
-   course design first builds a semantic tree with
+   justified. It writes the route and enrolls it. Before fixing the route,
+   course design runs curriculum reconnaissance: it opens the field's published
+   self-led curricula and roadmaps and checks the branch list against them.
+   For a broad or vague topic, it then builds a semantic tree with
    [semantic-tree](../semantic-tree/SKILL.md) so the route covers the subject
    instead of one corner of it. When those branches each justify their own
    course, course design writes a series

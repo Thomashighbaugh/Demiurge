@@ -211,6 +211,12 @@ def _validate_v2(data):
     strings(data.get("assumptions"), "assumptions")
 
     _validate_source_registry(data.get("sources"))
+    # A course in a series is the one place research is not optional: the
+    # branches were chosen against published curricula, so at least one of
+    # those has to be recorded with its retrieval date. An empty registry is
+    # how a plan built from recall looks.
+    if data.get("series") and not data.get("sources"):
+        raise ValueError("a course in a series must record at least one source")
 
     chapters = data.get("chapters")
     if not isinstance(chapters, list) or not chapters:
@@ -388,11 +394,18 @@ def _validate_v2(data):
                     seen.add(value)
             seen_topics.add(topic_id)
 
-    # Lessons are the unit the course is planned in. Every chapter needs at
-    # least one, so a plan that asks for fewer lessons than chapters is a
-    # contradiction the learner would discover only at build time.
-    if lessons is not None and lessons < len(chapters):
-        raise ValueError("lessons must be at least the number of chapters")
+    # Lessons are the unit the course is planned in, and one lesson develops
+    # one topic. A count that does not match the topics is a plan that promises
+    # a course it does not contain: a "six lesson" plan with two topics was
+    # accepted, and the learner got two. A course in a series must state the
+    # count, because the series already fixed the budget for every course.
+    planned_topics = sum(len(chapter.get("topics") or []) for chapter in chapters)
+    if lessons is not None and lessons != planned_topics:
+        raise ValueError(
+            f"lessons must equal the number of planned topics ({planned_topics}), "
+            "because one lesson develops one topic")
+    if lessons is None and data.get("series"):
+        raise ValueError("a course in a series must record lessons")
 
     current = data.get("current")
     if not isinstance(current, dict):

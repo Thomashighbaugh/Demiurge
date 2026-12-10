@@ -149,7 +149,15 @@ class CourseBlockTests(unittest.TestCase):
 
     def test_series_block_is_accepted(self):
         plan = self.course()
+        plan["lessons"] = 3
         self.assertEqual(validate_course(plan)["id"], "gradient-descent")
+
+    def test_series_course_must_record_a_source(self):
+        plan = self.course()
+        plan["lessons"] = 3
+        plan["sources"] = {}
+        with self.assertRaisesRegex(ValueError, "at least one source"):
+            validate_course(plan)
 
     def test_role_must_be_overview_or_aspect(self):
         plan = self.course()
@@ -157,32 +165,16 @@ class CourseBlockTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "series.role"):
             validate_course(plan)
 
-    def test_lessons_must_be_a_positive_count(self):
+    def test_lessons_count_the_planned_topics(self):
         plan = self.course()
+        plan["lessons"] = 3
+        self.assertEqual(validate_course(plan)["lessons"], 3)
         plan["lessons"] = 1
-        self.assertEqual(validate_course(plan)["lessons"], 1)
+        with self.assertRaisesRegex(ValueError, "one lesson develops one topic"):
+            validate_course(plan)
         plan["lessons"] = 0
         with self.assertRaisesRegex(ValueError, "lessons must be a positive integer"):
             validate_course(plan)
-
-    def test_lessons_must_cover_every_chapter(self):
-        import copy
-        plan = self.course()
-        second = copy.deepcopy(plan["chapters"][0])
-        second["id"] = "second"
-        second["state"] = "planned"
-        second["topics"] = [second["topics"][0]]
-        second["topics"][0]["state"] = "planned"
-        second["topics"][0]["id"] = "second-topic"
-        second["topics"][0]["concepts"] = ["math.second"]
-        second["topics"][0]["exercise_ids"] = ["second-exercise"]
-        second["topics"][0]["prerequisites"] = []
-        plan["chapters"].append(second)
-        plan["lessons"] = 1
-        with self.assertRaisesRegex(ValueError, "at least the number of chapters"):
-            validate_course(plan)
-        plan["lessons"] = 2
-        self.assertEqual(validate_course(plan)["lessons"], 2)
 
     def test_series_id_must_be_a_slug(self):
         plan = self.course()
