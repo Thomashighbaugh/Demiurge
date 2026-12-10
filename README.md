@@ -7,8 +7,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Thomashighbaugh/Demiurge/stargazers"><img src="https://img.shields.io/github/stars/Thomashighbaugh/Demiurge?style=social" alt="Star Demiurge on GitHub" /></a>
-  &nbsp;·&nbsp;
   <a href="https://opencode.ai">OpenCode</a>
   &nbsp;·&nbsp;
   <a href="AGENTS.md">Agent instructions</a>
@@ -155,6 +153,6 @@ faster, emptier version of a course you would have sat through somewhere else.
 
 Demiurge is plain files, so another agent that reads `AGENTS.md` and can run local commands can still use it, but the supported setup is OpenCode.
 
-## Help it grow
+## Feedback
 
-Demiurge grows through its users. If it helps you learn something hard, [share what worked or broke](https://github.com/Thomashighbaugh/Demiurge/issues) and [star the repo](https://github.com/Thomashighbaugh/Demiurge/stargazers) so others can find it.
+If something taught you well, or broke on the way, [open an issue](https://github.com/Thomashighbaugh/Demiurge/issues) with what happened. The failures are the useful part: a lesson that missed, a check that passed something wrong, a subject route that went nowhere.
