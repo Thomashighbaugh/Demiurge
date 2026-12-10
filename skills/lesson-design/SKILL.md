@@ -67,7 +67,7 @@ Duration alone neither requires more media nor limits a useful combination.
 ## First lesson of a course
 
 The first lesson of a course is a breadth-first, top-down overview of the whole
-subject, sized to the agreed depth and duration: the field and the question the
+subject, sized to the agreed depth and lesson budget: the field and the question the
 course answers, the shape of the route, the vocabulary the later topics use, one
 worked taste of the central idea, and a light check that the learner can place
 the idea. Use at least two teaching forms, as every ready lesson does.

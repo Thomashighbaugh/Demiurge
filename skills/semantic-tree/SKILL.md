@@ -62,7 +62,7 @@ changes, re-run the coverage check rather than trusting the earlier result.
 ## Use it in the plan
 
 - Every top-level branch becomes a chapter, or a chapter plus an explicit reason
-  why it is out of scope for the agreed depth and time.
+  why it is out of scope for the agreed depth and lesson budget.
 - Every leaf is a candidate topic. A leaf the plan omits is fine; an omission
   nobody decided is a coverage gap.
 - The first topic is still the course overview (see course-design): the tree is

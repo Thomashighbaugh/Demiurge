@@ -7,7 +7,7 @@ Read `skills/learning-orchestrator/SKILL.md`, then use `skills/course-design/SKI
 Ask only for the depth and time information the learner has not already given, and ask it with the `question` tool, never in prose:
 
 1. Depth — `survey` (central ideas and connections), `working` (apply independently), `mastery` (justify methods and limits). Put `(Recommended)` on the one that fits the request.
-2. Length — one session, a few weeks, a term, with free text for anything else.
+2. Lessons — how many lessons the course should contain: 4, 6, 8, more. Not a duration; learners move at different paces.
 
 Record both in `course.json` the same turn. Do not build the first lesson until the course is enrolled.
 

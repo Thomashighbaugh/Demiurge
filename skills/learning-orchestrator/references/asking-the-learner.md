@@ -21,8 +21,8 @@ are the failure this rule exists to prevent.
 
 | Decision | Options |
 |---|---|
-| Course depth | `survey`, `working`, `mastery` — descriptions from course-design |
-| Course length | one session, a few weeks, a term, free text |
+| Depth | `survey`, `working`, `mastery` — descriptions from course-design |
+| Lessons per course | 4, 6, 8, more — a count, never weeks or terms |
 | Which learner | one option per saved learner record |
 | Which course | one option per enrolled course |
 | Practice size | 3, 5, 10, until I stop |

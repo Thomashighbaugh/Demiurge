@@ -48,6 +48,11 @@ def validate_series(data, branches=None):
     depth = data.get('depth')
     if depth is not None and depth not in DEPTHS:
         raise ValueError('depth must be survey, working, or mastery')
+    # Scope is counted in lessons, not calendar time: learners move at different
+    # paces, so "six weeks" promised nothing a plan could honour.
+    lessons = data.get('lessons_per_course')
+    if type(lessons) is not int or lessons < 1:
+        raise ValueError('lessons_per_course must be a positive integer')
     overview = _course_entry(data.get('overview'), 'overview')
     aspects_raw = data.get('aspects')
     if not isinstance(aspects_raw, list) or not aspects_raw:
@@ -73,6 +78,7 @@ def validate_series(data, branches=None):
         'title': nonempty(data.get('title'), 'title'),
         'topic': nonempty(data.get('topic'), 'topic'),
         'depth': depth,
+        'lessons_per_course': lessons,
         'overview': overview,
         'aspects': aspects,
     }
@@ -169,6 +175,7 @@ def render(series, enrollments, learner):
     states = course_states(series, enrollments)
     overview = series['overview']
     lines = [f'series: {series["id"]}  {series["title"]}  ({series["topic"]})',
+             f'lessons per course: {series["lessons_per_course"]}',
              f'overview: {overview["course_id"]}  [{states[overview["course_id"]]}]  {overview["title"]}']
     for row in aspect_view(series, enrollments):
         marks = [row['state']]

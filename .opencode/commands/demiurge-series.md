@@ -12,7 +12,7 @@ A series is one overview course plus aspect courses the learner chooses between:
 3. Design and enroll the overview course with `"series": {"id": "<series-id>", "role": "overview"}`. Do not design or enroll an aspect yet.
 4. After the overview is completed, read `series.py available` and offer those aspects with the `question` tool — one option each, the aspect's goal as its description. Design the chosen aspect with `"role": "aspect"`, starting from the overview's demonstrated concepts.
 
-Ask depth and time with the `question` tool, as `/demiurge-course` does. A series at survey depth still gets one overview and real aspects, not a compressed version of both.
+Ask depth and lessons per course with the `question` tool, as `/demiurge-course` does — never a series duration: every course in the series gets the same lesson budget, and pace is the learner's. A series at survey depth still gets one overview and real aspects, not a compressed version of both.
 
 Popup format: `skills/learning-orchestrator/references/asking-the-learner.md`.
 

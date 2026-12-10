@@ -1,6 +1,6 @@
 ---
 name: course-design
-description: "Design and revise a course's goal, progression, prerequisites, and sources. Record depth and duration, validate and enroll course.json, then hand the current topic to lesson-design."
+description: "Design and revise a course's goal, progression, prerequisites, and sources. Record depth and lessons, validate and enroll course.json, then hand the current topic to lesson-design."
 ---
 
 # Course design
@@ -10,24 +10,25 @@ prerequisites. Answer a small local question directly in chat. For a course,
 design the progression from the learner's starting point to the agreed goal.
 Lesson design develops each topic into a complete lesson.
 
-## Establish depth and duration
+## Establish depth and lessons
 
-Before designing, establish how deeply the learner wants to study and how
-much time they have. Ask for whichever information they have not already
-provided, through the host's `question` tool, following
+Before designing, establish how deeply the learner wants to study and how many
+lessons the course should contain. Ask for whichever information they have not
+already provided, through the host's `question` tool, following
 [asking the learner](../learning-orchestrator/references/asking-the-learner.md):
-depth as `survey` / `working` / `mastery`, length as concrete ranges with a
-free-text escape. Record both in `course.json`:
+depth as `survey` / `working` / `mastery`, lessons as concrete counts (`4`, `6`,
+`8`, more) with a free-text escape. Record both in `course.json`:
 
 - `depth`: `survey` for understanding the central ideas and connections,
   `working` for applying them independently, or `mastery` for justifying
   methods and examining their limits.
-- `length`: the learner's intended duration, such as one session, six weeks,
-  or a term.
+- `lessons`: the number of lessons the course covers. Lessons are the unit, not
+  calendar time: learners move at different paces, so a duration in weeks
+  measures nothing the plan controls.
 
-Use these answers to choose the scope, pace, research, and useful media.
-A shorter course should cover fewer ideas well rather than abbreviating every
-explanation.
+Use these answers to choose the scope, research, and useful media. Fewer lessons
+means fewer topics developed fully, not the same topics with shorter
+explanations.
 
 ## Decompose the subject first
 
@@ -99,7 +100,7 @@ need not prescribe media before the lesson's reasoning is developed.
 
 The first topic of the first chapter is always a broad overview of the course
 subject, and it assumes no earlier topic. It is a breadth-first, top-down survey
-of the subject, sized to the agreed depth and duration: a learning objective in
+of the subject, sized to the agreed depth and lesson budget: a learning objective in
 its own right and the rational starting place. It states the field and the
 question the course answers, maps the route, introduces the core vocabulary
 later topics rely on, works one taste of the central idea, and names the
@@ -131,7 +132,7 @@ canonical workspace at `learners/<learner>/courses/<course-id>/course.json`
 exists before handing the topic to lesson design. Do not stop at saving a plan
 under `outputs/`; enroll it so lesson design can use the canonical course.
 
-Briefly explain the course goal, agreed depth and duration, and current topic.
+Briefly explain the course goal, agreed depth and lessons, and current topic.
 Describe what the current topic will help the learner understand.
 Use enough detail to make the plan understandable without reciting its fields.
 

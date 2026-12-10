@@ -21,10 +21,11 @@ to apply them independently. A `mastery`
 course should also develop their ability to justify the methods and examine
 their limits. Each depth needs complete explanations within its chosen scope.
 
-Use `length` to set a realistic scope and pace. Estimate topic `minutes` for
-explanation, examples, practice, and reflection together. If that work exceeds
-the available time, explain the tradeoff and agree a change in time or scope.
-Do not fit the schedule by removing necessary reasoning.
+Use `lessons` to set the scope. One lesson develops one topic, so `lessons` is
+the topic budget. Estimate each topic's `minutes` for explanation, examples,
+practice, and reflection together; minutes describe the work inside a lesson,
+not a weekly schedule. When the scope needs more room, agree to more lessons
+rather than compressing necessary reasoning.
 
 ## Build the progression
 
@@ -94,7 +95,7 @@ decisions in complete sentences where an explanation is needed.
 | Part | What to record |
 | --- | --- |
 | Course identity | A stable `id`, a course `title` that is the hero heading of at most 3 words, the `goal`, and an optional one-line `vision` of the finished capability. Put any longer description in `goal`, `vision`, or `hero_subtitle`, never in `title`. |
-| Scope | Agreed `depth` and `length`, supported `starting_evidence`, and unverified `assumptions`. |
+| Scope | Agreed `depth` and `lessons`, supported `starting_evidence`, and unverified `assumptions`. |
 | Structure | Ordered `chapters` containing ordered `topics`. Give each chapter and topic a stable ID and a readable title. |
 | Current position | One `current` object with `chapter_id`, `topic_id`, and a concrete `next_step`. |
 | History | `revision` and `revision_notes` explaining changes to the plan. |

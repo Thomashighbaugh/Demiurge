@@ -25,6 +25,7 @@ def series(**overrides):
         "title": "Machine learning",
         "topic": "machine learning",
         "depth": "working",
+        "lessons_per_course": 6,
         "overview": {"course_id": "ml-overview", "title": "Machine learning overview"},
         "aspects": [
             {"course_id": "ml-supervised", "title": "Supervised learning",
@@ -66,6 +67,14 @@ class ValidateTests(unittest.TestCase):
     def test_depth_is_checked(self):
         with self.assertRaisesRegex(ValueError, "depth"):
             validate_series(series(depth="expert"))
+
+    def test_scope_is_counted_in_lessons_not_duration(self):
+        with self.assertRaisesRegex(ValueError, "lessons_per_course"):
+            validate_series(series(lessons_per_course=None))
+        with self.assertRaisesRegex(ValueError, "lessons_per_course"):
+            validate_series(series(lessons_per_course=0))
+        with self.assertRaisesRegex(ValueError, "lessons_per_course"):
+            validate_series(series(lessons_per_course="six weeks"))
 
     def test_tree_branches_reads_only_top_level_labels(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -148,6 +157,33 @@ class CourseBlockTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "series.role"):
             validate_course(plan)
 
+    def test_lessons_must_be_a_positive_count(self):
+        plan = self.course()
+        plan["lessons"] = 1
+        self.assertEqual(validate_course(plan)["lessons"], 1)
+        plan["lessons"] = 0
+        with self.assertRaisesRegex(ValueError, "lessons must be a positive integer"):
+            validate_course(plan)
+
+    def test_lessons_must_cover_every_chapter(self):
+        import copy
+        plan = self.course()
+        second = copy.deepcopy(plan["chapters"][0])
+        second["id"] = "second"
+        second["state"] = "planned"
+        second["topics"] = [second["topics"][0]]
+        second["topics"][0]["state"] = "planned"
+        second["topics"][0]["id"] = "second-topic"
+        second["topics"][0]["concepts"] = ["math.second"]
+        second["topics"][0]["exercise_ids"] = ["second-exercise"]
+        second["topics"][0]["prerequisites"] = []
+        plan["chapters"].append(second)
+        plan["lessons"] = 1
+        with self.assertRaisesRegex(ValueError, "at least the number of chapters"):
+            validate_course(plan)
+        plan["lessons"] = 2
+        self.assertEqual(validate_course(plan)["lessons"], 2)
+
     def test_series_id_must_be_a_slug(self):
         plan = self.course()
         plan["series"] = {"id": "Optimization", "role": "overview"}
@@ -180,6 +216,7 @@ class StatusTests(unittest.TestCase):
 
             result = status()
             self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("lessons per course: 6", result.stdout)
             self.assertIn("overview: gradient-descent  [active]", result.stdout)
             self.assertIn("next: continue overview", result.stdout)
             self.assertNotIn("available", result.stdout)

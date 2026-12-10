@@ -198,8 +198,10 @@ def _validate_v2(data):
     if depth is not None:
         if depth not in ("survey", "working", "mastery"):
             raise ValueError("depth must be survey, working, or mastery")
-    if "length" in data and data["length"] is not None:
-        nonempty(data.get("length"), "length")
+    lessons = data.get("lessons")
+    if lessons is not None:
+        if type(lessons) is not int or lessons < 1:
+            raise ValueError("lessons must be a positive integer")
     revision = data.get("revision")
     if type(revision) is not int or revision < 1:
         raise ValueError("revision must be a positive integer")
@@ -385,6 +387,12 @@ def _validate_v2(data):
                         raise ValueError(f"Duplicate {label[:-4]} ID: {value}")
                     seen.add(value)
             seen_topics.add(topic_id)
+
+    # Lessons are the unit the course is planned in. Every chapter needs at
+    # least one, so a plan that asks for fewer lessons than chapters is a
+    # contradiction the learner would discover only at build time.
+    if lessons is not None and lessons < len(chapters):
+        raise ValueError("lessons must be at least the number of chapters")
 
     current = data.get("current")
     if not isinstance(current, dict):

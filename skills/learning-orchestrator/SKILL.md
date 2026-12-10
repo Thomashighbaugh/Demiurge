@@ -31,7 +31,7 @@ Paths below are relative to the repository root.
    teacher-neutral; do not invent a persona. On resumption, read the active
    course and the saved next step before asking what the learner wants to study.
 3. For a new goal, first tell apart a small local target from study that
-   lasts weeks or depends on a chain of prerequisites. Use
+   lasts several lessons or depends on a chain of prerequisites. Use
    `skills/course-design/SKILL.md` only when a persistent route is
    justified. It writes the route and enrolls it. For a broad or vague topic,
    course design first builds a semantic tree with
@@ -44,9 +44,9 @@ Paths below are relative to the repository root.
    `skills/lesson-design/SKILL.md` to build the lesson at the current
    step. For a local doubt, keep the small plan inside this
    conversation and answer right away. Before designing a course, ask
-   how deep and how long the learner wants to go — a `question` popup, not
+   how deep and how many lessons the learner wants — a `question` popup, not
    a prose question; the course design skill records the answers and uses
-   them to size the route.
+   them to size the route. Lessons, not weeks: pace varies per learner.
 4. When the current topic or a blocking prerequisite is likely to have a
    useful Khan Academy explanation, let lesson design check one exact item
    through [Khan Academy](../khan-academy/SKILL.md). Use it only if the item
@@ -127,8 +127,8 @@ prose: the learner explains or answers, they do not pick from a menu.
 | Request | Response |
 | --- | --- |
 | “Why can we divide by x here?” | Check the nonzero condition; no intake form. |
-| “Teach me recursion.” | Establish the desired capability; keep it focused unless the required breadth or duration justifies a course. |
-| “I want to learn mechanics over six weeks.” | Clarify destination, starting point, time, and depth; design a course. |
+| “Teach me recursion.” | Establish the desired capability; keep it focused unless the required breadth justifies a course. |
+| “I want to learn mechanics over six weeks.” | Translate the duration into a lesson count, clarify destination and depth; design a course. |
 | “Continue.” | Resume from saved evidence, with a small retrieval check if useful. |
 | “Skip the basics.” | Honor the pace; expose a prerequisite gap only when it blocks the next step. |
 
