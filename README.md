@@ -116,7 +116,7 @@ Nine commands cover the harness:
 | Command | Does |
 | --- | --- |
 | `/demiurge-teach <request>` | Routes through the orchestrator and teaches |
-| `/demiurge-course <goal>` | Designs and enrolls a multi-session course |
+| `/demiurge-course <goal>` | Designs and enrolls a course of several lessons |
 | `/demiurge-series <topic>` | Splits a broad topic into an overview plus aspect courses |
 | `/demiurge-study` | Renders the enrolled course in the browser |
 | `/demiurge-harness <request>` | Changes Demiurge itself, then runs both checks |
@@ -125,13 +125,33 @@ Nine commands cover the harness:
 | `/demiurge-practice` | Runs a short session on what is due |
 | `/demiurge-init` | Creates a workspace outside the checkout |
 
-Every command puts its choices in OpenCode's multiple-choice popup (`question` tool): depth, course length, which learner, practice size, and whether to open the page. The recommended option comes first, each option says what it does, and any value a menu cannot enumerate stays typed. Teaching checks are not popups — the learner answers those in chat.
+Every command puts its choices in OpenCode's multiple-choice popup (`question` tool): depth, lessons per course, which learner, practice size, and whether to open the page. The recommended option comes first, each option says what it does, and any value a menu cannot enumerate stays typed. Teaching checks are not popups — the learner answers those in chat.
 
 The lesson page supports `/` to search, `j`/`k` to move between lessons, `?` for help, and a handout download.
 
 **Visual tools:** `opencode.jsonc` connects Khan Academy, Excalidraw, and Pinepaper under `mcp.servers`; run `/mcps` to inspect their status. Pinepaper needs Node.js/npm; image generation uses your agent's available tools, while PDF and video lessons need their own dependencies.
 
 For a broad topic, a **series** starts with one overview course and then lets the learner choose an aspect (supervised learning, evaluation, ...) as its own course; each aspect is designed only when picked. For a course, share your goal, starting point, depth, and how many lessons it should contain — scope is counted in lessons, not weeks, because pace varies. Demiurge first decomposes the subject into a semantic tree so the route covers the field rather than one corner of it, then builds the first lesson. To study the result, run `/demiurge-study`.
+
+## Lessons are the unit, not weeks
+
+Demiurge counts a course in lessons. A lesson is one unit of the subject — a
+distinction, a method, a mechanism — developed until you can use it. That is the
+only thing the plan commits to. Whether you take one lesson a night for a month
+or work through six in a weekend is yours to decide, because you know your
+attention, your schedule, and how you retain things better than a syllabus
+does. The harness does not guess at your pace and does not pretend a calendar
+estimate means anything.
+
+That is why a course is sized as "six lessons" and not "six weeks". A duration
+promises something the material cannot verify, and it invites the worst
+tradeoff in teaching: thinning the explanation to hit the date.
+
+This is not a condensed tour. `depth` (`survey`, `working`, `mastery`) decides
+how far each lesson goes into justification and limits; the lesson count decides
+how many units the course covers. Neither is allowed to shrink the reasoning to
+look efficient. The goal is self-led study that holds up on its own — not a
+faster, emptier version of a course you would have sat through somewhere else.
 
 Demiurge is plain files, so another agent that reads `AGENTS.md` and can run local commands can still use it, but the supported setup is OpenCode.
 
