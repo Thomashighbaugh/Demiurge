@@ -17,10 +17,11 @@ remains the right answer for a doubt.
   "title": "Machine learning",
   "topic": "machine learning",
   "depth": "working",
-  "lessons_per_course": 6,
   "overview": {
     "course_id": "ml-overview",
-    "title": "Machine learning overview"
+    "title": "Machine learning overview",
+    "chapters": 4,
+    "lessons_per_chapter": 3
   },
   "aspects": [
     {
@@ -36,11 +37,12 @@ remains the right answer for a doubt.
 - `id`, `topic`, `title` name the series. One series per learner per topic.
 - `depth` is the agreed depth for the overview; an aspect may record a deeper
   one when the learner chooses it.
-- `lessons_per_course` is the lesson budget every course in the series gets.
-  Do not record a duration. A series run in "six weeks" or "a term" measures
-  nothing: learners move at different paces, and the count is what the plan
-  controls. Ask for it as a count (`4`, `6`, `8`, more), never as calendar
-  time, and size each aspect course to it.
+- `overview.chapters` and `overview.lessons_per_chapter` are the overview's
+  shape. Do not record a duration: a series run in "six weeks" or "a term"
+  measures nothing, because learners move at different paces. Ask for both as
+  counts with a range per option (`3-4 chapters`, `2-3 lessons per chapter`),
+  never as calendar time. An aspect course is sized when the learner chooses
+  it; its own `course.json` records that shape.
 - `overview` is the course every learner starts with. Exactly one.
 - Each aspect names a top-level `branch` of `semantic-tree.md`. The tree decides
   the decomposition, so an aspect cannot cover territory nobody planned.
@@ -65,8 +67,8 @@ course block answers "which series am I in" without scanning every file.
 
 1. **Decompose first.** Build `semantic-tree.md` (see
    [semantic tree](../../semantic-tree/SKILL.md)) and normalise it. The
-   top-level branches become the aspects; each must be worth its own course of
-   `lessons_per_course` lessons at the agreed depth.
+   top-level branches become the aspects; each must be worth its own course at
+   the agreed depth.
 2. **Write `series.json`**, then validate it against the tree:
    `python3 skills/course-design/scripts/series.py validate learners/<l>/series/<id>.json --semantic-tree semantic-tree.md`
 3. **Design the overview course** and enroll it, with `series.role: overview`.

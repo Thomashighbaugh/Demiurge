@@ -46,9 +46,10 @@ Paths below are relative to the repository root.
    `skills/lesson-design/SKILL.md` to build the lesson at the current
    step. For a local doubt, keep the small plan inside this
    conversation and answer right away. Before designing a course, ask
-   how deep and how many lessons the learner wants — a `question` popup, not
-   a prose question; the course design skill records the answers and uses
-   them to size the route. Lessons, not weeks: pace varies per learner.
+   how deep, how many chapters, and how many lessons per chapter — a
+   `question` popup with a range per option, not a prose question; the course
+   design skill records the answers and uses them to size the route. Lessons,
+   not weeks: pace varies per learner.
 4. When the current topic or a blocking prerequisite is likely to have a
    useful Khan Academy explanation, let lesson design check one exact item
    through [Khan Academy](../khan-academy/SKILL.md). Use it only if the item

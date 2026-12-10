@@ -198,10 +198,12 @@ def _validate_v2(data):
     if depth is not None:
         if depth not in ("survey", "working", "mastery"):
             raise ValueError("depth must be survey, working, or mastery")
-    lessons = data.get("lessons")
-    if lessons is not None:
-        if type(lessons) is not int or lessons < 1:
-            raise ValueError("lessons must be a positive integer")
+    chapter_count = data.get("chapter_count")
+    if chapter_count is not None and (type(chapter_count) is not int or chapter_count < 1):
+        raise ValueError("chapter_count must be a positive integer")
+    lessons_per_chapter = data.get("lessons_per_chapter")
+    if lessons_per_chapter is not None and (type(lessons_per_chapter) is not int or lessons_per_chapter < 1):
+        raise ValueError("lessons_per_chapter must be a positive integer")
     revision = data.get("revision")
     if type(revision) is not int or revision < 1:
         raise ValueError("revision must be a positive integer")
@@ -394,18 +396,22 @@ def _validate_v2(data):
                     seen.add(value)
             seen_topics.add(topic_id)
 
-    # Lessons are the unit the course is planned in, and one lesson develops
-    # one topic. A count that does not match the topics is a plan that promises
-    # a course it does not contain: a "six lesson" plan with two topics was
-    # accepted, and the learner got two. A course in a series must state the
-    # count, because the series already fixed the budget for every course.
-    planned_topics = sum(len(chapter.get("topics") or []) for chapter in chapters)
-    if lessons is not None and lessons != planned_topics:
+    # The plan is counted in chapters and lessons per chapter, because that is
+    # the only unit the material controls. A stated shape the plan does not have
+    # is a promise the learner discovers as a hollow course: a "six lesson"
+    # plan with two topics was accepted, and the learner got two.
+    if chapter_count is not None and chapter_count != len(chapters):
         raise ValueError(
-            f"lessons must equal the number of planned topics ({planned_topics}), "
-            "because one lesson develops one topic")
-    if lessons is None and data.get("series"):
-        raise ValueError("a course in a series must record lessons")
+            f"chapter_count must equal the number of planned chapters ({len(chapters)})")
+    if lessons_per_chapter is not None:
+        for chapter in chapters:
+            planned = len(chapter.get("topics") or [])
+            if planned != lessons_per_chapter:
+                raise ValueError(
+                    f"{chapter.get('id')}: lessons_per_chapter is {lessons_per_chapter} "
+                    f"but the chapter plans {planned} topic(s)")
+    if data.get("series") and (chapter_count is None or lessons_per_chapter is None):
+        raise ValueError("a course in a series must record chapter_count and lessons_per_chapter")
 
     current = data.get("current")
     if not isinstance(current, dict):

@@ -10,7 +10,7 @@ prerequisites. Answer a small local question directly in chat. For a course,
 design the progression from the learner's starting point to the agreed goal.
 Lesson design develops each topic into a complete lesson.
 
-## Establish depth and lessons
+## Establish depth and shape
 
 Before designing, establish how deeply the learner wants to study and how many
 lessons the course should contain. Ask for whichever information they have not
@@ -22,11 +22,12 @@ depth as `survey` / `working` / `mastery`, lessons as concrete counts (`4`, `6`,
 - `depth`: `survey` for understanding the central ideas and connections,
   `working` for applying them independently, or `mastery` for justifying
   methods and examining their limits.
-- `lessons`: the number of lessons the course covers. Plan exactly that many
-  topics, because one lesson develops one topic; a count that does not match
-  the topics promises a course the plan does not contain. Lessons are the unit,
-  not calendar time: learners move at different paces, so a duration in weeks
-  measures nothing the plan controls.
+- `chapter_count` and `lessons_per_chapter`: the course's shape. Plan exactly
+  that many chapters, each with exactly that many topics, because one lesson
+  develops one topic; a shape the plan does not have promises a course it does
+  not contain. Ask for both as counts with ranges per option (`3-4 chapters`,
+  `2-3 lessons per chapter`). Never ask for weeks: learners move at different
+  paces, so a duration measures nothing the plan controls.
 
 Use these answers to choose the scope, research, and useful media. Fewer lessons
 means fewer topics developed fully, not the same topics with shorter

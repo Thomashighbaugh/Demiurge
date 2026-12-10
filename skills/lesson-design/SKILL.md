@@ -57,8 +57,8 @@ target-topic coverage from prerequisite-only coverage. Keep diagrams, code,
 derivations, simulations, and other forms where they serve the remaining
 reasoning. Do not add a generic resource list or assume watching proves understanding.
 
-`depth` and `lessons` were agreed during course design. Use them to decide how
-far to develop the reasoning and each representation. A survey needs a
+`depth` and the chapter/lesson shape were agreed during course design. Use them
+to decide how far to develop the reasoning and each representation. A survey needs a
 carefully chosen central case; working depth needs application under changed
 conditions; mastery needs closer examination of assumptions and limits.
 Choose complementary forms for those jobs, including within one concept.

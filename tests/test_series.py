@@ -25,8 +25,8 @@ def series(**overrides):
         "title": "Machine learning",
         "topic": "machine learning",
         "depth": "working",
-        "lessons_per_course": 6,
-        "overview": {"course_id": "ml-overview", "title": "Machine learning overview"},
+        "overview": {"course_id": "ml-overview", "title": "Machine learning overview",
+                     "chapters": 4, "lessons_per_chapter": 3},
         "aspects": [
             {"course_id": "ml-supervised", "title": "Supervised learning",
              "branch": "Supervised_Learning", "goal": "Fit and evaluate a supervised model."},
@@ -68,13 +68,17 @@ class ValidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "depth"):
             validate_series(series(depth="expert"))
 
-    def test_scope_is_counted_in_lessons_not_duration(self):
-        with self.assertRaisesRegex(ValueError, "lessons_per_course"):
-            validate_series(series(lessons_per_course=None))
-        with self.assertRaisesRegex(ValueError, "lessons_per_course"):
-            validate_series(series(lessons_per_course=0))
-        with self.assertRaisesRegex(ValueError, "lessons_per_course"):
-            validate_series(series(lessons_per_course="six weeks"))
+    def test_overview_shape_is_chapters_and_lessons(self):
+        plan = validate_series(series())
+        self.assertEqual(plan["overview"]["chapters"], 4)
+        self.assertEqual(plan["overview"]["lessons_per_chapter"], 3)
+        for field in ("chapters", "lessons_per_chapter"):
+            for bad in (None, 0, "six weeks"):
+                data = series()
+                data["overview"][field] = bad
+                with self.subTest(field=field, value=bad):
+                    with self.assertRaisesRegex(ValueError, f"overview.{field}"):
+                        validate_series(data)
 
     def test_tree_branches_reads_only_top_level_labels(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -149,14 +153,19 @@ class CourseBlockTests(unittest.TestCase):
 
     def test_series_block_is_accepted(self):
         plan = self.course()
-        plan["lessons"] = 3
+        plan.update(chapter_count=1, lessons_per_chapter=3)
         self.assertEqual(validate_course(plan)["id"], "gradient-descent")
 
     def test_series_course_must_record_a_source(self):
         plan = self.course()
-        plan["lessons"] = 3
+        plan.update(chapter_count=1, lessons_per_chapter=3)
         plan["sources"] = {}
         with self.assertRaisesRegex(ValueError, "at least one source"):
+            validate_course(plan)
+
+    def test_series_course_must_state_its_shape(self):
+        plan = self.course()
+        with self.assertRaisesRegex(ValueError, "chapter_count and lessons_per_chapter"):
             validate_course(plan)
 
     def test_role_must_be_overview_or_aspect(self):
@@ -165,15 +174,17 @@ class CourseBlockTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "series.role"):
             validate_course(plan)
 
-    def test_lessons_count_the_planned_topics(self):
+    def test_shape_must_match_the_plan(self):
         plan = self.course()
-        plan["lessons"] = 3
-        self.assertEqual(validate_course(plan)["lessons"], 3)
-        plan["lessons"] = 1
-        with self.assertRaisesRegex(ValueError, "one lesson develops one topic"):
+        plan.pop("series")  # keep the course out of a series
+        plan.update(chapter_count=1, lessons_per_chapter=3)
+        self.assertEqual(validate_course(plan)["chapter_count"], 1)
+        plan["lessons_per_chapter"] = 2
+        with self.assertRaisesRegex(ValueError, "plans 3 topic"):
             validate_course(plan)
-        plan["lessons"] = 0
-        with self.assertRaisesRegex(ValueError, "lessons must be a positive integer"):
+        plan["lessons_per_chapter"] = 3
+        plan["chapter_count"] = 2
+        with self.assertRaisesRegex(ValueError, "chapter_count must equal"):
             validate_course(plan)
 
     def test_series_id_must_be_a_slug(self):
@@ -194,7 +205,8 @@ class StatusTests(unittest.TestCase):
             series_file.parent.mkdir(parents=True)
             series_file.write_text(json.dumps(series(
                 id="optimization", topic="gradient methods",
-                overview={"course_id": "gradient-descent", "title": "Gradient descent"},
+                overview={"course_id": "gradient-descent", "title": "Gradient descent",
+                          "chapters": 1, "lessons_per_chapter": 3},
                 aspects=[{"course_id": "momentum", "title": "Momentum",
                           "branch": "Optimization", "goal": "Add momentum."}],
             )), encoding="utf-8")
@@ -208,7 +220,7 @@ class StatusTests(unittest.TestCase):
 
             result = status()
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn("lessons per course: 6", result.stdout)
+            self.assertIn("overview shape: 1 chapters x 3 lesson(s) per chapter", result.stdout)
             self.assertIn("overview: gradient-descent  [active]", result.stdout)
             self.assertIn("next: continue overview", result.stdout)
             self.assertNotIn("available", result.stdout)

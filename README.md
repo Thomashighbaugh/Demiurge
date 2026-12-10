@@ -123,17 +123,18 @@ Nine commands cover the harness:
 | `/demiurge-practice` | Runs a short session on what is due |
 | `/demiurge-init` | Creates a workspace outside the checkout |
 
-Every command puts its choices in OpenCode's multiple-choice popup (`question` tool): depth, lessons per course, which learner, practice size, and whether to open the page. The recommended option comes first, each option says what it does, and any value a menu cannot enumerate stays typed. Teaching checks are not popups — the learner answers those in chat.
+Every command puts its choices in OpenCode's multiple-choice popup (`question` tool): depth, chapters per course, lessons per chapter, which learner, practice size, and whether to open the page. The recommended option comes first, each option says what it does, and any value a menu cannot enumerate stays typed. Teaching checks are not popups — the learner answers those in chat.
 
 The lesson page supports `/` to search, `j`/`k` to move between lessons, `?` for help, and a handout download.
 
 **Visual tools:** `opencode.jsonc` connects Khan Academy, Excalidraw, and Pinepaper under `mcp.servers`; run `/mcps` to inspect their status. Pinepaper needs Node.js/npm; image generation uses your agent's available tools, while PDF and video lessons need their own dependencies.
 
-For a broad topic, a **series** starts with one overview course and then lets the learner choose an aspect (supervised learning, evaluation, ...) as its own course; each aspect is designed only when picked. For a course, share your goal, starting point, depth, and how many lessons it should contain — scope is counted in lessons, not weeks, because pace varies. Demiurge first decomposes the subject into a semantic tree so the route covers the field rather than one corner of it, then builds the first lesson. To study the result, run `/demiurge-study`.
+For a broad topic, a **series** starts with one overview course and then lets the learner choose an aspect (supervised learning, evaluation, ...) as its own course; each aspect is designed only when picked. For a course, share your goal, starting point, depth, and how many chapters with how many lessons each — scope is counted in chapters and lessons, not weeks, because pace varies. Demiurge first decomposes the subject into a semantic tree so the route covers the field rather than one corner of it, then builds the first lesson. To study the result, run `/demiurge-study`.
 
 ## Lessons are the unit, not weeks
 
-Demiurge counts a course in lessons. A lesson is one unit of the subject — a
+Demiurge counts a course in chapters and lessons: how many chapters, and how
+many lessons in each. A lesson is one unit of the subject — a
 distinction, a method, a mechanism — developed until you can use it. That is the
 only thing the plan commits to. Whether you take one lesson a night for a month
 or work through six in a weekend is yours to decide, because you know your

@@ -31,6 +31,9 @@ def _course_entry(value, label):
     goal = value.get('goal')
     if goal is not None:
         entry['goal'] = nonempty(goal, f'{label}.goal')
+    for field in ('chapters', 'lessons_per_chapter'):
+        if field in value:
+            entry[field] = value[field]
     return entry
 
 
@@ -48,12 +51,15 @@ def validate_series(data, branches=None):
     depth = data.get('depth')
     if depth is not None and depth not in DEPTHS:
         raise ValueError('depth must be survey, working, or mastery')
-    # Scope is counted in lessons, not calendar time: learners move at different
-    # paces, so "six weeks" promised nothing a plan could honour.
-    lessons = data.get('lessons_per_course')
-    if type(lessons) is not int or lessons < 1:
-        raise ValueError('lessons_per_course must be a positive integer')
+    # The overview's shape is counted in chapters and lessons per chapter, not
+    # calendar time: learners move at different paces, so "six weeks" promised
+    # nothing a plan could honour. An aspect course is sized when it is chosen.
     overview = _course_entry(data.get('overview'), 'overview')
+    for field, label in (('chapters', 'overview.chapters'),
+                         ('lessons_per_chapter', 'overview.lessons_per_chapter')):
+        value = overview.get(field)
+        if type(value) is not int or value < 1:
+            raise ValueError(f'{label} must be a positive integer')
     aspects_raw = data.get('aspects')
     if not isinstance(aspects_raw, list) or not aspects_raw:
         raise ValueError('aspects must be a nonempty list')
@@ -78,7 +84,6 @@ def validate_series(data, branches=None):
         'title': nonempty(data.get('title'), 'title'),
         'topic': nonempty(data.get('topic'), 'topic'),
         'depth': depth,
-        'lessons_per_course': lessons,
         'overview': overview,
         'aspects': aspects,
     }
@@ -175,7 +180,8 @@ def render(series, enrollments, learner):
     states = course_states(series, enrollments)
     overview = series['overview']
     lines = [f'series: {series["id"]}  {series["title"]}  ({series["topic"]})',
-             f'lessons per course: {series["lessons_per_course"]}',
+             f'overview shape: {overview["chapters"]} chapters x '
+             f'{overview["lessons_per_chapter"]} lesson(s) per chapter',
              f'overview: {overview["course_id"]}  [{states[overview["course_id"]]}]  {overview["title"]}']
     for row in aspect_view(series, enrollments):
         marks = [row['state']]
