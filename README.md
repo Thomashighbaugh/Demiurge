@@ -124,6 +124,8 @@ Eight commands cover the harness:
 | `/demiurge-practice` | Runs a short session on what is due |
 | `/demiurge-init` | Creates a workspace outside the checkout |
 
+Every command puts its choices in OpenCode's multiple-choice popup (`question` tool): depth, course length, which learner, practice size, and whether to open the page. The recommended option comes first, each option says what it does, and any value a menu cannot enumerate stays typed. Teaching checks are not popups — the learner answers those in chat.
+
 The lesson page supports `/` to search, `j`/`k` to move between lessons, `?` for help, and a handout download.
 
 **Visual tools:** `opencode.jsonc` connects Khan Academy, Excalidraw, and Pinepaper under `mcp.servers`; run `/mcps` to inspect their status. Pinepaper needs Node.js/npm; image generation uses your agent's available tools, while PDF and video lessons need their own dependencies.

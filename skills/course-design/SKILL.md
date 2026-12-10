@@ -14,7 +14,10 @@ Lesson design develops each topic into a complete lesson.
 
 Before designing, establish how deeply the learner wants to study and how
 much time they have. Ask for whichever information they have not already
-provided. Record both in `course.json`:
+provided, through the host's `question` tool, following
+[asking the learner](../learning-orchestrator/references/asking-the-learner.md):
+depth as `survey` / `working` / `mastery`, length as concrete ranges with a
+free-text escape. Record both in `course.json`:
 
 - `depth`: `survey` for understanding the central ideas and connections,
   `working` for applying them independently, or `mastery` for justifying
@@ -137,7 +140,8 @@ the same host continues the work under lesson design's instructions.
 ## Show the finished lesson
 
 **Ask "Do you want to see the course now?" unless the learner already requested or
-approved it. This question controls opening the page, not whether lesson
+approved it. Put it in a `question` popup with yes and no options. This question
+controls opening the page, not whether lesson
 design runs. On yes, use [course-viewer](../course-viewer/SKILL.md) and render**
 
 ```bash

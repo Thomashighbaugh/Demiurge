@@ -80,7 +80,8 @@ before making the next lesson. Use a valid continuation receipt's next step;
 new answers or lesson changes require a fresh review. Reference earlier work concretely: “Last time you computed the gradient;
 the unresolved part was choosing the step size.” If retention is uncertain,
 use a short check before accelerating. If no active course is identifiable,
-ask the learner which goal to resume rather than choosing silently.
+ask the learner which goal to resume with the host's `question` tool — one
+option per enrolled course — rather than choosing silently.
 
 “Real time” here means the host LLM records events during the conversation.
 Demiurge has no background listener, cross-app identity discovery, or automatic
