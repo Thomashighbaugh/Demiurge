@@ -18,7 +18,7 @@ from artifact_manifest import read_manifest, ready_artifacts
 from course_workspace import read_plan
 from portal_interactions import exercise_state, reveal_solution, submit_attempt, save_draft, create_question
 from portal_views import read_questions, _public_question
-from render_viewer import build_portal_view, render_rich_text, require_current_lesson
+from render_viewer import build_portal_view, render_rich_text, require_current_lesson, series_page_href
 
 _API = re.compile(r'/api/exercises/([a-z0-9]+(?:-[a-z0-9]+)*)(?:/(attempts|reveal|draft))?')
 
@@ -71,10 +71,21 @@ class CourseHandler(BaseHTTPRequestHandler):
             if match and match[2] is None:
                 self.send_json(200, exercise_state(self.server.workspace, match[1]))
                 return
+            series = getattr(self.server, 'series', None)
+            if series and path in ('/', '/portal/series.html'):
+                page = series_page_html(series, self.server.workspace)
+                meta = f'<meta name="demiurge-session" content="{self.server.session_token}">'
+                self.send_bytes(200, page.replace('</head>', meta + '</head>', 1).encode(),
+                                'text/html; charset=utf-8')
+                return
             if path in ('/', '/portal/', '/portal/index.html'):
                 plan = read_plan(self.server.workspace)
                 require_current_lesson(build_portal_view(self.server.workspace, {}), plan)
                 page = (self.server.workspace / 'portal/index.html').read_text()
+                block = plan.get('series')
+                if series and isinstance(block, dict) and block.get('id'):
+                    page = page.replace(f'href="{series_page_href(block["id"])}"',
+                                        'href="series.html"')
                 meta = f'<meta name="demiurge-session" content="{self.server.session_token}">'
                 self.send_bytes(200, page.replace('</head>', meta + '</head>', 1).encode(),
                                 'text/html; charset=utf-8')
@@ -194,12 +205,24 @@ class CourseHandler(BaseHTTPRequestHandler):
             self.send_json(400, {'error': str(exc)})
 
 
-def create_server(workspace, port=8080):
+def series_page_html(series, workspace):
+    """The series page with the served course linked to /portal/."""
+    from render_series import build_page
+    served = Path(workspace).name
+    _, page = build_page(series, lambda course_id: 'index.html' if course_id == served else None)
+    return page
+
+
+def create_server(workspace, port=8080, series=None):
     workspace = Path(workspace).resolve()
     plan = read_plan(workspace)
     require_current_lesson(build_portal_view(workspace, {}), plan)
+    series = Path(series).resolve() if series else None
+    if series:
+        series_page_html(series, workspace)  # fail before binding if the series is not ready
     server = HTTPServer(('127.0.0.1', port), CourseHandler)
     server.workspace = workspace
+    server.series = series
     server.session_token = secrets.token_urlsafe(32)
     return server
 
@@ -208,8 +231,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('workspace', type=Path)
     parser.add_argument('--port', type=int, default=8080)
+    parser.add_argument('--series', type=Path,
+                        help='series.json: serve its course list at / and the course at /portal/')
     args = parser.parse_args()
-    with create_server(args.workspace, args.port) as server:
+    with create_server(args.workspace, args.port, args.series) as server:
+        if args.series:
+            print(f'Series: http://127.0.0.1:{server.server_port}/', flush=True)
         print(f'Course viewer: http://127.0.0.1:{server.server_port}/portal/', flush=True)
         try:
             server.serve_forever()

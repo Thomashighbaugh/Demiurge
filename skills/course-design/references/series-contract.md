@@ -97,11 +97,18 @@ update it in the same revision.
 5. **Design the overview course** at the chosen shape, enroll it with
    `series.role: overview`, and build every lesson; `lesson_inventory.py` must
    report every topic published. Do not enroll an aspect yet.
-6. **After the overview is completed**, offer the aspects with the host's
+6. **Open on the series page.** Render it with
+   `python3 skills/course-viewer/scripts/render_series.py learners/<l>/series/<id>.json`
+   (written to `series/<id>/index.html`) and serve it with
+   `serve_course.py <overview workspace> --series <series.json>`. It shows the
+   series overview and one card per course: the overview course first, already
+   built and linked, then each aspect with its goal, branches, and when it
+   opens. It fails while the overview course is unfinished.
+7. **After the overview is completed**, offer the aspects with the host's
    `question` tool: one option per available aspect, its `goal` as the option
    description. Check availability with
    `python3 skills/course-design/scripts/series.py available <series.json> --learner <id>`.
-7. **Design the chosen aspect** as its own course with `series.role: aspect`,
+8. **Design the chosen aspect** as its own course with `series.role: aspect`,
    starting from the overview's outcomes: carry its demonstrated concepts into
    `starting_evidence` and name them as `assumptions` where unverified. Build all
    of its lessons before handing it over.

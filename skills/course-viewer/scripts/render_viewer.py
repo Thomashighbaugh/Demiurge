@@ -1058,6 +1058,19 @@ def _display_state(topic_id, raw_state, current_topic_id):
     return ("Planned", "disp-planned")
 
 
+def series_page_href(series_id):
+    """Static path from courses/<id>/portal/index.html to series/<series-id>/index.html."""
+    return f"../../../series/{series_id}/index.html"
+
+
+def _series_link(plan):
+    block = plan.get("series")
+    if not isinstance(block, dict) or not block.get("id"):
+        return ""
+    return (f'<a class="all-courses series-link" href="{esc(series_page_href(block["id"]))}">'
+            'All courses in this series &#8594;</a>')
+
+
 def render_sidebar(plan, lessons, current_topic, siblings=()):
     lesson_buttons = []
     for index, lesson in enumerate(lessons):
@@ -1083,7 +1096,9 @@ def render_sidebar(plan, lessons, current_topic, siblings=()):
         + (('<label class="course-switcher-label">Course '
             '<select id="course-switcher">'
             + "".join(f'<option value="{esc(name)}">{esc(name)}</option>' for name in siblings)
-            + '</select></label>') if siblings else '<a class="all-courses" href="#">All courses &#8594;</a>')
+            + '</select></label>') if siblings else
+           ('' if _series_link(plan) else '<a class="all-courses" href="#">All courses &#8594;</a>'))
+        + _series_link(plan)
         + '</div></header>'
         # Keep lesson hooks for existing JS; hidden visually but functional.
         '<div class="lesson-list" id="lesson-list" aria-label="lessons" style="display:none">'

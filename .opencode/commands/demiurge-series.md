@@ -17,7 +17,10 @@ Order matters. The tree comes before any question, because every option and ever
 4. **Write the series overview** `learners/<learner>/series/<series-id>.md` (the map of the field, the courses, and how to choose), then `series.json`, and validate both against the tree:
    `python3 skills/course-design/scripts/series.py validate <series.json> --semantic-tree <series-id>.semantic-tree.md`
 5. **Design and enroll the overview course** with `"series": {"id": "<series-id>", "role": "overview"}` at exactly the chosen chapter and lesson counts, then build every lesson; `lesson_inventory.py` must report all topics published.
-6. **After the overview is completed**, read `series.py available` and offer the aspects with the `question` tool, one option each with the aspect's goal as its description. Design the chosen aspect with `"role": "aspect"` and build all of its lessons.
+6. **Hand over the series page, not a course page.** Render the overview course (`render_viewer.py`), then the series page, which lists every course with the overview course first, built and clickable:
+   `python3 skills/course-viewer/scripts/render_series.py learners/<learner>/series/<series-id>.json`
+   Serve both with `python3 skills/course-viewer/scripts/serve_course.py learners/<learner>/courses/<overview-id> --series learners/<learner>/series/<series-id>.json` and give the learner `http://127.0.0.1:<port>/`. The series page is the first thing they open. `render_series.py` refuses to run until the overview course has every lesson published and a rendered page.
+7. **After the overview is completed**, read `series.py available` and offer the aspects with the `question` tool, one option each with the aspect's goal as its description. Design the chosen aspect with `"role": "aspect"` and build all of its lessons, then re-render the series page so its card becomes a link.
 
 Popup format: `skills/learning-orchestrator/references/asking-the-learner.md`.
 
