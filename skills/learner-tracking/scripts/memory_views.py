@@ -77,7 +77,7 @@ def curriculum(course, events, plan=None):
                       f"Outcome: {topic_intent(topic)}",
                       f"Lead teacher: {teacher_name(topic['teacher'])}",
                       'Supporting teachers: ' + (', '.join(teacher_name(t) for t in topic['supporting_teachers']) or 'None'),
-                      f"Planned study time: {topic['minutes']} minutes", '', 'Concepts:', '']
+                      'Concepts:', '']
             for concept in topic['concepts']:
                 evidence = [(day, a) for day, a in attempts if a['concept'] == concept]
                 status = 'taught; untested' if concept in covered else 'not recorded as taught'

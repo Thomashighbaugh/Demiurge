@@ -165,6 +165,30 @@ def series_path(root, learner, series_id):
     return Path(root) / slug(learner) / 'series' / f'{slug(series_id)}.json'
 
 
+def overview_path(path):
+    """The series overview lives beside its record: <series-id>.md."""
+    path = Path(path)
+    return path.with_suffix('.md')
+
+
+OVERVIEW_MIN_WORDS = 120
+
+
+def validate_overview(path, data=None):
+    """The series overview is taught before any course, so it must exist first."""
+    md = overview_path(path)
+    if not md.is_file():
+        raise ValueError(
+            f'a series opens with a series overview; write {md} before enrolling a course')
+    text = md.read_text(encoding='utf-8').strip()
+    words = len(text.split())
+    if words < OVERVIEW_MIN_WORDS:
+        raise ValueError(
+            f'{md} has {words} words; a series overview needs at least {OVERVIEW_MIN_WORDS} '
+            'to map the field, the route, and how to choose an aspect')
+    return md
+
+
 def load(path, branches=None):
     return validate_series(json.loads(Path(path).read_text(encoding='utf-8')), branches)
 
@@ -206,6 +230,8 @@ def main():
     check = sub.add_parser('validate', help='validate a series file')
     check.add_argument('path', type=Path)
     check.add_argument('--semantic-tree', type=Path)
+    check.add_argument('--no-overview', action='store_true',
+                       help='skip the series overview check (editing a draft)')
 
     status = sub.add_parser('status', help='series position for one learner')
     status.add_argument('path', type=Path)
@@ -225,6 +251,12 @@ def main():
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         parser.exit(1, f'Invalid series: {exc}\n')
     if args.command == 'validate':
+        if not getattr(args, 'no_overview', False):
+            try:
+                md = validate_overview(args.path)
+            except (OSError, ValueError) as exc:
+                parser.exit(1, f'Invalid series: {exc}\n')
+            print(f'series overview: {md}')
         print(f'series ok: {series["id"]}  overview + {len(series["aspects"])} aspect(s)')
         return 0
     try:

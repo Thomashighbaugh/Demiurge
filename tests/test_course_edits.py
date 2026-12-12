@@ -2,6 +2,7 @@
 
 import copy
 import json
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -292,3 +293,25 @@ class CourseEditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EditCourseCliTests(unittest.TestCase):
+    """The adjust command needs a runnable entry point, not a library call."""
+
+    def test_cli_renames_a_future_topic_and_bumps_revision(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "learners"
+            plan = living_course()
+            workspace = create_workspace(root, "alex", plan)
+            learner_state.mutate(root, "alex", "enroll", plan)
+            action = {"type": "rename-topic", "topic_id": "step-size",
+                      "title": "Choosing a step size", "reason": "Clearer title."}
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "skills/course-design/scripts/edit_course.py"),
+                 str(workspace), "--action", json.dumps(action)],
+                capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("new fingerprint:", result.stdout)
+            revised = read_plan(workspace)
+            self.assertEqual(revised["revision"], 2)
+            self.assertEqual(revised["revision_notes"][-1]["reason"], "Clearer title.")

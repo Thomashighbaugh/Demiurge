@@ -109,12 +109,14 @@ Then ask:
 /demiurge-teach recursion, starting from where I get lost
 ```
 
-Nine commands cover the harness:
+Eleven commands cover the harness:
 
 | Command | Does |
 | --- | --- |
 | `/demiurge-teach <request>` | Routes through the orchestrator and teaches |
 | `/demiurge-course <goal>` | Designs and enrolls a course of several lessons |
+| `/demiurge-adjust <change>` | Revises an enrolled course or series without losing evidence |
+| `/demiurge-continue [what]` | Builds the lessons a course still owes, or resumes a series |
 | `/demiurge-series <topic>` | Splits a broad topic into an overview plus aspect courses |
 | `/demiurge-study` | Renders the enrolled course in the browser |
 | `/demiurge-harness <request>` | Changes Demiurge itself, then runs both checks |

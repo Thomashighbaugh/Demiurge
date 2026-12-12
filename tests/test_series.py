@@ -94,10 +94,41 @@ class ValidateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "series.json"
             path.write_text(json.dumps(series()), encoding="utf-8")
+            (Path(temporary) / "series.md").write_text("word " * 130, encoding="utf-8")
             result = subprocess.run([sys.executable, str(SCRIPT), "validate", str(path)],
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("overview + 2 aspect(s)", result.stdout)
+
+    def test_a_series_opens_with_its_overview(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "series.json"
+            path.write_text(json.dumps(series()), encoding="utf-8")
+            missing = subprocess.run([sys.executable, str(SCRIPT), "validate", str(path)],
+                                     capture_output=True, text=True)
+            self.assertEqual(missing.returncode, 1)
+            self.assertIn("series overview", missing.stderr)
+
+            thin = Path(temporary) / "series.md"
+            thin.write_text("Too short.", encoding="utf-8")
+            short = subprocess.run([sys.executable, str(SCRIPT), "validate", str(path)],
+                                   capture_output=True, text=True)
+            self.assertEqual(short.returncode, 1)
+            self.assertIn("at least", short.stderr)
+
+            thin.write_text("word " * 130, encoding="utf-8")
+            ok = subprocess.run([sys.executable, str(SCRIPT), "validate", str(path)],
+                                capture_output=True, text=True)
+            self.assertEqual(ok.returncode, 0, ok.stderr)
+            self.assertIn("series overview:", ok.stdout)
+
+    def test_overview_check_can_be_skipped_while_editing(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "series.json"
+            path.write_text(json.dumps(series()), encoding="utf-8")
+            result = subprocess.run([sys.executable, str(SCRIPT), "validate", str(path),
+                                     "--no-overview"], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
 
 
 class RouteTests(unittest.TestCase):

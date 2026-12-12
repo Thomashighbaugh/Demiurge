@@ -356,10 +356,6 @@ def _validate_v2(data):
                             raise ValueError(f"{topic_id}: representation concept must be nonempty text")
                         if concept not in concepts:
                             raise ValueError(f"{topic_id}: representation concept is not in topic concepts")
-            minutes = topic.get("minutes")
-            if type(minutes) is not int or minutes <= 0:
-                raise ValueError(f"{topic_id}: minutes must be a positive integer")
-
             selected = strings(topic.get("resource_ids"), "resource_ids")
             if any(resource_id not in data["sources"] for resource_id in selected):
                 raise ValueError(f"{topic_id}: resource ID has no source record")
@@ -482,9 +478,6 @@ def _validate_v1(data):
         prerequisites = strings(module.get("prerequisites"), "prerequisites")
         if any(prerequisite not in seen for prerequisite in prerequisites):
             raise ValueError(f"{id_}: prerequisites must refer to earlier modules; found missing, cyclic, or unordered dependency")
-        minutes = module.get("minutes")
-        if type(minutes) is not int or minutes <= 0:
-            raise ValueError(f"{id_}: minutes must be a positive integer")
         assessment = module.get("assessment")
         if not isinstance(assessment, dict):
             raise ValueError(f"{id_}: assessment must be an object")
@@ -536,7 +529,6 @@ def upgrade_v1_course(data):
                 ],
                 "concepts": list(module["concepts"]),
                 "prerequisites": list(module["prerequisites"]),
-                "minutes": module["minutes"],
                 "resource_ids": list(module["resources"]),
                 "exercise_ids": [],
                 "lesson_ids": [],

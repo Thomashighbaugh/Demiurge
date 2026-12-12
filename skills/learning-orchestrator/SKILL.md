@@ -42,9 +42,11 @@ Paths below are relative to the repository root.
    course, course design writes a series
    ([series contract](../course-design/references/series-contract.md)): the
    overview is enrolled now, the aspect courses wait for the learner's choice
-   after it, and that choice is a `question` popup. Then use
-   `skills/lesson-design/SKILL.md` to build the lesson at the current
-   step. For a local doubt, keep the small plan inside this
+   after it, and that choice is a `question` popup. The series overview
+   (`series/<id>.md`) is taught before any course lesson, and every lesson of a
+   course is built when the course is created, not on demand. Then use
+   `skills/lesson-design/SKILL.md` to build the whole course; its
+   `lesson_inventory.py` is the gate. For a local doubt, keep the small plan inside this
    conversation and answer right away. Before designing a course, ask
    how deep, how many chapters, and how many lessons per chapter — a
    `question` popup with a range per option, not a prose question; the course

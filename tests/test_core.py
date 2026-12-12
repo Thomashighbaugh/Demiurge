@@ -526,10 +526,15 @@ class CourseTests(unittest.TestCase):
             bad=copy.deepcopy(good); bad['modules'][0][field]=value
             self.assertNotEqual(self.check_course(bad).returncode,0,field)
 
-    def test_reject_empty_assessment_and_nonpositive_duration(self):
-        for field,value in [('assessment',{'prompt':'Guess','success_criteria':[]}),('minutes',0)]:
-            bad=self.course(); bad['modules'][0][field]=value
-            self.assertNotEqual(self.check_course(bad).returncode,0,field)
+    def test_reject_empty_assessment(self):
+        bad=self.course(); bad['modules'][0]['assessment']={'prompt':'Guess','success_criteria':[]}
+        self.assertNotEqual(self.check_course(bad).returncode,0,'assessment')
+
+    def test_duration_is_not_part_of_the_plan(self):
+        # Pacing is the learner's; a plan that records minutes is accepted but
+        # nothing in the contract reads it, and removing it changes nothing.
+        without=self.course()
+        self.assertEqual(self.check_course(without).returncode,0)
 
 
 if __name__ == '__main__':

@@ -64,6 +64,15 @@ conditions; mastery needs closer examination of assumptions and limits.
 Choose complementary forms for those jobs, including within one concept.
 Duration alone neither requires more media nor limits a useful combination.
 
+## Build the whole course, not one lesson at a time
+
+The course was planned topic by topic, so its lessons are written the same way:
+all of them, at course creation, before the learner starts. Teaching is when a
+lesson is delivered, not when it is authored. Stop only when
+`python3 skills/lesson-design/scripts/lesson_inventory.py <workspace>` reports
+every topic published `ready`; a course handed over with one lesson of ten is
+unfinished work, whatever the plan says.
+
 ## Research the lesson before drafting
 
 Every lesson opens at least one source for its own topic. A lesson written from

@@ -63,8 +63,22 @@ A course that belongs to a series records it:
 `role` is `overview` or `aspect`. The series file owns the aspect list; the
 course block answers "which series am I in" without scanning every file.
 
+## The series overview
+
+A series opens with its own overview, before any course overview. It is the map
+of the series: what the whole subject covers, what each aspect course answers,
+how the aspect courses depend on the overview course and on each other, and how
+to choose between them. It is the first thing taught.
+
+Write it as `learners/<learner>/series/<series-id>.md`, beside the record.
+`series.py validate` refuses a series without it, and refuses one under 120
+words. It is not a lesson: no exercises, no receipts. When the route changes,
+update it in the same revision.
+
 ## Flow
 
+0. **Write the series overview first.** The map of the field, the courses, and
+   how to choose. It is taught before the overview course's first lesson.
 1. **Decompose first.** Build `semantic-tree.md` (see
    [semantic tree](../../semantic-tree/SKILL.md)) and normalise it. The
    top-level branches become the aspects; each must be worth its own course at
@@ -74,8 +88,10 @@ course block answers "which series am I in" without scanning every file.
 3. **Design the overview course** and enroll it, with `series.role: overview`.
    Its first topic is still the course overview: the field, the route map, the
    vocabulary, one central idea worked once.
-4. **Do not enroll an aspect yet.** Design it when the learner chooses it, so an
-   unread plan never goes stale.
+4. **Build every lesson of the overview course before handing it over.** A
+   course is delivered whole; `lesson_inventory.py` must report every topic
+   published. Do not enroll an aspect yet: design it when the learner chooses
+   it, and then build all of its lessons too.
 5. **After the overview is completed**, offer the aspects with the host's
    `question` tool: one option per available aspect, its `goal` as the option
    description. Check what is available with

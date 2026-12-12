@@ -195,7 +195,7 @@ def build_contents(plan: dict, course_progress: dict) -> list[dict]:
                 topic,
                 ("id", "title", "subtopics", "state", "subject", "teacher",
                  "supporting_subjects", "supporting_teachers", "concepts", "prerequisites",
-                 "minutes", "resource_ids", "exercise_ids", "lesson_ids"),
+                 "resource_ids", "exercise_ids", "lesson_ids"),
             )
             topic_view["progress"] = _public_progress(
                 topic_progress.get(topic.get("id")), topic.get("state", "planned")

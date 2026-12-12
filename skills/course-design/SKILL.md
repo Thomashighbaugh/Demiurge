@@ -54,6 +54,10 @@ different orders, design a **series**: one overview course, then aspect courses
 the learner chooses between after the overview. Read
 [series-contract.md](references/series-contract.md) before writing one.
 
+A series opens with a **series overview** — the map of the whole subject and of
+the courses that follow, written to `series/<id>.md` and taught before any
+course overview.
+
 The decomposition is already there: the semantic tree's top-level branches are
 the aspects, checked against two published curricula for the field (see
 [curriculum recon](references/curriculum-recon.md)). Write
