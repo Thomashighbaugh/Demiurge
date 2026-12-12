@@ -17,6 +17,7 @@ remains the right answer for a doubt.
   "title": "Machine learning",
   "topic": "machine learning",
   "depth": "working",
+  "course_count": 2,
   "overview": {
     "course_id": "ml-overview",
     "title": "Machine learning overview",
@@ -47,6 +48,11 @@ remains the right answer for a doubt.
 - Each aspect names a top-level `branch` of `semantic-tree.md`. The tree decides
   the decomposition, so an aspect cannot cover territory nobody planned.
 - Course IDs must be distinct across the overview and the aspects.
+- `course_count` is the learner's choice (overview included, at least 2) and is
+  binding: the record lists exactly `course_count − 1` aspects.
+- An aspect names one `branch`, or several as `branches: [...]` when the chosen
+  count is smaller than the branch count. Validated against the tree, every
+  top-level branch must land in some aspect.
 
 Nothing about progress is stored here. Whether a course is started or finished
 is read from `learners/<learner>/state.json`, so the series cannot disagree with
@@ -77,28 +83,28 @@ update it in the same revision.
 
 ## Flow
 
-0. **Write the series overview first.** The map of the field, the courses, and
-   how to choose. It is taught before the overview course's first lesson.
-1. **Decompose first.** Build `semantic-tree.md` (see
-   [semantic tree](../../semantic-tree/SKILL.md)) and normalise it. The
-   top-level branches become the aspects; each must be worth its own course at
-   the agreed depth.
-2. **Write `series.json`**, then validate it against the tree:
-   `python3 skills/course-design/scripts/series.py validate learners/<l>/series/<id>.json --semantic-tree semantic-tree.md`
-3. **Design the overview course** and enroll it, with `series.role: overview`.
-   Its first topic is still the course overview: the field, the route map, the
-   vocabulary, one central idea worked once.
-4. **Build every lesson of the overview course before handing it over.** A
-   course is delivered whole; `lesson_inventory.py` must report every topic
-   published. Do not enroll an aspect yet: design it when the learner chooses
-   it, and then build all of its lessons too.
-5. **After the overview is completed**, offer the aspects with the host's
+1. **Decompose first, before any question.** Build the tree (see
+   [semantic tree](../../semantic-tree/SKILL.md)), check it with
+   [curriculum recon](curriculum-recon.md), and normalise it to
+   `learners/<l>/series/<id>.semantic-tree.md`.
+2. **Ask the shape from the tree** in one `question` call: courses in the series
+   (2–4, 5–7, 8–10, more), depth, chapters per course, lessons per chapter.
+   `(Recommended)` and every option description come from the branch count.
+3. **Map branches to the chosen count.** Exactly `course_count − 1` aspects;
+   merge or split branches to fit, never change the count.
+4. **Write the series overview** (`<id>.md`), then `series.json`, and validate:
+   `python3 skills/course-design/scripts/series.py validate learners/<l>/series/<id>.json --semantic-tree learners/<l>/series/<id>.semantic-tree.md`
+5. **Design the overview course** at the chosen shape, enroll it with
+   `series.role: overview`, and build every lesson; `lesson_inventory.py` must
+   report every topic published. Do not enroll an aspect yet.
+6. **After the overview is completed**, offer the aspects with the host's
    `question` tool: one option per available aspect, its `goal` as the option
-   description. Check what is available with
+   description. Check availability with
    `python3 skills/course-design/scripts/series.py available <series.json> --learner <id>`.
-6. **Design the chosen aspect** as its own course with `series.role: aspect`,
+7. **Design the chosen aspect** as its own course with `series.role: aspect`,
    starting from the overview's outcomes: carry its demonstrated concepts into
-   `starting_evidence` and name them as `assumptions` where unverified.
+   `starting_evidence` and name them as `assumptions` where unverified. Build all
+   of its lessons before handing it over.
 
 ## Availability
 

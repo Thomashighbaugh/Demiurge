@@ -25,6 +25,7 @@ def series(**overrides):
         "title": "Machine learning",
         "topic": "machine learning",
         "depth": "working",
+        "course_count": 3,
         "overview": {"course_id": "ml-overview", "title": "Machine learning overview",
                      "chapters": 4, "lessons_per_chapter": 3},
         "aspects": [
@@ -131,6 +132,43 @@ class ValidateTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
 
 
+class CourseCountTests(unittest.TestCase):
+    def test_course_count_is_required_and_at_least_two(self):
+        for bad in (None, 0, 1, "three"):
+            with self.subTest(value=bad):
+                with self.assertRaisesRegex(ValueError, "course_count must be"):
+                    validate_series(series(course_count=bad))
+
+    def test_the_chosen_count_is_honoured_exactly(self):
+        self.assertEqual(validate_series(series())["course_count"], 3)
+        with self.assertRaisesRegex(ValueError, "course_count is 4"):
+            validate_series(series(course_count=4))
+
+    def test_fewer_courses_than_branches_merge_branches_into_aspects(self):
+        tree = {"Supervised_Learning", "Unsupervised_Learning", "Evaluation", "Deployment"}
+        aspects = [
+            {"course_id": "ml-models", "title": "Models",
+             "branches": ["Supervised_Learning", "Unsupervised_Learning"]},
+            {"course_id": "ml-practice", "title": "Practice",
+             "branches": ["Evaluation", "Deployment"]},
+        ]
+        plan = validate_series(series(aspects=aspects), branches=tree)
+        self.assertEqual(plan["aspects"][0]["branches"],
+                         ["Supervised_Learning", "Unsupervised_Learning"])
+
+    def test_every_branch_lands_in_an_aspect(self):
+        tree = {"Supervised_Learning", "Unsupervised_Learning", "Evaluation"}
+        with self.assertRaisesRegex(ValueError, "no aspect course: Evaluation"):
+            validate_series(series(), branches=tree)
+
+    def test_single_root_tree_uses_its_children_as_branches(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            tree = Path(temporary) / "semantic-tree.md"
+            tree.write_text("- Computer_Science\n    - Operating_Systems\n        - Processes\n"
+                            "    - Networks\n", encoding="utf-8")
+            self.assertEqual(tree_branches(tree), {"Operating_Systems", "Networks"})
+
+
 class RouteTests(unittest.TestCase):
     def test_no_enrollment_starts_with_the_overview(self):
         action = next_action(validate_series(series()), {})
@@ -235,7 +273,7 @@ class StatusTests(unittest.TestCase):
             series_file = root / "alex" / "series" / "optimization.json"
             series_file.parent.mkdir(parents=True)
             series_file.write_text(json.dumps(series(
-                id="optimization", topic="gradient methods",
+                id="optimization", topic="gradient methods", course_count=2,
                 overview={"course_id": "gradient-descent", "title": "Gradient descent",
                           "chapters": 1, "lessons_per_chapter": 3},
                 aspects=[{"course_id": "momentum", "title": "Momentum",

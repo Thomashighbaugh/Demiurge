@@ -21,6 +21,7 @@ are the failure this rule exists to prevent.
 
 | Decision | Options |
 |---|---|
+| Courses in a series | 2–4, 5–7, 8–10, more — overview included, a count |
 | Depth | `survey`, `working`, `mastery` — descriptions from course-design |
 | Chapters per course | 3–4, 5–6, 7–8, more — a count, never weeks or terms |
 | Lessons per chapter | 1–2, 3–4, 5–6, more — a count |
@@ -30,6 +31,13 @@ are the failure this rule exists to prevent.
 | Open the course page now | yes / no |
 | Replace an existing `opencode.jsonc` | replace / keep / pick another path |
 | Two plausible explanations of the learner's error | one option per reading |
+
+## Decompose before asking about scope
+
+Course count, chapters, and lessons are asked after the semantic tree exists.
+The `(Recommended)` option and each option's description come from the tree:
+how many top-level branches there are, and what each range would merge or
+split. A menu asked before the decomposition guesses.
 
 ## What stays in prose
 

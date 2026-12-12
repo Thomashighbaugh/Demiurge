@@ -19,6 +19,7 @@ from course_contract import slug, nonempty  # noqa: E402
 SCHEMA_VERSION = 1
 DEPTHS = ('survey', 'working', 'mastery')
 UNSTARTED = 'not-enrolled'
+MIN_COURSES = 2  # the overview plus at least one aspect
 
 
 def _course_entry(value, label):
@@ -35,6 +36,25 @@ def _course_entry(value, label):
         if field in value:
             entry[field] = value[field]
     return entry
+
+
+def _aspect_branches(raw, index, known):
+    """One or more top-level branches; several when the chosen count merges them."""
+    value = raw.get('branches', raw.get('branch'))
+    if value is None:
+        raise ValueError(f'aspects[{index}].branch must name a semantic-tree branch')
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list) or not value:
+        raise ValueError(f'aspects[{index}].branches must be a nonempty list')
+    names = []
+    for item in value:
+        name = nonempty(item, f'aspects[{index}].branch')
+        if known is not None and name not in known:
+            raise ValueError(f'aspects[{index}].branch is not a top-level branch: {name}')
+        if name not in names:
+            names.append(name)
+    return names
 
 
 def validate_series(data, branches=None):
@@ -54,6 +74,11 @@ def validate_series(data, branches=None):
     # The overview's shape is counted in chapters and lessons per chapter, not
     # calendar time: learners move at different paces, so "six weeks" promised
     # nothing a plan could honour. An aspect course is sized when it is chosen.
+    # The learner picks how many courses the series holds; that count is binding.
+    course_count = data.get('course_count')
+    if type(course_count) is not int or course_count < MIN_COURSES:
+        raise ValueError(f'course_count must be an integer of at least {MIN_COURSES}: '
+                         'the overview plus at least one aspect')
     overview = _course_entry(data.get('overview'), 'overview')
     for field, label in (('chapters', 'overview.chapters'),
                          ('lessons_per_chapter', 'overview.lessons_per_chapter')):
@@ -70,37 +95,54 @@ def validate_series(data, branches=None):
         if aspect['course_id'] in seen:
             raise ValueError(f'Duplicate series course: {aspect["course_id"]}')
         seen.add(aspect['course_id'])
-        branch = raw.get('branch')
-        if branch is None:
-            raise ValueError(f'aspects[{index}].branch must name a semantic-tree branch')
-        branch = nonempty(branch, f'aspects[{index}].branch')
-        if branches is not None and branch not in branches:
-            raise ValueError(f'aspects[{index}].branch is not a top-level branch: {branch}')
-        aspect['branch'] = branch
+        aspect['branches'] = _aspect_branches(raw, index, branches)
         aspects.append(aspect)
+    if 1 + len(aspects) != course_count:
+        raise ValueError(
+            f'course_count is {course_count} but the series lists {1 + len(aspects)} '
+            f'course(s) (overview + {len(aspects)} aspect(s)); plan exactly the count chosen')
+    if branches is not None:
+        covered = {name for aspect in aspects for name in aspect['branches']}
+        missing = sorted(set(branches) - covered)
+        if missing:
+            raise ValueError('top-level branches with no aspect course: ' + ', '.join(missing)
+                             + '; merge each into an aspect with "branches"')
     return {
         'schema_version': SCHEMA_VERSION,
         'id': slug(data.get('id')),
         'title': nonempty(data.get('title'), 'title'),
         'topic': nonempty(data.get('topic'), 'topic'),
         'depth': depth,
+        'course_count': course_count,
         'overview': overview,
         'aspects': aspects,
     }
 
 
 def tree_branches(path):
-    """Top-level branch labels of a semantic tree (indented two levels deep)."""
-    branches = set()
+    """Top-level branch labels of a semantic tree.
+
+    Matches semantic_tree.coverage: a single root is the subject itself, so its
+    children are the branches; several roots are the branches directly.
+    """
     if path is None:
-        return branches
+        return set()
+    roots, children, current = [], {}, None
     for line in Path(path).read_text(encoding='utf-8').splitlines():
-        if not line.strip():
+        stripped = line.strip()
+        if not stripped.startswith('- '):
             continue
         indent = len(line) - len(line.lstrip(' '))
-        if indent == 0 and line.lstrip().startswith('- '):
-            branches.add(line.lstrip()[2:].strip())
-    return branches
+        label = stripped[2:].strip()
+        if indent == 0:
+            roots.append(label)
+            children[label] = []
+            current = label
+        elif indent == 4 and current is not None:
+            children[current].append(label)
+    if len(roots) == 1 and children[roots[0]]:
+        return set(children[roots[0]])
+    return set(roots)
 
 
 def course_states(series, enrollments):
@@ -204,6 +246,7 @@ def render(series, enrollments, learner):
     states = course_states(series, enrollments)
     overview = series['overview']
     lines = [f'series: {series["id"]}  {series["title"]}  ({series["topic"]})',
+             f'courses: {series["course_count"]} (overview + {len(series["aspects"])} aspect(s))',
              f'overview shape: {overview["chapters"]} chapters x '
              f'{overview["lessons_per_chapter"]} lesson(s) per chapter',
              f'overview: {overview["course_id"]}  [{states[overview["course_id"]]}]  {overview["title"]}']

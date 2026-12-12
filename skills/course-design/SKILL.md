@@ -12,12 +12,13 @@ Lesson design develops each topic into a complete lesson.
 
 ## Establish depth and shape
 
-Before designing, establish how deeply the learner wants to study and how many
-lessons the course should contain. Ask for whichever information they have not
+Decompose the subject first (see the next section) and ask after: the tree's
+branch count decides which range is `(Recommended)`, and each option says what
+it would cover or merge. Then establish how deeply the learner wants to study
+and the course's shape. Ask for whichever information they have not
 already provided, through the host's `question` tool, following
 [asking the learner](../learning-orchestrator/references/asking-the-learner.md):
-depth as `survey` / `working` / `mastery`, lessons as concrete counts (`4`, `6`,
-`8`, more) with a free-text escape. Record both in `course.json`:
+depth as `survey` / `working` / `mastery`, chapters and lessons per chapter as ranges with a free-text escape. Record both in `course.json`:
 
 - `depth`: `survey` for understanding the central ideas and connections,
   `working` for applying them independently, or `mastery` for justifying
@@ -54,6 +55,12 @@ different orders, design a **series**: one overview course, then aspect courses
 the learner chooses between after the overview. Read
 [series-contract.md](references/series-contract.md) before writing one.
 
+A series has a learner-chosen **course count** (`course_count`, overview
+included; options 2–4, 5–7, 8–10, more), asked after the tree is built. The
+count is binding: plan exactly `course_count − 1` aspects, merging top-level
+branches into one aspect (`branches: [...]`) or splitting one across aspects as
+the count requires. Every branch lands in an aspect.
+
 A series opens with a **series overview** — the map of the whole subject and of
 the courses that follow, written to `series/<id>.md` and taught before any
 course overview.
@@ -66,8 +73,9 @@ and enroll the overview with `series.role: overview`.
 Design an aspect only when the learner chooses it; an unread plan goes stale.
 
 **The overview covers the whole map.** Give it one chapter per top-level branch
-and one lesson per chapter, so `lessons` equals the branch count (or the agreed
-budget, with branches explicitly merged into a named lesson). Run
+by default. When the learner chose fewer chapters, merge branches into named
+chapters so every branch is still covered; the chosen `chapter_count` and
+`lessons_per_chapter` are never trimmed or padded. Run
 `semantic_tree.py <tree> --course course.json` and treat a non-zero exit as a
 blocking failure: a two-chapter "survey" of an eight-branch field is the
 hollow tour this rule exists to prevent. Depth governs what each lesson does
