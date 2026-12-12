@@ -70,14 +70,14 @@ series learner opens. It shows the series overview (`series/<id>.md`) and every
 course the series offers. The overview course comes first, built and clickable,
 and each aspect card says when it opens.
 
-bash
+```bash
 .venv/bin/python skills/course-viewer/scripts/render_series.py learners/alex/series/ml.json
 .venv/bin/python skills/course-viewer/scripts/serve_course.py learners/alex/courses/ml-overview --series learners/alex/series/ml.json
 # visit http://127.0.0.1:8080/ for the series, /portal/ for the course
+```
 
-
-render_series.py refuses to render until the overview course has every lesson
-published and its page rendered; --draft previews an unfinished series. A
+`render_series.py` refuses to render until the overview course has every lesson
+published and its page rendered; `--draft` previews an unfinished series. A
 course page in a series links back with "All courses in this series".
 
 Use this server for exercise interaction. A plain file or generic static server
