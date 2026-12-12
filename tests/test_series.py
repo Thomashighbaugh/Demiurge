@@ -189,13 +189,23 @@ class RouteTests(unittest.TestCase):
         self.assertEqual([o["course_id"] for o in action["options"]],
                          ["ml-supervised", "ml-unsupervised"])
 
-    def test_started_aspect_drops_out_of_the_menu(self):
+    def test_completed_aspect_drops_out_of_the_menu(self):
+        # Every course is enrolled at creation, so enrolled-but-unfinished
+        # aspects stay on the menu; only a finished one leaves it.
         plan = validate_series(series())
         enrollments = {"ml-overview": {"status": "completed"},
-                       "ml-supervised": {"status": "active"}}
+                       "ml-supervised": {"status": "completed"},
+                       "ml-unsupervised": {"status": "active"}}
         action = next_action(plan, enrollments)
         self.assertEqual(action["kind"], "choose-aspect")
         self.assertEqual([o["course_id"] for o in action["options"]], ["ml-unsupervised"])
+
+    def test_prebuilt_aspects_do_not_skip_the_overview(self):
+        plan = validate_series(series())
+        enrollments = {"ml-overview": {"status": "active"},
+                       "ml-supervised": {"status": "active"},
+                       "ml-unsupervised": {"status": "active"}}
+        self.assertEqual(next_action(plan, enrollments)["kind"], "continue-overview")
 
     def test_all_aspects_done_completes_the_series(self):
         plan = validate_series(series())

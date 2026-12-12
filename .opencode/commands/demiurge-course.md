@@ -14,7 +14,7 @@ Then ask only for what the learner has not already given, with the `question` to
 
 Never ask for a duration; learners move at different paces. Record the concrete counts the learner picks inside those ranges as `chapter_count` and `lessons_per_chapter`, then plan exactly that many chapters with exactly that many topics each. The counts are binding: with fewer chapters than branches, merge branches into named chapters; never trim the count to fit. Do not build the first lesson until the course is enrolled.
 
-When the topic is too large for one route and its branches can be studied in different orders, build a series instead: `skills/course-design/references/series-contract.md`. Write and validate the series, then enroll only the overview — an aspect course is designed when the learner chooses it after the overview.
+When the topic is too large for one route and its branches can be studied in different orders, build a series instead: `skills/course-design/references/series-contract.md`. Write and validate the series, then design, enroll, and build every course in it at once.
 
 Popup format: `skills/learning-orchestrator/references/asking-the-learner.md`.
 

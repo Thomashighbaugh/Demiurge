@@ -37,13 +37,13 @@ remains the right answer for a doubt.
 
 - `id`, `topic`, `title` name the series. One series per learner per topic.
 - `depth` is the agreed depth for the overview; an aspect may record a deeper
-  one when the learner chooses it.
+  one in its own `course.json`.
 - `overview.chapters` and `overview.lessons_per_chapter` are the overview's
   shape. Do not record a duration: a series run in "six weeks" or "a term"
   measures nothing, because learners move at different paces. Ask for both as
   counts with a range per option (`3-4 chapters`, `2-3 lessons per chapter`),
-  never as calendar time. An aspect course is sized when the learner chooses
-  it; its own `course.json` records that shape.
+  never as calendar time. Every aspect course uses the same chosen shape,
+  recorded in its own `course.json`.
 - `overview` is the course every learner starts with. Exactly one.
 - Each aspect names a top-level `branch` of `semantic-tree.md`. The tree decides
   the decomposition, so an aspect cannot cover territory nobody planned.
@@ -94,29 +94,26 @@ update it in the same revision.
    merge or split branches to fit, never change the count.
 4. **Write the series overview** (`<id>.md`), then `series.json`, and validate:
    `python3 skills/course-design/scripts/series.py validate learners/<l>/series/<id>.json --semantic-tree learners/<l>/series/<id>.semantic-tree.md`
-5. **Design the overview course** at the chosen shape, enroll it with
-   `series.role: overview`, and build every lesson; `lesson_inventory.py` must
-   report every topic published. Do not enroll an aspect yet.
+5. **Design, enroll, and build every course now**: the overview with
+   `series.role: overview`, each aspect with `series.role: aspect`, all at the
+   chosen shape. An aspect starts from the overview's planned outcomes, named
+   in its `assumptions`. `lesson_inventory.py` must report every topic
+   published for every course, and each course is rendered.
 6. **Open on the series page.** Render it with
    `python3 skills/course-viewer/scripts/render_series.py learners/<l>/series/<id>.json`
    (written to `series/<id>/index.html`) and serve it with
    `serve_course.py <overview workspace> --series <series.json>`. It shows the
-   series overview and one card per course: the overview course first, already
-   built and linked, then each aspect with its goal, branches, and when it
-   opens. It fails while the overview course is unfinished.
-7. **After the overview is completed**, offer the aspects with the host's
-   `question` tool: one option per available aspect, its `goal` as the option
-   description. Check availability with
+   series overview and one linked card per course, the overview course first.
+   It fails while any course in the series is unfinished.
+7. **After the overview is completed**, ask which aspect to study next with the
+   host's `question` tool: one option per unfinished aspect, its `goal` as the
+   description, from
    `python3 skills/course-design/scripts/series.py available <series.json> --learner <id>`.
-8. **Design the chosen aspect** as its own course with `series.role: aspect`,
-   starting from the overview's outcomes: carry its demonstrated concepts into
-   `starting_evidence` and name them as `assumptions` where unverified. Build all
-   of its lessons before handing it over.
 
 ## Availability
 
-An aspect is available when the overview is `completed` in the learner's state
-and the aspect is not enrolled. The script derives this; do not record a state
+Every course is enrolled at creation. An aspect is available when the overview
+is `completed` in the learner's state and the aspect is not `completed`. The script derives this; do not record a state
 that contradicts the enrollment.
 
 If the learner wants an aspect before finishing the overview, say what the

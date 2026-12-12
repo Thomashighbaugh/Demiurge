@@ -56,7 +56,7 @@
   const switcher = document.getElementById('course-switcher');
   if (switcher) {
     switcher.addEventListener('change', () => {
-      window.location.href = '../' + encodeURIComponent(switcher.value) + '/portal/index.html';
+      window.location.href = '../../' + encodeURIComponent(switcher.value) + '/portal/index.html';
     });
   }
 
@@ -67,7 +67,8 @@
       if (!meta) return;
       handout.disabled = true;
       try {
-        const response = await fetch('/api/handout', {
+        const base = (document.querySelector('meta[name="demiurge-api-base"]') || {}).content || '';
+        const response = await fetch(base + '/api/handout', {
           method: 'POST',
           headers: {'X-Demiurge-Session': meta.content}
         });

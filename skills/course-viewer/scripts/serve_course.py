@@ -22,10 +22,24 @@ from render_viewer import build_portal_view, render_rich_text, require_current_l
 
 _API = re.compile(r'/api/exercises/([a-z0-9]+(?:-[a-z0-9]+)*)(?:/(attempts|reveal|draft))?')
 
+_COURSE_PREFIX = re.compile(r'/courses/([a-z0-9]+(?:-[a-z0-9]+)*)(/.*)?')
+
 
 class CourseHandler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+    def route(self, path):
+        """Pick this request's course; series mode serves every built course."""
+        self.workspace = self.server.workspace
+        self.api_base = ''
+        courses = getattr(self.server, 'courses', None) or {}
+        match = _COURSE_PREFIX.fullmatch(path)
+        if match and match[1] in courses:
+            self.workspace = courses[match[1]]
+            self.api_base = f'/courses/{match[1]}'
+            return match[2] or '/'
+        return path
 
     def send_bytes(self, status, content, mime='application/json; charset=utf-8'):
         self.send_response(status)
@@ -56,42 +70,44 @@ class CourseHandler(BaseHTTPRequestHandler):
         return True
 
     def do_GET(self):
-        path = unquote(urlsplit(self.path).path)
+        path = self.route(unquote(urlsplit(self.path).path))
         match = _API.fullmatch(path)
         if not self.allowed(api=path.startswith('/api/')):
             return
         try:
             if path == '/api/review':
                 from lesson_review import build_review_context
-                self.send_json(200, build_review_context(self.server.workspace)['continuation'])
+                self.send_json(200, build_review_context(self.workspace)['continuation'])
                 return
             if path == '/api/questions':
-                self.send_json(200, {'questions': read_questions(self.server.workspace)})
+                self.send_json(200, {'questions': read_questions(self.workspace)})
                 return
             if match and match[2] is None:
-                self.send_json(200, exercise_state(self.server.workspace, match[1]))
+                self.send_json(200, exercise_state(self.workspace, match[1]))
                 return
             series = getattr(self.server, 'series', None)
-            if series and path in ('/', '/portal/series.html'):
-                page = series_page_html(series, self.server.workspace)
+            if series and not self.api_base and path in ('/', '/index.html'):
+                page = series_page_html(series, self.server.courses)
                 meta = f'<meta name="demiurge-session" content="{self.server.session_token}">'
                 self.send_bytes(200, page.replace('</head>', meta + '</head>', 1).encode(),
                                 'text/html; charset=utf-8')
                 return
             if path in ('/', '/portal/', '/portal/index.html'):
-                plan = read_plan(self.server.workspace)
-                require_current_lesson(build_portal_view(self.server.workspace, {}), plan)
-                page = (self.server.workspace / 'portal/index.html').read_text()
+                plan = read_plan(self.workspace)
+                require_current_lesson(build_portal_view(self.workspace, {}), plan)
+                page = (self.workspace / 'portal/index.html').read_text()
                 block = plan.get('series')
                 if series and isinstance(block, dict) and block.get('id'):
                     page = page.replace(f'href="{series_page_href(block["id"])}"',
-                                        'href="series.html"')
+                                        'href="/"')
                 meta = f'<meta name="demiurge-session" content="{self.server.session_token}">'
+                if self.api_base:
+                    meta += f'<meta name="demiurge-api-base" content="{self.api_base}">'
                 self.send_bytes(200, page.replace('</head>', meta + '</head>', 1).encode(),
                                 'text/html; charset=utf-8')
                 return
             # Never expose course JSON, lesson answers, submissions, or directory listings.
-            manifest = read_manifest(self.server.workspace)
+            manifest = read_manifest(self.workspace)
             permitted = {item['location']['path'] for item in ready_artifacts(manifest)
                          if 'path' in item.get('location', {})}
             vendor = Path(__file__).resolve().parents[1] / 'references' / 'vendor'
@@ -101,10 +117,10 @@ class CourseHandler(BaseHTTPRequestHandler):
             if relative not in permitted:
                 self.send_json(404, {'error': 'Not found.'})
                 return
-            target = self.server.workspace / relative
+            target = self.workspace / relative
             if (not target.is_file() or target.is_symlink()
                     or any(parent.is_symlink() for parent in target.parents)
-                    or not target.resolve().is_relative_to(self.server.workspace)):
+                    or not target.resolve().is_relative_to(self.workspace)):
                 self.send_json(404, {'error': 'Not found.'})
                 return
             self.send_response(200)
@@ -129,7 +145,7 @@ class CourseHandler(BaseHTTPRequestHandler):
     def handout_bytes(self):
         import subprocess
         import tempfile
-        workspace = self.server.workspace
+        workspace = self.workspace
         plan = read_plan(workspace)
         topic_id = plan['current']['topic_id']
         lesson_path = None
@@ -155,7 +171,7 @@ class CourseHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.allowed(api=True):
             return
-        path = urlsplit(self.path).path
+        path = self.route(urlsplit(self.path).path)
         if path == '/api/handout':
             try:
                 self.send_pdf(self.handout_bytes())
@@ -176,7 +192,7 @@ class CourseHandler(BaseHTTPRequestHandler):
             if not isinstance(payload, dict):
                 raise ValueError('Expected a JSON object.')
             if path == '/api/questions':
-                self.send_json(200, _public_question(create_question(self.server.workspace, payload)))
+                self.send_json(200, _public_question(create_question(self.workspace, payload)))
                 return
             if match[2] in ('attempts', 'draft'):
                 lesson_version = payload.get('lesson_fingerprint')
@@ -188,28 +204,47 @@ class CourseHandler(BaseHTTPRequestHandler):
                 if match[2] == 'draft':
                     if type(payload.get('revision')) is not int:
                         raise ValueError('Draft revision is required.')
-                    result = save_draft(self.server.workspace, match[1], payload.get('response'),
+                    result = save_draft(self.workspace, match[1], payload.get('response'),
                         payload['revision'], version, lesson_version, payload.get('base_attempt_id'))
                     self.send_json(200, result)
                     return
-                result = submit_attempt(self.server.workspace, match[1], payload.get('response'),
+                result = submit_attempt(self.workspace, match[1], payload.get('response'),
                                         payload.get('attempt_id'), version, lesson_version,
                                         payload.get('draft_revision'), payload.get('elapsed_seconds'))
                 self.send_json(200, {key: result[key] for key in (
                     'id', 'exercise_id', 'response', 'submitted_at', 'status', 'feedback')})
             else:
-                result = reveal_solution(self.server.workspace, match[1], payload.get('attempt_id'))
+                result = reveal_solution(self.workspace, match[1], payload.get('attempt_id'))
                 result['html'] = render_rich_text(result['solution'])
                 self.send_json(200, result)
         except (ValueError, OSError) as exc:
             self.send_json(400, {'error': str(exc)})
 
 
-def series_page_html(series, workspace):
-    """The series page with the served course linked to /portal/."""
+def series_courses(series):
+    """Every course of the series with a rendered page and a ready current lesson."""
+    from render_series import identity
+    import series as series_lib
+    plan = series_lib.load(series)
+    root, learner = identity(series)
+    courses = {}
+    for entry in [plan['overview']] + plan['aspects']:
+        workspace = (root / learner / 'courses' / entry['course_id']).resolve()
+        if not (workspace / 'portal/index.html').is_file():
+            continue
+        try:
+            require_current_lesson(build_portal_view(workspace, {}), read_plan(workspace))
+        except (OSError, ValueError):
+            continue
+        courses[entry['course_id']] = workspace
+    return courses
+
+
+def series_page_html(series, courses):
+    """The series page with each served course linked under /courses/<id>/portal/."""
     from render_series import build_page
-    served = Path(workspace).name
-    _, page = build_page(series, lambda course_id: 'index.html' if course_id == served else None)
+    _, page = build_page(series, lambda course_id: (
+        f'/courses/{course_id}/portal/' if course_id in courses else None))
     return page
 
 
@@ -218,11 +253,13 @@ def create_server(workspace, port=8080, series=None):
     plan = read_plan(workspace)
     require_current_lesson(build_portal_view(workspace, {}), plan)
     series = Path(series).resolve() if series else None
+    courses = series_courses(series) if series else {}
     if series:
-        series_page_html(series, workspace)  # fail before binding if the series is not ready
+        series_page_html(series, courses)  # fail before binding if the series is not built
     server = HTTPServer(('127.0.0.1', port), CourseHandler)
     server.workspace = workspace
     server.series = series
+    server.courses = courses
     server.session_token = secrets.token_urlsafe(32)
     return server
 

@@ -174,7 +174,7 @@ def aspect_view(series, enrollments):
         rows.append({
             **aspect,
             'state': state,
-            'available': overview_done and state == UNSTARTED,
+            'available': overview_done and state != 'completed',
         })
     return rows
 
@@ -187,19 +187,13 @@ def next_action(series, enrollments):
         return {'kind': 'start-overview', 'course_id': overview_id,
                 'title': series['overview']['title']}
     if states[overview_id] != 'completed':
-        active = [row for row in aspect_view(series, enrollments) if row['state'] == 'active']
-        if active:
-            return {'kind': 'continue-aspect', 'course_id': active[0]['course_id'],
-                    'title': active[0]['title']}
+        # Every course is built at creation, so enrolled aspects are not a
+        # signal to skip ahead: the overview is the recommended start.
         return {'kind': 'continue-overview', 'course_id': overview_id,
                 'title': series['overview']['title']}
     choices = [row for row in aspect_view(series, enrollments) if row['available']]
     if choices:
         return {'kind': 'choose-aspect', 'options': choices}
-    remaining = [row for row in aspect_view(series, enrollments) if row['state'] == 'active']
-    if remaining:
-        return {'kind': 'continue-aspect', 'course_id': remaining[0]['course_id'],
-                'title': remaining[0]['title']}
     return {'kind': 'series-complete'}
 
 

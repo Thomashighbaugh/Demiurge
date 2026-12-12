@@ -21,7 +21,7 @@ for _sub in ('skills/course-design/scripts', 'skills/lesson-design/scripts',
 
 import series as series_lib  # noqa: E402
 from lesson_inventory import inventory  # noqa: E402
-from render_viewer import BODY_END, BODY_START, TEMPLATE, VENDOR, esc, logo_img  # noqa: E402
+from render_viewer import BODY_END, BODY_START, TEMPLATE, VENDOR, esc, logo_img, theme_picker  # noqa: E402
 
 _LIST_ITEM = re.compile(r'^\s*([-*]|\d+\.)\s+')
 
@@ -70,7 +70,7 @@ def markdown_html(text):
     return '\n'.join(out)
 
 
-def course_status(root, learner, entry, state, available):
+def course_status(root, learner, entry, state):
     """What a card can say about one course, from enrollment and its inventory."""
     workspace = root / learner / 'courses' / entry['course_id']
     built = total = 0
@@ -84,18 +84,18 @@ def course_status(root, learner, entry, state, available):
     ready = state != series_lib.UNSTARTED and total > 0 and built == total and portal
     if ready:
         note = 'Ready'
+    elif total:
+        note = f'Being built: {built}/{total} lessons written'
     elif state != series_lib.UNSTARTED:
-        note = f'Being built: {built}/{total} lessons written' if total else 'Being designed'
-    elif available:
-        note = 'Ready to choose: run /demiurge-continue to build it'
+        note = 'Being designed'
     else:
-        note = 'Opens after you finish the overview course'
+        note = 'Not built yet: run /demiurge-continue to build it'
     return {'workspace': workspace, 'state': state, 'built': built, 'total': total,
             'portal': portal, 'ready': ready, 'note': note}
 
 
 def _card(index, role, entry, status, href):
-    facts = []
+    facts = [] if role == 'overview' else ['Best taken after the overview course']
     if role == 'overview':
         facts.append(f"{entry['chapters']} chapters × {entry['lessons_per_chapter']} "
                      'lessons per chapter')
@@ -151,23 +151,26 @@ def build_page(series_path, href_for, draft=False):
         enrollments = {}
     states = series_lib.course_states(plan, enrollments)
     overview = plan['overview']
-    first = course_status(root, learner, overview, states[overview['course_id']], False)
-    if not draft and not first['ready']:
+    first = course_status(root, learner, overview, states[overview['course_id']])
+    rows = [(row, course_status(root, learner, row, row['state']))
+            for row in series_lib.aspect_view(plan, enrollments)]
+    unready = [f"{entry['course_id']} ({status['note']})"
+               for entry, status in [(overview, first)] + rows if not status['ready']]
+    if not draft and unready:
         raise ValueError(
-            f"overview course {overview['course_id']} is not ready ({first['note']}). "
-            'Enroll it, build every lesson (lesson_inventory.py), and render it with '
-            'render_viewer.py before handing over the series page')
+            'a series is built whole, and these courses are not ready: ' + ', '.join(unready)
+            + '. Enroll every course, build every lesson (lesson_inventory.py), and render '
+            'each with render_viewer.py before handing over the series page')
     cards = [_card(1, 'overview', overview, first,
                    href_for(overview['course_id']) if first['ready'] else None)]
-    for index, row in enumerate(series_lib.aspect_view(plan, enrollments), start=2):
-        status = course_status(root, learner, row, row['state'], row['available'])
+    for index, (row, status) in enumerate(rows, start=2):
         cards.append(_card(index, 'aspect', row, status,
                            href_for(row['course_id']) if status['ready'] else None))
     depth = f" · {plan['depth']}" if plan.get('depth') else ''
     body = (
         '<header class="topbar"><div class="topbar-inner">'
         f'<a class="demiurge-logo" href="#" aria-label="Demiurge home">{logo_img()}</a>'
-        '</div></header>'
+        '<div class="topbar-tools">' + theme_picker() + '</div></div></header>'
         '<main class="series-page">'
         '<section class="series-hero"><p class="series-kicker">Series' + esc(depth)
         + f" · {plan['course_count']} courses</p><h1>" + esc(plan['title']) + '</h1>'
@@ -193,7 +196,7 @@ def main():
     parser.add_argument('--out', type=Path,
                         help='default: learners/<learner>/series/<id>/index.html')
     parser.add_argument('--draft', action='store_true',
-                        help='render even while the overview course is unfinished')
+                        help='render even while some course in the series is unfinished')
     args = parser.parse_args()
     try:
         plan, page = build_page(args.series, static_course_href, draft=args.draft)

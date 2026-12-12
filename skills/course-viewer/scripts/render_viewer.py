@@ -34,6 +34,18 @@ def logo_img():
     return '<span class="demiurge-wordmark">Demiurge</span>'
 
 
+# Colour themes; the CSS for each lives in references/example.html.
+THEMES = (('peach', 'Peach'), ('paper', 'Paper'), ('sepia', 'Sepia'), ('night', 'Night (dark)'),
+          ('solarized', 'Solarized (dark)'), ('contrast', 'High contrast (dark)'))
+
+
+def theme_picker():
+    """Theme dropdown; the template's head script applies and remembers the choice."""
+    options = "".join(f'<option value="{value}">{label}</option>' for value, label in THEMES)
+    return ('<label class="theme-label" for="theme-switcher">Theme '
+            f'<select id="theme-switcher">{options}</select></label>')
+
+
 def esc(value):
     return html.escape(str(value), quote=True)
 
@@ -1092,14 +1104,14 @@ def render_sidebar(plan, lessons, current_topic, siblings=()):
         '<li><button data-tab="exercises" role="tab" aria-selected="false">Exercises</button></li>'
         '<li><button data-tab="sources" role="tab" aria-selected="false">Sources</button></li>'
         '<li><button data-tab="artifacts" role="tab" aria-selected="false">Artifacts</button></li>'
-        '</ul></nav>'
+        '</ul></nav><div class="topbar-tools">'
         + (('<label class="course-switcher-label">Course '
             '<select id="course-switcher">'
             + "".join(f'<option value="{esc(name)}">{esc(name)}</option>' for name in siblings)
             + '</select></label>') if siblings else
            ('' if _series_link(plan) else '<a class="all-courses" href="#">All courses &#8594;</a>'))
-        + _series_link(plan)
-        + '</div></header>'
+        + _series_link(plan) + theme_picker()
+        + '</div></div></header>'
         # Keep lesson hooks for existing JS; hidden visually but functional.
         '<div class="lesson-list" id="lesson-list" aria-label="lessons" style="display:none">'
         + "".join(lesson_buttons) + "</div>")
@@ -1402,7 +1414,7 @@ def render_body(view, plan, workspace):
         '<ul><li><kbd>/</kbd> search lessons</li><li><kbd>j</kbd> / <kbd>k</kbd> next or previous lesson</li>'
         '<li><kbd>?</kbd> toggle this help</li><li><kbd>Esc</kbd> close</li></ul></div>',
         '<div class="footer">Demiurge · learn, practice, and revisit</div>',
-        f"<style>{_EXERCISE_CSS} .exercise-history p {{white-space:pre-wrap;overflow-wrap:anywhere}} .course-review-status {{margin:1rem 0;overflow-wrap:anywhere}} .lesson-tools {{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin:1rem 0}} .course-switcher-label {{font-size:13px;color:var(--ink-muted)}} .demiurge-wordmark {{font-family:var(--title-font);text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:18px;color:var(--teal)}} .lesson-review {{margin:2rem 0 0;padding-top:1.25rem;border-top:1px solid var(--divider)}} .lesson-review h4 {{font-family:var(--title-font);font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 .4rem}} .review-note {{margin:0 0 .9rem;font-size:14px;color:var(--ink-muted)}} .glossary {{margin:0;display:grid;gap:.7rem}} .gloss-entry {{margin:0}} .glossary dt {{font-weight:600;font-family:var(--mono-font);font-size:13px}} .glossary dd {{margin:.15rem 0 0;font-size:15px;line-height:1.5}}</style>",
+        f"<style>{_EXERCISE_CSS} .exercise-history p {{white-space:pre-wrap;overflow-wrap:anywhere}} .course-review-status {{margin:1rem 0;overflow-wrap:anywhere}} .lesson-tools {{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin:1rem 0}} .course-switcher-label {{font-size:13px;color:var(--ink-muted)}} .lesson-review {{margin:2rem 0 0;padding-top:1.25rem;border-top:1px solid var(--divider)}} .lesson-review h4 {{font-family:var(--title-font);font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 .4rem}} .review-note {{margin:0 0 .9rem;font-size:14px;color:var(--ink-muted)}} .glossary {{margin:0;display:grid;gap:.7rem}} .gloss-entry {{margin:0}} .glossary dt {{font-weight:600;font-family:var(--mono-font);font-size:13px}} .glossary dd {{margin:.15rem 0 0;font-size:15px;line-height:1.5}}</style>",
         f"<style>{_MATH_CSS}</style>",
         f"<script>{_EXERCISE_JS}</script>",
         f"<script>{_VIEWER_EXTRAS}</script>",

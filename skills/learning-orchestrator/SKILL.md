@@ -41,8 +41,8 @@ Paths below are relative to the repository root.
    instead of one corner of it. When those branches each justify their own
    course, course design writes a series
    ([series contract](../course-design/references/series-contract.md)): the
-   overview is enrolled now, the aspect courses wait for the learner's choice
-   after it, and that choice is a `question` popup. The series overview
+   overview and every aspect course are designed, enrolled, and built now;
+   after the overview, which aspect to study next is a `question` popup. The series overview
    (`series/<id>.md`) is taught before any course lesson, and every lesson of a
    course is built when the course is created, not on demand. Then use
    `skills/lesson-design/SKILL.md` to build the whole course; its

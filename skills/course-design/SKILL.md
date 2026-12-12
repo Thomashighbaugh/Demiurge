@@ -68,9 +68,10 @@ course overview.
 The decomposition is already there: the semantic tree's top-level branches are
 the aspects, checked against two published curricula for the field (see
 [curriculum recon](references/curriculum-recon.md)). Write
-`learners/<learner>/series/<id>.json`, validate it against the tree, then design
-and enroll the overview with `series.role: overview`.
-Design an aspect only when the learner chooses it; an unread plan goes stale.
+`learners/<learner>/series/<id>.json`, validate it against the tree, then design,
+enroll, and build every course: the overview with `series.role: overview`,
+each aspect with `series.role: aspect`.
+Every course is built at creation; the learner only picks the order of aspects.
 
 **The overview covers the whole map.** Give it one chapter per top-level branch
 by default. When the learner chose fewer chapters, merge branches into named
@@ -82,9 +83,9 @@ hollow tour this rule exists to prevent. Depth governs what each lesson does
 with its branch — a survey introduces the area's question with one worked
 instance; the aspect course is where it is studied properly.
 
-After the overview is completed, offer the available aspects with the `question`
-tool and design the chosen one with `series.role: aspect`, carrying the
-overview's demonstrated concepts into its starting evidence. A bounded goal is
+Each aspect starts from the overview's planned outcomes, named in its
+`assumptions`. After the overview is completed, ask which aspect to study next
+with the `question` tool; all of them are already built. A bounded goal is
 still one course; a doubt is still answered in chat.
 
 ## Research and plan the course

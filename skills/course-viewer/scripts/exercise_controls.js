@@ -24,13 +24,17 @@
       else field.value = value;
     }));
   }
+  function apiBase() {
+    const meta = document.querySelector('meta[name="demiurge-api-base"]');
+    return meta ? meta.content : '';
+  }
   async function request(path, payload) {
     const meta = document.querySelector('meta[name="demiurge-session"]');
     if (!meta) throw new Error('Open this course through its local Demiurge viewer to save work.');
     if (payload && path.indexOf('/attempts') !== -1 && payload.elapsed_seconds === undefined) {
       payload = {...payload, elapsed_seconds: Math.min(86400, Math.round((Date.now() - startedAt) / 1000))};
     }
-    const response = await fetch(path, {
+    const response = await fetch(apiBase() + path, {
       method: payload === undefined ? 'GET' : 'POST',
       headers: {'Content-Type': 'application/json', 'X-Demiurge-Session': meta.content},
       body: payload === undefined ? undefined : JSON.stringify(payload)

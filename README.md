@@ -131,7 +131,7 @@ The lesson page supports `/` to search, `j`/`k` to move between lessons, `?` for
 
 **Visual tools:** `opencode.jsonc` connects Khan Academy, Excalidraw, and Pinepaper under `mcp.servers`; run `/mcps` to inspect their status. Pinepaper needs Node.js/npm; image generation uses your agent's available tools, while PDF and video lessons need their own dependencies.
 
-For a broad topic, a **series** starts with one overview course and then lets the learner choose an aspect (supervised learning, evaluation, ...) as its own course; each aspect is designed only when picked. For a course, share your goal, starting point, depth, and how many chapters with how many lessons each — scope is counted in chapters and lessons, not weeks, because pace varies. Demiurge first decomposes the subject into a semantic tree so the route covers the field rather than one corner of it, then builds the first lesson. To study the result, run `/demiurge-study`.
+For a broad topic, a **series** is built whole: a series overview, one overview course, and the aspect courses (supervised learning, evaluation, ...), every lesson of every course written before you start. It opens on a page listing every course, the overview first; after the overview you choose which aspect to study next. Every page has a theme dropdown with light and dark themes.
 
 ## Lessons are the unit, not weeks
 
