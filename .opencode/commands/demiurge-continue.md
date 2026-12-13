@@ -12,6 +12,10 @@ Read `skills/learning-orchestrator/SKILL.md`. This command continues prior work;
 
 Never re-plan what the learner already approved; a shape change goes through `/demiurge-adjust`.
 
+## Approval and the build loop
+
+Running this command approves building every lesson with the lesson-builder and lesson-reviewer subagents, in a loop, until lesson_inventory.py reports every topic published. Follow skills/lesson-design/references/build-loop.md. Do not propose the pattern, do not ask "Shall I proceed?", do not stop between batches, and do not ask to continue: the learner already said to build it. The number of lessons is never a reason to stop or to shrink the course.
+
 Popup format: `skills/learning-orchestrator/references/asking-the-learner.md`.
 
 What to continue (optional):

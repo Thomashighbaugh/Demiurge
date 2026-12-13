@@ -73,6 +73,8 @@ lesson is delivered, not when it is authored. Stop only when
 every topic published `ready`; a course handed over with one lesson of ten is
 unfinished work, whatever the plan says.
 
+Build them with the loop in [build-loop.md](references/build-loop.md). lesson-builder subagents draft lessons in parallel batches, lesson-reviewer reviews each one, you register, repair, and publish, and the loop repeats until the inventory exits 0. The command that started the build already approved this, so run it without asking.
+
 ## Research the lesson before drafting
 
 Every lesson opens at least one source for its own topic. A lesson written from

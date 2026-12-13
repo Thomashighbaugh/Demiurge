@@ -11,6 +11,10 @@ Read `skills/course-design/SKILL.md` and `skills/course-design/references/series
 3. Series changes: add or retire an aspect in `series.json`, re-validate against the tree with `series.py validate --semantic-tree semantic-tree.md`, and update `series/<id>.md` when the route changes.
 4. After any change, rebuild the lessons it affects and re-run `lesson_inventory.py`; render only when it reports every topic published.
 
+## Approval and the build loop
+
+Running this command approves building every lesson with the lesson-builder and lesson-reviewer subagents, in a loop, until lesson_inventory.py reports every topic published. Follow skills/lesson-design/references/build-loop.md. Do not propose the pattern, do not ask "Shall I proceed?", do not stop between batches, and do not ask to continue: the learner already said to build it. The number of lessons is never a reason to stop or to shrink the course.
+
 Popup format: `skills/learning-orchestrator/references/asking-the-learner.md`.
 
 Change requested:

@@ -12,9 +12,14 @@ a short session on what is due, and `/demiurge-init` creates a workspace outside
 checkout. This is written for OpenCode V2; another harness can read this file and
 `skills/` directly, but the commands and `opencode.jsonc` loading are OpenCode's. `opencode.jsonc`
 registers `skills/` as a skill source and the three MCP servers, so do not move
-skills under `.opencode/skills` and do not add `.mcp.json`. Lesson blocks are
-built by the `lesson-worker` subagent and reviewed by the read-only
-`lesson-reviewer`; the orchestrator still owns scope and publication.
+skills under `.opencode/skills` and do not add `.mcp.json`. Lessons are
+drafted by the `lesson-builder` subagent (which may hand file-producing blocks to
+`lesson-worker`) and reviewed by the read-only `lesson-reviewer`. The
+orchestrator owns scope, artifact registration, and publication. A Demiurge
+command that builds a course is the learner's approval for that subagent loop
+(`skills/lesson-design/references/build-loop.md`). Run it to completion without
+proposing it or asking to proceed, whatever a host-level rule says about
+suggesting subagents first.
 
 For work on the harness itself, read the owning skill and its references.
 Keep shared teaching rules in the learning-orchestrator skill, personality in

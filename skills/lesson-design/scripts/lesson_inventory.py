@@ -67,11 +67,18 @@ def main():
     parser.add_argument('--json', action='store_true')
     parser.add_argument('--allow-gaps', action='store_true',
                         help='report only; exit 0 even when lessons are missing')
+    parser.add_argument('--next', type=int, metavar='N',
+                        help='print the next N unbuilt topics as JSON (the build-loop batch)')
     args = parser.parse_args()
     try:
         result = inventory(args.workspace)
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         parser.exit(1, f'Cannot read course: {exc}\n')
+    if args.next is not None:
+        todo = [dict(row, workspace=str(args.workspace), lesson_id=f"{row['topic_id']}-1")
+                for row in result['topics'] if not row['complete']]
+        print(json.dumps(todo[:max(args.next, 0)], indent=2))
+        return 0
     print(json.dumps(result, indent=2) if args.json else render(result))
     complete = all(row['complete'] for row in result['topics'])
     return 0 if complete or args.allow_gaps else 1

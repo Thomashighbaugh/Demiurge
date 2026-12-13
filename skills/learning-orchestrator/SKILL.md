@@ -46,7 +46,8 @@ Paths below are relative to the repository root.
    (`series/<id>.md`) is taught before any course lesson, and every lesson of a
    course is built when the course is created, not on demand. Then use
    `skills/lesson-design/SKILL.md` to build the whole course; its
-   `lesson_inventory.py` is the gate. For a local doubt, keep the small plan inside this
+   `lesson_inventory.py` is the gate. The build runs as the pre-approved subagent
+   loop in `skills/lesson-design/references/build-loop.md`, without asking. For a local doubt, keep the small plan inside this
    conversation and answer right away. Decompose the subject into a semantic tree first, then
    ask (for a series) how many courses, how deep, how many chapters, and how many lessons per chapter — a
    `question` popup with a range per option, not a prose question; the course

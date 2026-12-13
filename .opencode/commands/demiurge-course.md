@@ -16,6 +16,10 @@ Never ask for a duration; learners move at different paces. Record the concrete 
 
 When the topic is too large for one route and its branches can be studied in different orders, build a series instead: `skills/course-design/references/series-contract.md`. Write and validate the series, then design, enroll, and build every course in it at once.
 
+## Approval and the build loop
+
+Running this command approves building every lesson with the lesson-builder and lesson-reviewer subagents, in a loop, until lesson_inventory.py reports every topic published. Follow skills/lesson-design/references/build-loop.md. Do not propose the pattern, do not ask "Shall I proceed?", do not stop between batches, and do not ask to continue: the learner already said to build it. The number of lessons is never a reason to stop or to shrink the course.
+
 Popup format: `skills/learning-orchestrator/references/asking-the-learner.md`.
 
 Goal and constraints:

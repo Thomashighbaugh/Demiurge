@@ -22,6 +22,10 @@ Order matters. The tree comes before any question, because every option and ever
    Serve it with `python3 skills/course-viewer/scripts/serve_course.py learners/<learner>/courses/<overview-id> --series learners/<learner>/series/<series-id>.json` and give the learner `http://127.0.0.1:<port>/`. Every course card links to `/courses/<id>/portal/`. `render_series.py` refuses to run while any course in the series is unfinished.
 7. **After the overview is completed**, ask which aspect to study next with the `question` tool (`series.py available`), one option per unfinished aspect with its goal as the description. Every aspect is already built; nothing is designed at this point.
 
+## Approval and the build loop
+
+Running this command approves building every lesson with the lesson-builder and lesson-reviewer subagents, in a loop, until lesson_inventory.py reports every topic published. Follow skills/lesson-design/references/build-loop.md. Do not propose the pattern, do not ask "Shall I proceed?", do not stop between batches, and do not ask to continue: the learner already said to build it. The number of lessons is never a reason to stop or to shrink the course.
+
 Popup format: `skills/learning-orchestrator/references/asking-the-learner.md`.
 
 Topic:
