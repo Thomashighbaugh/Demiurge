@@ -75,12 +75,14 @@ class GlossaryRenderTests(unittest.TestCase):
         self.assertIn("Local change", html)
         self.assertLess(html.index('class="lesson-review"'), html.index("</section>"))
 
-    def test_a_lesson_without_a_glossary_renders_no_review_block(self):
+    def test_a_lesson_without_a_glossary_renders_no_keyword_list(self):
         lesson = valid_lesson(plan())
         lesson["glossary"] = []
         html = render_viewer.render_lesson(lesson, 1, 1, None, None, {}, [], Path("/tmp"), {},
                                            "gradient-descent")
-        self.assertNotIn('class="lesson-review"', html)
+        self.assertNotIn('class="glossary"', html)
+        # The review still offers the lesson's notes.
+        self.assertIn('class="notes-download"', html)
 
 
 if __name__ == "__main__":

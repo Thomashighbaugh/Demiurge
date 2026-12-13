@@ -87,6 +87,20 @@ Night, Solarized, and High contrast; the last three are dark. A theme changes
 colours only, never layout or content. The choice is kept in `localStorage`,
 and a first visit follows the system dark-mode setting.
 
+## Slides and notes
+
+A lesson's prose blocks (explanation, bullets, equation, code) are shown as a
+slide carousel, not as long text. Previous and next wrap around endlessly, the
+Slide dropdown jumps to any slide, and the arrow keys work when the deck has
+focus. Slides come from the lesson's `slides`, or one per prose block when it
+has none. Media, sources, and exercises stay in the page in their order.
+
+The full prose is the lesson's notes. The Review section has a Download notes
+(Markdown) button. Through `serve_course.py` it saves
+`learners/<learner>/courses/<course-id>/lessons/<lesson-id>/notes.md` beside
+`lesson.json` and downloads the same file. Opened as a plain file, the page
+only downloads it.
+
 Use this server for exercise interaction. A plain file or generic static server
 cannot write a learner response to the course workspace. Save answer persists
 an attempt under `submissions/<exercise-id>/<attempt-id>.json`; only a

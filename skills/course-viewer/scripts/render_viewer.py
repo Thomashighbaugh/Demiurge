@@ -22,6 +22,39 @@ sys.path.insert(0, str(ROOT / "skills/course-design/scripts"))
 from portal_views import build_portal_view  # noqa: E402
 from course_workspace import read_plan  # noqa: E402
 from course_contract import course_content_fingerprint  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lesson_notes import PROSE_TYPES, lesson_slides, notes_markdown  # noqa: E402
+
+_SLIDES_CSS = (
+    ".slides{margin:20px 0 28px;border:1px solid var(--divider-strong);border-radius:6px;"
+    "background:var(--card);padding:0 0 24px;max-width:960px}"
+    ".slides:focus-visible{outline:2px solid var(--teal);outline-offset:2px}"
+    ".slide-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;"
+    "border-bottom:1px solid var(--divider)}"
+    ".slide-bar button{appearance:none;border:1px solid var(--teal);background:var(--teal);"
+    "color:var(--paper);font:inherit;font-size:16px;border-radius:3px;padding:4px 14px;"
+    "cursor:pointer;min-width:44px;min-height:36px}"
+    ".slide-jump-label{display:inline-flex;gap:6px;align-items:center;font-family:var(--mono-font);"
+    "font-size:13px;color:var(--ink-muted);flex:1 1 auto;min-width:0}"
+    ".slide-jump{font:inherit;font-size:13px;color:var(--ink);background:var(--paper);"
+    "border:1px solid var(--divider-strong);border-radius:3px;padding:4px 8px;max-width:100%;min-width:0}"
+    ".slide-count{font-family:var(--mono-font);font-size:13px;color:var(--ink-muted)}"
+    ".slide{margin:0;padding:26px 32px 0;min-height:220px}"
+    ".slide-title{font-family:var(--title-font);font-size:24px;font-weight:700;line-height:1.25;"
+    "color:var(--navy);margin:0 0 14px}"
+    ".slide ul{margin:0;padding-left:22px}"
+    ".slide li{font-size:18px;line-height:1.55;margin:8px 0}"
+    ".slide pre.code-block{background:var(--code-bg);color:var(--code-ink);padding:18px 20px;"
+    "border-radius:3px;overflow-x:auto;font-size:13px;line-height:1.7}"
+    ".slide-caption{font-size:14px;color:var(--ink-muted)}"
+    ".lesson-notes{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:1rem 0}"
+    ".notes-download{appearance:none;border:1px solid var(--teal);background:transparent;"
+    "color:var(--teal);font:inherit;font-size:14px;font-weight:600;border-radius:3px;"
+    "padding:6px 14px;cursor:pointer}"
+    ".notes-status{font-size:13px;color:var(--ink-muted)}"
+    "@media (max-width:640px){.slide{padding:18px 16px 0}.slide-title{font-size:20px}"
+    ".slide li{font-size:16px}}"
+)
 
 TEMPLATE = ROOT / "skills/course-viewer/references/example.html"
 VENDOR = ROOT / "skills/course-viewer/references/vendor"
@@ -883,6 +916,52 @@ def lesson_representations(lesson, artifacts):
     return result
 
 
+def render_slides(slides):
+    """Endless carousel: prev/next wrap around, the dropdown jumps to any slide."""
+    if not slides:
+        return ""
+    total = len(slides)
+    options = "".join(f'<option value="{i}">{i + 1:02d} \u00b7 {esc(slide.get("title", ""))}</option>'
+                       for i, slide in enumerate(slides))
+    items = []
+    for i, slide in enumerate(slides):
+        points = "".join(f"<li>{render_rich_text(point)}</li>" for point in slide.get("points") or [])
+        extra = ""
+        if slide.get("equation"):
+            extra += math_display_html(slide["equation"])
+        if slide.get("code"):
+            extra += f'<pre class="code-block"><code>{esc(slide["code"])}</code></pre>'
+        if slide.get("caption"):
+            extra += f'<p class="slide-caption">{render_rich_text(slide["caption"])}</p>'
+        hidden = "" if i == 0 else " hidden"
+        items.append(
+            f'<figure class="slide" data-slide="{i}" role="group" aria-roledescription="slide" '
+            f'aria-label="{i + 1} of {total}"{hidden}>'
+            f'<figcaption class="slide-title">{render_rich_text(slide.get("title", ""))}</figcaption>'
+            + (f"<ul>{points}</ul>" if points else "") + extra + "</figure>")
+    return ('<div class="slides" data-slides aria-roledescription="carousel" aria-label="Slides" tabindex="0">'
+            '<div class="slide-bar">'
+            '<button type="button" class="slide-prev" aria-label="Previous slide">&#8592;</button>'
+            f'<label class="slide-jump-label">Slide <select class="slide-jump">{options}</select></label>'
+            f'<span class="slide-count" aria-live="polite">1 / {total}</span>'
+            '<button type="button" class="slide-next" aria-label="Next slide">&#8594;</button>'
+            '</div>' + "".join(items) + "</div>")
+
+
+def render_notes(lesson, sources):
+    """Download control for the lesson's full prose; the server also saves it beside the lesson."""
+    if not any(isinstance(block, dict) and block.get("type") in PROSE_TYPES
+               for block in lesson.get("blocks", [])):
+        return ""
+    markdown = notes_markdown(lesson, sources if isinstance(sources, dict) else {})
+    return ('<p class="review-note">The full written explanation behind the slides, as notes '
+            'kept beside the lesson.</p><div class="lesson-notes">'
+            f'<button type="button" class="notes-download" data-lesson-id="{esc(lesson["id"])}">'
+            'Download notes (Markdown)</button>'
+            '<span class="notes-status" role="status" aria-live="polite"></span>'
+            f'<template class="lesson-notes-src">{esc(markdown)}</template></div>')
+
+
 def render_lesson(lesson, index, total, previous_id, next_id, artifacts, sources, workspace, topic_reps,
                 course_id=""):
     topic = lesson.get("topic_id", "")
@@ -906,6 +985,8 @@ def render_lesson(lesson, index, total, previous_id, next_id, artifacts, sources
             blocks.append(render_media(artifacts[artifact_id], group, workspace, artifacts))
             if not has_preview:
                 continue
+        elif block.get("type") in PROSE_TYPES:
+            continue  # taught on the slides; the full text is the lesson's notes
         else:
             blocks.append(render_block(block, lesson_exercises, sources, course_id))
     chips = render_chips(topic_reps.get(topic, []), lesson, list(artifacts.values()))
@@ -921,21 +1002,25 @@ def render_lesson(lesson, index, total, previous_id, next_id, artifacts, sources
     glossary = [entry for entry in lesson.get("glossary") or [] if isinstance(entry, dict)
                 and entry.get("term") and entry.get("definition")]
     review = ""
-    if glossary:
-        entries = "".join(
-            f'<div class="gloss-entry"><dt>{render_rich_text(entry["term"])}</dt>'
-            f'<dd>{render_rich_text(entry["definition"])}</dd></div>'
-            for entry in glossary)
+    notes = render_notes(lesson, sources)
+    if glossary or notes:
+        keywords = ""
+        if glossary:
+            entries = "".join(
+                f'<div class="gloss-entry"><dt>{render_rich_text(entry["term"])}</dt>'
+                f'<dd>{render_rich_text(entry["definition"])}</dd></div>'
+                for entry in glossary)
+            keywords = ('<p class="review-note">Keywords from this lesson. Say each one back in '
+                        'your own words before moving on.</p>'
+                        f'<dl class="glossary">{entries}</dl>')
         review = ('<section class="lesson-review" aria-label="Lesson review">'
-                  '<h4>Review</h4>'
-                  '<p class="review-note">Keywords from this lesson. Say each one back in '
-                  'your own words before moving on.</p>'
-                  f'<dl class="glossary">{entries}</dl></section>')
+                  '<h4>Review</h4>' + keywords + notes + '</section>')
+    slides = render_slides(lesson_slides(lesson))
     return (f'<section class="lesson" id="lesson-{index - 1}">'
             f'<h3>{render_rich_text(lesson.get("title", lesson["id"]))}</h3>'
             f'<div class="purpose">{render_rich_text(lesson.get("purpose", ""))}</div>'
             f'<div class="meta">{meta}</div>'
-            + chips + "".join(blocks) + review + nav + "</section>")
+            + chips + slides + "".join(blocks) + review + nav + "</section>")
 
 
 def ordered_lessons(view, plan):
@@ -1416,6 +1501,7 @@ def render_body(view, plan, workspace):
         '<div class="footer">Demiurge · learn, practice, and revisit</div>',
         f"<style>{_EXERCISE_CSS} .exercise-history p {{white-space:pre-wrap;overflow-wrap:anywhere}} .course-review-status {{margin:1rem 0;overflow-wrap:anywhere}} .lesson-tools {{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin:1rem 0}} .course-switcher-label {{font-size:13px;color:var(--ink-muted)}} .lesson-review {{margin:2rem 0 0;padding-top:1.25rem;border-top:1px solid var(--divider)}} .lesson-review h4 {{font-family:var(--title-font);font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 .4rem}} .review-note {{margin:0 0 .9rem;font-size:14px;color:var(--ink-muted)}} .glossary {{margin:0;display:grid;gap:.7rem}} .gloss-entry {{margin:0}} .glossary dt {{font-weight:600;font-family:var(--mono-font);font-size:13px}} .glossary dd {{margin:.15rem 0 0;font-size:15px;line-height:1.5}}</style>",
         f"<style>{_MATH_CSS}</style>",
+        f"<style>{_SLIDES_CSS}</style>",
         f"<script>{_EXERCISE_JS}</script>",
         f"<script>{_VIEWER_EXTRAS}</script>",
     ]

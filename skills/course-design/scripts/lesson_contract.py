@@ -428,7 +428,39 @@ def validate_lesson(data, course, *, require_content_binding=False):
                              "exercise and feedback blocks do not count")
     _validate_glossary(data.get("glossary"), _lesson_prose(data), lesson_concepts,
                        data["publication"])
+    _validate_slides(data.get("slides"), block_ids)
     return data
+
+
+def _validate_slides(slides, block_ids):
+    """Optional authored slides: one idea each, a few short points, no paragraphs."""
+    if slides is None:
+        return
+    if not isinstance(slides, list) or not slides:
+        raise ValueError("slides must be a nonempty list when present")
+    seen = set()
+    for slide in slides:
+        if not isinstance(slide, dict):
+            raise ValueError("each slide must be an object")
+        slide_id = slug(slide.get("id"))
+        if slide_id in seen:
+            raise ValueError(f"duplicate slide id: {slide_id}")
+        seen.add(slide_id)
+        nonempty(slide.get("title"), f"{slide_id}.title")
+        points = slide.get("points", [])
+        if (not isinstance(points, list) or len(points) > 6
+                or any(not isinstance(p, str) or not p.strip() for p in points)):
+            raise ValueError(f"{slide_id}.points must be at most six nonempty strings")
+        if any(len(p) > 300 for p in points):
+            raise ValueError(f"{slide_id}: a slide point is a line, not a paragraph (300 characters at most)")
+        for field in ("equation", "code", "caption"):
+            if field in slide and not isinstance(slide[field], str):
+                raise ValueError(f"{slide_id}.{field} must be text")
+        if not points and not slide.get("equation") and not slide.get("code"):
+            raise ValueError(f"{slide_id} needs points, an equation, or code")
+        refs = slide.get("block_ids", [])
+        if not isinstance(refs, list) or any(ref not in block_ids for ref in refs):
+            raise ValueError(f"{slide_id}.block_ids must name lesson blocks")
 
 
 def public_block(block):
@@ -469,6 +501,8 @@ def public_lesson(data):
                          for entry in data.get("glossary") or []],
             "exercises": [public_exercise(exercise) for exercise in data["exercises"]],
             "publication": data["publication"], "updated_at": data["updated_at"]}
+    if isinstance(data.get("slides"), list):
+        result["slides"] = copy.deepcopy(data["slides"])
     for exercise in result['exercises']:
         exercise['lesson_fingerprint'] = lesson_fingerprint(data)
     if isinstance(data.get("design_receipt"), dict):

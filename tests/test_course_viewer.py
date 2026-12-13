@@ -222,7 +222,9 @@ class ViewerTests(unittest.TestCase):
         rendered = render_viewer.render_lesson(
             lesson, 1, 1, None, None, artifacts, sources, Path("."), {}, course_id="rl-basics")
 
-        self.assertIn('class="block-label">A small example</div>', rendered)
+        # Prose blocks are taught on the slide carousel, not as standalone blocks.
+        self.assertIn('class="slide-title">A small example</figcaption>', rendered)
+        self.assertNotIn('class="block-label">A small example</div>', rendered)
         self.assertIn('class="block-label">diagram</div>', rendered)
         labels = re.findall(r'<div class="block-label">(.*?)</div>', rendered)
         self.assertTrue(labels)
@@ -251,7 +253,13 @@ class ViewerTests(unittest.TestCase):
         interpretation = rendered.index("The higher return came")
         self.assertLess(preview, caption)
         self.assertLess(caption, simulator)
-        self.assertLess(simulator, interpretation)
+        # The interpretation is prose: it is taught on the slide deck above the
+        # body, and its full text is kept in the notes after the media.
+        deck = rendered.index("data-slides")
+        self.assertLess(deck, interpretation)
+        self.assertLess(interpretation, simulator)
+        notes = rendered.index('class="lesson-notes-src"')
+        self.assertIn("The higher return came", rendered[notes:])
 
     def test_new_course_shows_formats_from_finished_lesson(self):
         plan = valid_v2_course()

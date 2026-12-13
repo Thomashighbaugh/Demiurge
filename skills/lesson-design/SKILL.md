@@ -176,6 +176,20 @@ python3 skills/course-design/scripts/course_workspace.py publish \
   learners/<learner>/courses/<course-id> --lesson lesson.json
 ```
 
+## Slides and notes
+
+The viewer teaches a lesson's prose on a slide carousel and keeps the full
+written explanation as the lesson's Markdown notes. Write `slides` in
+`lesson.json`: a list of `{id, title, points, block_ids}`, one idea per slide,
+at most six points, each point one line (300 characters at most). A slide may
+carry an `equation`, `code`, or `caption` instead of points. `block_ids` names the
+prose blocks the slide summarises. Without `slides`, the viewer makes one slide
+per prose block from each paragraph's first sentence; that fallback is a
+summary, so author slides for a ready lesson. Keep the prose blocks complete:
+they become the notes, which the learner downloads from the Review section and
+the course server saves as `lessons/<lesson-id>/notes.md`.
+
+
 ## 2. Brief each delegated block
 
 For schema version 2, give every block a complete `production` brief, including

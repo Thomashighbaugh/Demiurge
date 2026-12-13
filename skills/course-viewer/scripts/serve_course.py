@@ -22,6 +22,7 @@ from render_viewer import build_portal_view, render_rich_text, require_current_l
 
 _API = re.compile(r'/api/exercises/([a-z0-9]+(?:-[a-z0-9]+)*)(?:/(attempts|reveal|draft))?')
 
+_NOTES = re.compile(r'/api/notes/([a-z0-9]+(?:-[a-z0-9]+)*)')
 _COURSE_PREFIX = re.compile(r'/courses/([a-z0-9]+(?:-[a-z0-9]+)*)(/.*)?')
 
 
@@ -178,6 +179,13 @@ class CourseHandler(BaseHTTPRequestHandler):
             except (OSError, ValueError) as exc:
                 self.send_json(400, {'error': str(exc)})
             return
+        notes = _NOTES.fullmatch(path)
+        if notes:
+            try:
+                self.send_json(200, save_notes(self.workspace, notes[1]))
+            except (OSError, ValueError) as exc:
+                self.send_json(400, {'error': str(exc)})
+            return
         match = _API.fullmatch(path)
         if path != '/api/questions' and (not match or match[2] not in ('attempts', 'reveal', 'draft')):
             self.send_json(404, {'error': 'Not found.'})
@@ -219,6 +227,19 @@ class CourseHandler(BaseHTTPRequestHandler):
                 self.send_json(200, result)
         except (ValueError, OSError) as exc:
             self.send_json(400, {'error': str(exc)})
+
+
+def save_notes(workspace, lesson_id):
+    """Write a ready lesson's notes to lessons/<lesson-id>/notes.md and return them."""
+    from lesson_notes import write_notes
+    from portal_views import ready_lessons
+    workspace = Path(workspace)
+    plan = read_plan(workspace)
+    lesson = next((item for item in ready_lessons(workspace, plan) if item['id'] == lesson_id), None)
+    if lesson is None:
+        raise ValueError('No ready lesson with that id.')
+    path, markdown = write_notes(workspace, lesson, plan.get('sources', {}))
+    return {'path': str(path.relative_to(workspace.parent.parent)), 'markdown': markdown}
 
 
 def series_courses(series):
