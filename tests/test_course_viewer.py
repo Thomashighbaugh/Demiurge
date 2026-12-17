@@ -362,7 +362,10 @@ class ViewerTests(unittest.TestCase):
         logo = text[logo_start:logo_end]
 
         self.assertIn('class="demiurge-wordmark"', logo)
-        self.assertIn("Demiurge</span>", logo)
+        self.assertIn('role="img" aria-label="Demiurge"', logo)
+        for line in render_viewer.WORDMARK_TINY:
+            self.assertIn(line, logo)
+        self.assertNotIn("Demiurge</span>", logo)
         self.assertNotIn("<img", logo)
         self.assertNotIn('style="', logo)
         selected_start = text.index(".curr-row.is-selected{")

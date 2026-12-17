@@ -62,9 +62,20 @@ BODY_START = "<!--VIEWER_BODY_START-->"
 BODY_END = "<!--VIEWER_BODY_END-->"
 
 
+# Derived verbatim from: cfonts "Demiurge" -f tiny --no-color
+WORDMARK_TINY = (
+    ' █▀▄ █▀▀ █▀▄▀█ █ █ █ █▀█ █▀▀ █▀▀',
+    ' █▄▀ ██▄ █ ▀ █ █ █▄█ █▀▄ █▄█ ██▄',
+)
+
+
 def logo_img():
-    """Demiurge wordmark, set in the display face used by the original mark."""
-    return '<span class="demiurge-wordmark">Demiurge</span>'
+    """Demiurge wordmark, the cfonts tiny lettering, readable as one image."""
+    rows = "".join(
+        f'<span class="demiurge-wordmark-line" aria-hidden="true">{esc(line)}</span>'
+        for line in WORDMARK_TINY)
+    return (f'<span class="demiurge-wordmark" role="img" aria-label="Demiurge">'
+            f'{rows}</span>')
 
 
 # Colour themes; the CSS for each lives in references/example.html.

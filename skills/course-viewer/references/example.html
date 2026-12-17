@@ -109,7 +109,7 @@ input{accent-color:var(--teal);}
 }
 .demiurge-logo{
   display:inline-flex;align-items:center;flex:none;
-  line-height:1.1;text-decoration:none;white-space:nowrap;
+  line-height:1;text-decoration:none;white-space:nowrap;
 }
 .demiurge-logo img{height:64px;width:auto;display:block;object-fit:contain;}
 .demiurge-logo:hover{text-decoration:none;filter:brightness(1.04);}
@@ -137,7 +137,7 @@ input{accent-color:var(--teal);}
 .topbar-tools{display:flex;align-items:center;gap:14px;margin-left:auto;flex-wrap:wrap;}
 .theme-label{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono-font);font-size:13px;color:var(--ink-muted);}
 .theme-label select,#course-switcher{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--divider-strong);border-radius:3px;padding:4px 8px;}
-.demiurge-wordmark{font-family:var(--title-font);text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:22px;line-height:1.1;color:var(--teal);}
+.demiurge-wordmark{display:inline-flex;flex-direction:column;font-family:var(--mono-font);font-size:clamp(9px,2.6vw,15px);line-height:1;letter-spacing:0;font-weight:400;color:var(--teal);white-space:pre;font-variant-ligatures:none;}.demiurge-wordmark-line{display:block;}
 
 /* ---- page shell ---- */
 .page{max-width:1560px;margin:0 auto;padding:0 28px 90px;}
