@@ -7,6 +7,8 @@ response.
 
 ## Ways to show the idea
 
+Read [the psychology reference](../references/psychology.md) for deeper prerequisite checks, worked visual patterns, and source selection.
+
 Use experiment diagrams, timelines, and measured distributions. Use
 [Excalidraw](../../excalidraw/SKILL.md) for fixed study structure,
 [Pinepaper](../../pinepaper/SKILL.md) for timed stimulus scenes,

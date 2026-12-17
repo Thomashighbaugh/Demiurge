@@ -10,6 +10,8 @@ arguments under explicit standards.
 
 ## Ways to show the idea
 
+Read [the philosophy reference](../references/philosophy.md) for deeper prerequisite checks, worked visual patterns, and source selection.
+
 Use argument maps and proof outlines rather than prose blocks: premises feeding a
 conclusion, with the inference rule named. Use [Excalidraw](../../excalidraw/SKILL.md)
 for premise–conclusion structure, countermodel diagrams, and conceptual maps;

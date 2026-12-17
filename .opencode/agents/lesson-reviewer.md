@@ -20,5 +20,6 @@ Check, in order:
 4. Consistency: one example, one symbol set, and one unit system across blocks.
 5. First lesson: when this is the course's first topic, the lesson is a broad overview — field and question, route map, shared vocabulary, one central idea — not a specialization or a prerequisite drill.
 6. Glossary: the lesson identifies its keywords, each definition is usable without rereading the lesson, no term is duplicated, and no term the lesson depends on is missing.
+7. Visual: the lesson includes at least one generated diagram, graph, simulation, or animation that exposes a relation the prose alone would not, with labels and a stated teaching purpose; decorative or placeholder visuals fail.
 
 Report findings as `{location, severity, problem, fix}` entries. Do not restate the lesson. If nothing fails, say so in one line.

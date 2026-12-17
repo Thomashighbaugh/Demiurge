@@ -8,6 +8,8 @@ an evaluation result; date benchmark claims and state their conditions.
 
 ## Ways to show the idea
 
+Read [the artificial intelligence reference](../references/artificial-intelligence.md) for deeper prerequisite checks, worked visual patterns, and source selection.
+
 Use [Excalidraw](../../excalidraw/SKILL.md) for data paths and boundaries,
 [Manim](../../manim-voice-animation/SKILL.md) for narrated updates or state
 changes, and [Pinepaper](../../pinepaper/SKILL.md) for linked diagrams.

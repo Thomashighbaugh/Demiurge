@@ -105,6 +105,8 @@ lesson. The review must confirm this before publication.
 
 ## Decide each representation
 
+Every ready lesson generates at least one useful visual artifact — a diagram, graph, simulation, or animation — chosen for the subject and the specific relation it explains. A text-only lesson is incomplete. Use Excalidraw for relationships and boundaries, JSXGraph for curves and quantitative constructions, Pinepaper for composed scenes, Manim for narrated change, or a self-contained HTML simulation when the learner must test an input. Register the artifact with its block and give it a purpose the lesson uses; a decorative picture does not satisfy this rule. Course and series pages should also carry a visual map of the route or field where the browser can show it.
+
 Choose the block type while drafting the reasoning. Write one sentence per
 block before you build it:
 

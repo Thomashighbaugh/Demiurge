@@ -7,6 +7,8 @@ blocks the explanation.
 
 ## Ways to show the idea
 
+Read [the chemical engineering reference](../references/chemical-engineering.md) for deeper prerequisite checks, worked visual patterns, and source selection.
+
 Use [Excalidraw](../../excalidraw/SKILL.md) for fixed streams and control volumes,
 [Pinepaper](../../pinepaper/SKILL.md) for changing process scenes,
 [JSXGraph](../../jsxgraph/SKILL.md) for phase, rate, and response curves,

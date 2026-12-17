@@ -257,5 +257,1084 @@
     "format": "Official web notes",
     "checked": "2026-09-12",
     "verification": "Sections 3.1 and 3.2 inspected"
+  },
+  {
+    "id": "openstax-principles-financial-accounting",
+    "title": "Principles of Accounting, Volume 1: Financial Accounting",
+    "url": "https://openstax.org/details/books/principles-financial-accounting",
+    "subjects": [
+      "accounting"
+    ],
+    "topics": [
+      "financial accounting",
+      "journal entries",
+      "statements",
+      "accrual"
+    ],
+    "level": "Introductory college",
+    "use": "Financial accounting sequence",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-principles-managerial-accounting",
+    "title": "Principles of Accounting, Volume 2: Managerial Accounting",
+    "url": "https://openstax.org/details/books/principles-managerial-accounting",
+    "subjects": [
+      "accounting"
+    ],
+    "topics": [
+      "cost behavior",
+      "budgeting",
+      "decision analysis",
+      "performance"
+    ],
+    "level": "Introductory college",
+    "use": "Managerial and cost accounting",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-6-034-ai",
+    "title": "MIT 6.034 Artificial Intelligence (2010)",
+    "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/",
+    "subjects": [
+      "artificial-intelligence"
+    ],
+    "topics": [
+      "search",
+      "knowledge representation",
+      "learning",
+      "planning"
+    ],
+    "level": "Undergraduate",
+    "use": "Classical AI search, logic, and learning",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "hf-llm-course",
+    "title": "Hugging Face LLM Course",
+    "url": "https://huggingface.co/learn/llm-course",
+    "subjects": [
+      "artificial-intelligence"
+    ],
+    "topics": [
+      "transformers",
+      "fine-tuning",
+      "datasets",
+      "language models"
+    ],
+    "level": "Intermediate",
+    "use": "Practical transformer and language-model workflows",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-principles-management",
+    "title": "Principles of Management",
+    "url": "https://openstax.org/details/books/principles-management",
+    "subjects": [
+      "business"
+    ],
+    "topics": [
+      "management",
+      "planning",
+      "organization",
+      "leadership"
+    ],
+    "level": "Introductory college",
+    "use": "Management principles and organizational behavior",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-principles-marketing",
+    "title": "Principles of Marketing",
+    "url": "https://openstax.org/details/books/principles-marketing",
+    "subjects": [
+      "business"
+    ],
+    "topics": [
+      "marketing strategy",
+      "consumer behavior",
+      "promotion",
+      "channels"
+    ],
+    "level": "Introductory college",
+    "use": "Marketing foundations",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-introduction-business",
+    "title": "Introduction to Business",
+    "url": "https://openstax.org/details/books/introduction-business",
+    "subjects": [
+      "business"
+    ],
+    "topics": [
+      "business environment",
+      "operations",
+      "finance",
+      "entrepreneurship"
+    ],
+    "level": "Introductory",
+    "use": "Overview of business functions and contexts",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-principles-finance",
+    "title": "Principles of Finance",
+    "url": "https://openstax.org/details/books/principles-finance",
+    "subjects": [
+      "business"
+    ],
+    "topics": [
+      "financial decisions",
+      "risk",
+      "valuation",
+      "capital"
+    ],
+    "level": "Introductory college",
+    "use": "Corporate and personal finance principles",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-10-40-chemical-engineering-thermodynamics",
+    "title": "MIT 10.40 Chemical Engineering Thermodynamics (2003)",
+    "url": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/",
+    "subjects": [
+      "chemical-engineering"
+    ],
+    "topics": [
+      "thermodynamics",
+      "phase equilibrium",
+      "chemical equilibrium",
+      "energy balances"
+    ],
+    "level": "Undergraduate",
+    "use": "Chemical engineering thermodynamics",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "plato-stanford-encyclopedia",
+    "title": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/",
+    "subjects": [
+      "philosophy"
+    ],
+    "topics": [
+      "epistemology",
+      "ethics",
+      "metaphysics",
+      "logic",
+      "philosophy of mind"
+    ],
+    "level": "Undergraduate to research",
+    "use": "Peer-reviewed topic overviews and bibliographies",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-24-01-classics-western-philosophy",
+    "title": "MIT 24.01 Classics of Western Philosophy (2016)",
+    "url": "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/",
+    "subjects": [
+      "philosophy"
+    ],
+    "topics": [
+      "primary texts",
+      "argument reconstruction",
+      "history of philosophy"
+    ],
+    "level": "Undergraduate",
+    "use": "Historical primary-text philosophy course",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-psychology-2e",
+    "title": "Psychology 2e",
+    "url": "https://openstax.org/details/books/psychology-2e",
+    "subjects": [
+      "psychology"
+    ],
+    "topics": [
+      "cognition",
+      "development",
+      "social psychology",
+      "research methods"
+    ],
+    "level": "Introductory college",
+    "use": "Introductory psychology survey",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "noba-project",
+    "title": "Noba Project",
+    "url": "https://nobaproject.com/",
+    "subjects": [
+      "psychology"
+    ],
+    "topics": [
+      "psychological science",
+      "learning",
+      "memory",
+      "clinical",
+      "social"
+    ],
+    "level": "Introductory college",
+    "use": "Modular peer-reviewed psychology chapters",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-introduction-political-science",
+    "title": "Introduction to Political Science",
+    "url": "https://openstax.org/details/books/introduction-political-science",
+    "subjects": [
+      "political-science"
+    ],
+    "topics": [
+      "political theory",
+      "comparative politics",
+      "international relations",
+      "public policy"
+    ],
+    "level": "Introductory college",
+    "use": "Introductory political science sequence",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-14-01sc-microeconomics",
+    "title": "MIT 14.01SC Principles of Microeconomics (2011)",
+    "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/",
+    "subjects": [
+      "economics"
+    ],
+    "topics": [
+      "consumer choice",
+      "markets",
+      "welfare",
+      "competition"
+    ],
+    "level": "Introductory college",
+    "use": "Microeconomics with problem sets and exams",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-us-history",
+    "title": "U.S. History",
+    "url": "https://openstax.org/details/books/us-history",
+    "subjects": [
+      "history"
+    ],
+    "topics": [
+      "United States history",
+      "primary sources",
+      "institutions",
+      "social change"
+    ],
+    "level": "Introductory college",
+    "use": "United States history survey",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-7-016-introductory-biology",
+    "title": "MIT 7.016 Introductory Biology (2018)",
+    "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/",
+    "subjects": [
+      "biology"
+    ],
+    "topics": [
+      "cell biology",
+      "genetics",
+      "molecular biology",
+      "evolution"
+    ],
+    "level": "Undergraduate",
+    "use": "Introductory biology with problem solving",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-university-physics-volume-2",
+    "title": "University Physics Volume 2",
+    "url": "https://openstax.org/details/books/university-physics-volume-2",
+    "subjects": [
+      "physics"
+    ],
+    "topics": [
+      "thermodynamics",
+      "electricity",
+      "magnetism"
+    ],
+    "level": "Introductory college",
+    "use": "Calculus-based physics volume on thermal and EM topics",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-chemistry-2e",
+    "title": "Chemistry 2e",
+    "url": "https://openstax.org/details/books/chemistry-2e",
+    "subjects": [
+      "chemistry"
+    ],
+    "topics": [
+      "general chemistry",
+      "atoms",
+      "bonding",
+      "reactions",
+      "equilibrium"
+    ],
+    "level": "Introductory college",
+    "use": "Two-semester general chemistry sequence",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-5-111sc-chemical-science",
+    "title": "MIT 5.111SC Principles of Chemical Science (2014)",
+    "url": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/",
+    "subjects": [
+      "chemistry"
+    ],
+    "topics": [
+      "atomic structure",
+      "thermodynamics",
+      "kinetics",
+      "acid-base"
+    ],
+    "level": "Undergraduate",
+    "use": "Principles of chemical science with lecture notes and problem sets",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "libretexts-organic-chemistry-openstax",
+    "title": "Organic Chemistry (OpenStax) on LibreTexts",
+    "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)",
+    "subjects": [
+      "chemistry"
+    ],
+    "topics": [
+      "organic chemistry",
+      "functional groups",
+      "mechanisms",
+      "stereochemistry"
+    ],
+    "level": "Undergraduate",
+    "use": "Organic chemistry structure, reactions, and mechanisms",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openintro-ims",
+    "title": "Introduction to Modern Statistics",
+    "url": "https://openintro.org/book/ims",
+    "subjects": [
+      "statistics"
+    ],
+    "topics": [
+      "data",
+      "inference",
+      "regression",
+      "simulation",
+      "randomization"
+    ],
+    "level": "Introductory college",
+    "use": "Modern applied statistics with simulation and inference",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-introductory-statistics-2e",
+    "title": "Introductory Statistics 2e",
+    "url": "https://openstax.org/details/books/introductory-statistics-2e",
+    "subjects": [
+      "statistics"
+    ],
+    "topics": [
+      "descriptive statistics",
+      "probability",
+      "intervals",
+      "hypothesis testing"
+    ],
+    "level": "Introductory college",
+    "use": "Introductory statistics sequence",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-18-650-statistics",
+    "title": "MIT 18.650 Statistics for Applications (2016)",
+    "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/",
+    "subjects": [
+      "statistics",
+      "data-science"
+    ],
+    "topics": [
+      "estimation",
+      "hypothesis testing",
+      "regression",
+      "statistical models"
+    ],
+    "level": "Advanced undergraduate",
+    "use": "Mathematical statistics and applications",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "r4ds",
+    "title": "R for Data Science (2e)",
+    "url": "https://r4ds.hadley.nz/",
+    "subjects": [
+      "data-science"
+    ],
+    "topics": [
+      "data wrangling",
+      "visualization",
+      "tidy data",
+      "exploration"
+    ],
+    "level": "Introductory",
+    "use": "Practical data wrangling and visualization workflow",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "python-data-science-handbook",
+    "title": "Python Data Science Handbook",
+    "url": "https://jakevdp.github.io/PythonDataScienceHandbook/",
+    "subjects": [
+      "data-science"
+    ],
+    "topics": [
+      "numpy",
+      "pandas",
+      "visualization",
+      "machine learning tools"
+    ],
+    "level": "Intermediate",
+    "use": "Python tooling for data analysis",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "inferential-thinking",
+    "title": "Computational and Inferential Thinking: The Foundations of Data Science",
+    "url": "https://inferentialthinking.com/",
+    "subjects": [
+      "data-science",
+      "statistics"
+    ],
+    "topics": [
+      "data science",
+      "probability",
+      "inference",
+      "simulation",
+      "prediction"
+    ],
+    "level": "Introductory college",
+    "use": "Data 8 textbook connecting computation and inference",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-2-001-mechanics-materials",
+    "title": "MIT 2.001 Mechanics and Materials I (2006)",
+    "url": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/",
+    "subjects": [
+      "mechanical-engineering"
+    ],
+    "topics": [
+      "statics",
+      "stress",
+      "strain",
+      "materials"
+    ],
+    "level": "Undergraduate",
+    "use": "Statics and mechanics of materials",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-2-003sc-engineering-dynamics",
+    "title": "MIT 2.003SC Engineering Dynamics (2011)",
+    "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/",
+    "subjects": [
+      "mechanical-engineering"
+    ],
+    "topics": [
+      "dynamics",
+      "vibrations",
+      "kinematics",
+      "energy"
+    ],
+    "level": "Undergraduate",
+    "use": "Engineering dynamics and vibration",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-6-002-circuits",
+    "title": "MIT 6.002 Circuits and Electronics (2007)",
+    "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+    "subjects": [
+      "electrical-engineering"
+    ],
+    "topics": [
+      "circuits",
+      "amplifiers",
+      "feedback",
+      "digital abstraction"
+    ],
+    "level": "Undergraduate",
+    "use": "Circuit analysis and analog electronics",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-6-003-signals-systems",
+    "title": "MIT 6.003 Signals and Systems (2011)",
+    "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/",
+    "subjects": [
+      "electrical-engineering"
+    ],
+    "topics": [
+      "signals",
+      "fourier",
+      "laplace",
+      "sampling",
+      "systems"
+    ],
+    "level": "Undergraduate",
+    "use": "Continuous and discrete signal analysis",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "all-about-circuits",
+    "title": "All About Circuits: Textbook",
+    "url": "https://www.allaboutcircuits.com/textbook/",
+    "subjects": [
+      "electrical-engineering"
+    ],
+    "topics": [
+      "dc circuits",
+      "ac circuits",
+      "electronics",
+      "digital"
+    ],
+    "level": "Introductory",
+    "use": "Open online circuits and electronics textbook",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-astronomy-2e",
+    "title": "Astronomy 2e",
+    "url": "https://openstax.org/details/books/astronomy-2e",
+    "subjects": [
+      "astronomy"
+    ],
+    "topics": [
+      "solar system",
+      "stars",
+      "galaxies",
+      "cosmology",
+      "observing"
+    ],
+    "level": "Introductory college",
+    "use": "Introductory astronomy survey",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "nasa-universe",
+    "title": "NASA Science: Universe",
+    "url": "https://science.nasa.gov/universe/",
+    "subjects": [
+      "astronomy"
+    ],
+    "topics": [
+      "stars",
+      "galaxies",
+      "exoplanets",
+      "black holes",
+      "missions"
+    ],
+    "level": "General to introductory",
+    "use": "Agency-reviewed overviews and mission context",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "opengeology-textbook",
+    "title": "An Introduction to Geology (OpenGeology)",
+    "url": "https://opengeology.org/textbook/",
+    "subjects": [
+      "earth-science"
+    ],
+    "topics": [
+      "minerals",
+      "plate tectonics",
+      "geologic time",
+      "surface processes"
+    ],
+    "level": "Introductory college",
+    "use": "Free introductory physical geology textbook",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-12-001-introduction-geology",
+    "title": "MIT 12.001 Introduction to Geology (2013)",
+    "url": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/",
+    "subjects": [
+      "earth-science"
+    ],
+    "topics": [
+      "geology",
+      "plate tectonics",
+      "rocks",
+      "earth history"
+    ],
+    "level": "Undergraduate",
+    "use": "Introductory geology course with field context",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-environmental-biology",
+    "title": "Environmental Biology",
+    "url": "https://openstax.org/details/books/environmental-biology",
+    "subjects": [
+      "environmental-science"
+    ],
+    "topics": [
+      "ecology",
+      "biodiversity",
+      "biomes",
+      "conservation",
+      "resources"
+    ],
+    "level": "Introductory college",
+    "use": "Environmental biology and ecology foundations",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-1-018j-ecology-earth-system",
+    "title": "MIT 1.018J Ecology I: The Earth System (2009)",
+    "url": "https://ocw.mit.edu/courses/1-018j-ecology-i-the-earth-system-fall-2009/",
+    "subjects": [
+      "environmental-science"
+    ],
+    "topics": [
+      "ecosystems",
+      "biogeochemistry",
+      "ocean",
+      "atmosphere",
+      "earth system"
+    ],
+    "level": "Undergraduate",
+    "use": "Earth-system ecology course",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-9-13-human-brain",
+    "title": "MIT 9.13 The Human Brain (2019)",
+    "url": "https://ocw.mit.edu/courses/9-13-the-human-brain-spring-2019/",
+    "subjects": [
+      "neuroscience"
+    ],
+    "topics": [
+      "neuroanatomy",
+      "vision",
+      "language",
+      "memory",
+      "brain systems"
+    ],
+    "level": "Undergraduate",
+    "use": "Human cognitive neuroscience course",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "neuroscience-online-uthealth",
+    "title": "Neuroscience Online (UTHealth)",
+    "url": "https://nba.uth.tmc.edu/neuroscience/",
+    "subjects": [
+      "neuroscience"
+    ],
+    "topics": [
+      "neuroanatomy",
+      "neurophysiology",
+      "sensory systems",
+      "motor systems"
+    ],
+    "level": "Graduate to undergraduate",
+    "use": "Open neuroscience textbook chapters",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "neuroscientifically-challenged",
+    "title": "Neuroscientifically Challenged",
+    "url": "https://www.neuroscientificallychallenged.com/",
+    "subjects": [
+      "neuroscience"
+    ],
+    "topics": [
+      "neurons",
+      "neurotransmitters",
+      "brain regions",
+      "synapses"
+    ],
+    "level": "Introductory",
+    "use": "Concise background explanations of neuroscience topics",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-anatomy-physiology-2e",
+    "title": "Anatomy and Physiology 2e",
+    "url": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "subjects": [
+      "medicine"
+    ],
+    "topics": [
+      "anatomy",
+      "physiology",
+      "homeostasis",
+      "organ systems"
+    ],
+    "level": "Introductory college",
+    "use": "Human anatomy and physiology sequence",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-microbiology-2e",
+    "title": "Microbiology 2e",
+    "url": "https://openstax.org/details/books/microbiology-2e",
+    "subjects": [
+      "medicine",
+      "biology"
+    ],
+    "topics": [
+      "microbes",
+      "infection",
+      "immunity",
+      "pathogenesis"
+    ],
+    "level": "Introductory college",
+    "use": "Microbiology with host interaction",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "medlineplus",
+    "title": "MedlinePlus",
+    "url": "https://medlineplus.gov/",
+    "subjects": [
+      "medicine"
+    ],
+    "topics": [
+      "health conditions",
+      "diagnosis",
+      "treatment",
+      "prevention"
+    ],
+    "level": "Consumer to introductory",
+    "use": "Authoritative health overviews and references",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "cornell-lii",
+    "title": "Cornell Legal Information Institute",
+    "url": "https://www.law.cornell.edu/",
+    "subjects": [
+      "law"
+    ],
+    "topics": [
+      "case law",
+      "statutes",
+      "legal topics",
+      "procedure"
+    ],
+    "level": "Introductory to professional",
+    "use": "Open legal encyclopedia, codes, and court materials",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "open-textbook-library-law",
+    "title": "Open Textbook Library: Law",
+    "url": "https://open.umn.edu/opentextbooks/subjects/law",
+    "subjects": [
+      "law"
+    ],
+    "topics": [
+      "casebook",
+      "cases",
+      "statutes",
+      "legal education"
+    ],
+    "level": "Law school",
+    "use": "Open textbook library subject index for law",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; individual book pages not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "cali",
+    "title": "CALI: Computer-Assisted Legal Instruction",
+    "url": "https://www.cali.org/",
+    "subjects": [
+      "law"
+    ],
+    "topics": [
+      "legal lessons",
+      "doctrine",
+      "procedure",
+      "research"
+    ],
+    "level": "Law school",
+    "use": "Open interactive legal lessons",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-24-900-introduction-linguistics",
+    "title": "MIT 24.900 Introduction to Linguistics (2022)",
+    "url": "https://ocw.mit.edu/courses/24-900-introduction-to-linguistics-spring-2022/",
+    "subjects": [
+      "linguistics"
+    ],
+    "topics": [
+      "phonology",
+      "morphology",
+      "syntax",
+      "semantics",
+      "language"
+    ],
+    "level": "Undergraduate",
+    "use": "Introductory linguistics course",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-24-901-language-structure-phonology",
+    "title": "MIT 24.901 Language and Its Structure I: Phonology (2010)",
+    "url": "https://ocw.mit.edu/courses/24-901-language-and-its-structure-i-phonology-fall-2010/",
+    "subjects": [
+      "linguistics"
+    ],
+    "topics": [
+      "phonology",
+      "features",
+      "syllables",
+      "sound patterns"
+    ],
+    "level": "Undergraduate",
+    "use": "Phonology course",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "linguistic-society-faq",
+    "title": "Linguistic Society of America: What is Linguistics?",
+    "url": "https://www.linguisticsociety.org/resource/faq-what-linguistics",
+    "subjects": [
+      "linguistics"
+    ],
+    "topics": [
+      "linguistics overview",
+      "subfields",
+      "language study"
+    ],
+    "level": "General to introductory",
+    "use": "Field overview and subfield guide",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-introduction-sociology-3e",
+    "title": "Introduction to Sociology 3e",
+    "url": "https://openstax.org/details/books/introduction-sociology-3e",
+    "subjects": [
+      "sociology"
+    ],
+    "topics": [
+      "social theory",
+      "culture",
+      "inequality",
+      "institutions",
+      "research methods"
+    ],
+    "level": "Introductory college",
+    "use": "Introductory sociology survey",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-social-problems",
+    "title": "Social Problems",
+    "url": "https://openstax.org/details/books/social-problems",
+    "subjects": [
+      "sociology"
+    ],
+    "topics": [
+      "social inequality",
+      "institutions",
+      "public issues",
+      "policy"
+    ],
+    "level": "Introductory college",
+    "use": "Applied sociology through social problems",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "openstax-introduction-anthropology",
+    "title": "Introduction to Anthropology",
+    "url": "https://openstax.org/details/books/introduction-anthropology",
+    "subjects": [
+      "anthropology"
+    ],
+    "topics": [
+      "cultural anthropology",
+      "archaeology",
+      "biological anthropology",
+      "linguistic anthropology"
+    ],
+    "level": "Introductory college",
+    "use": "Four-field anthropology survey",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-21a-00-introduction-anthropology",
+    "title": "MIT 21A.00 Introduction to Anthropology (2013)",
+    "url": "https://ocw.mit.edu/courses/21a-00-introduction-to-anthropology-spring-2013/",
+    "subjects": [
+      "anthropology"
+    ],
+    "topics": [
+      "culture",
+      "ethnography",
+      "kinship",
+      "fieldwork"
+    ],
+    "level": "Undergraduate",
+    "use": "Introductory cultural anthropology course",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "mit-21m-051-fundamentals-music",
+    "title": "MIT 21M.051 Fundamentals of Music (2007)",
+    "url": "https://ocw.mit.edu/courses/21m-051-fundamentals-of-music-spring-2007/",
+    "subjects": [
+      "music"
+    ],
+    "topics": [
+      "notation",
+      "pitch",
+      "rhythm",
+      "form",
+      "listening"
+    ],
+    "level": "Introductory",
+    "use": "Fundamentals of music theory course",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "music-theory-21c",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "url": "https://musictheory.pugetsound.edu/mt21c/MusicTheory.html",
+    "subjects": [
+      "music"
+    ],
+    "topics": [
+      "notation",
+      "harmony",
+      "counterpoint",
+      "form",
+      "analysis"
+    ],
+    "level": "Introductory college",
+    "use": "Open music theory textbook",
+    "format": "Open course page or textbook landing page",
+    "verification": "Landing page resolved (HTTP 200) on 2026-12-17; chapter content not inspected",
+    "checked": "2026-12-17"
   }
 ]

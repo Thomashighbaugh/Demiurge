@@ -33,6 +33,10 @@ is published.
 
 ## Keep the coordinator small
 
+Every lesson must carry a registered visual artifact (see
+[representation choices](representation-choices.md)); reject a draft that is
+text-only before review.
+
 Keep only the inventory output, the returned paths, and reviewer findings in
 your own context. Do not read whole lessons back. The builder validated them, and
 the reviewer reads them.

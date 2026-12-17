@@ -79,3 +79,12 @@ Use original theory texts, dated legal and institutional records, official
 election data, and original research for their respective claims. Verify
 current rules and officeholders when they matter. A history or mathematics
 bridge should return to the same political question and comparison.
+
+## Source and failure checks
+
+Use OpenStax Introduction to Political Science for concepts; for a specific institution, election, or policy, inspect the official rule, electoral data, or peer-reviewed study with date and jurisdiction. Distinguish normative theory from empirical inference and a case study from a generalizable causal claim.
+
+- Name the jurisdiction, actors, decision rule, and period in any institutional diagram.
+- Check selection, measurement, and confounding before treating a correlation across cases as a cause.
+- Separate formal rules on paper from informal practice and implementation.
+- Compare competing explanations against the same evidence rather than listing one motive.

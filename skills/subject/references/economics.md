@@ -86,3 +86,12 @@ use dated records and the relevant scholarship.
 Use Nadia's voice throughout. A mathematical bridge should return to the same
 economic quantity and question. A historical bridge should preserve source
 limits instead of supplying an imagined motive.
+
+## Source and failure checks
+
+Use OpenStax Principles of Economics 3e and CORE Econ for models and data; record units, real versus nominal values, and the period. Distinguish a comparative-static prediction from an empirical estimate, and label the identification strategy for any causal claim.
+
+- State who chooses, the feasible alternatives, and what is held constant.
+- Check that a shift in a curve is caused by a named shock, not a price change along the same curve.
+- Separate equilibrium as a solution concept from a forecast about the world.
+- Show distributional consequences when evaluating efficiency or policy.

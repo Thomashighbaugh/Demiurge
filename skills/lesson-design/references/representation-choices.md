@@ -6,8 +6,7 @@ this reference to choose forms that help explain those ideas.
 
 ## Give each form a job
 
-A ready lesson uses at least two distinct teaching forms. Exercises and
-feedback do not count toward the two. There is no maximum. Start with the
+A ready lesson uses at least two distinct teaching forms and generates at least one visual artifact (diagram, graph, simulation, or animation) that carries a real teaching job. Exercises and feedback do not count toward the two. There is no maximum. Start with the
 lesson's question and reasoning, then ask what the learner needs to read,
 inspect, hear, change, or work out at each step. Pick a form for that job.
 The two-form rule is a minimum, not the lesson plan. A bare equation or a
@@ -236,7 +235,7 @@ rules there so this reference remains about choosing and connecting forms.
 
 ## Final checks
 
-- Does the lesson use at least two distinct teaching forms?
+- Does the lesson use at least two distinct teaching forms and at least one generated visual artifact?
 - Does each form expose something the learner must inspect, compare, or change?
 - Can the learner identify the same state, quantity, and example across forms?
 - Does it follow the selected subject guide?

@@ -7,6 +7,8 @@ account depends on the account type.
 
 ## Ways to show the idea
 
+Read [the accounting reference](../references/accounting.md) for deeper prerequisite checks, worked visual patterns, and source selection.
+
 Use exact tables for journals, ledgers, and statements. Carry one amount through
 the records so the learner can reconcile it. Use
 [Excalidraw](../../excalidraw/SKILL.md) for fixed document or control flows,

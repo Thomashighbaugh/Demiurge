@@ -6,6 +6,8 @@ One successful company case does not establish a universal strategy.
 
 ## Ways to show the idea
 
+Read [the business reference](../references/business.md) for deeper prerequisite checks, worked visual patterns, and source selection.
+
 Use [Excalidraw](../../excalidraw/SKILL.md) for fixed process and responsibility
 maps, [Pinepaper](../../pinepaper/SKILL.md) for linked process states,
 [JSXGraph](../../jsxgraph/SKILL.md) for quantitative scenario comparisons,

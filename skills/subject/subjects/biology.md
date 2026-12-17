@@ -10,6 +10,8 @@ that established it have different jobs.
 
 ## Ways to show the idea
 
+Read [the biology reference](../references/biology.md) for deeper prerequisite checks, worked visual patterns, and source selection.
+
 Use labeled images for anatomy and observed structure, diagrams for pathways,
 and plots for concentrations or populations. State whether an image is
 observed, reconstructed, or illustrative. Use the host's image-generation

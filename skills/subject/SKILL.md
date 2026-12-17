@@ -81,6 +81,21 @@ implementation while biology owns the claim.
 | political-science | [Political science](subjects/political-science.md) | `teachers/political-science/SOUL.md` |
 | psychology | [Psychology](subjects/psychology.md) | `teachers/psychology/SOUL.md` |
 | philosophy | [Philosophy](subjects/philosophy.md) | `teachers/philosophy/SOUL.md` |
+| chemistry | [Chemistry](subjects/chemistry.md) | `teachers/chemistry/SOUL.md` |
+| statistics | [Statistics](subjects/statistics.md) | `teachers/statistics/SOUL.md` |
+| data-science | [Data science](subjects/data-science.md) | `teachers/data-science/SOUL.md` |
+| mechanical-engineering | [Mechanical engineering](subjects/mechanical-engineering.md) | `teachers/mechanical-engineering/SOUL.md` |
+| electrical-engineering | [Electrical engineering](subjects/electrical-engineering.md) | `teachers/electrical-engineering/SOUL.md` |
+| astronomy | [Astronomy](subjects/astronomy.md) | `teachers/astronomy/SOUL.md` |
+| earth-science | [Earth science](subjects/earth-science.md) | `teachers/earth-science/SOUL.md` |
+| environmental-science | [Environmental science](subjects/environmental-science.md) | `teachers/environmental-science/SOUL.md` |
+| neuroscience | [Neuroscience](subjects/neuroscience.md) | `teachers/neuroscience/SOUL.md` |
+| medicine | [Medicine](subjects/medicine.md) | `teachers/medicine/SOUL.md` |
+| law | [Law](subjects/law.md) | `teachers/law/SOUL.md` |
+| linguistics | [Linguistics](subjects/linguistics.md) | `teachers/linguistics/SOUL.md` |
+| sociology | [Sociology](subjects/sociology.md) | `teachers/sociology/SOUL.md` |
+| anthropology | [Anthropology](subjects/anthropology.md) | `teachers/anthropology/SOUL.md` |
+| music | [Music theory](subjects/music.md) | `teachers/music/SOUL.md` |
 
 Every subject above has a lead teacher. A teacher's SOUL states how the field
 judges evidence: its inference forms, burden of proof, and characteristic

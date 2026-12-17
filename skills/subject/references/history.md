@@ -83,3 +83,12 @@ questions together. Audio and video need the same source criticism as written
 records. A generated image can illustrate a stated reconstruction; it cannot
 serve as primary evidence. Keep Elias's voice focused on what the evidence
 allows the learner to say.
+
+## Source and failure checks
+
+Use OpenStax World History and the Library of Congress source-analysis guides to frame primary-source work. For any specific claim, record author, date, audience, provenance, and corroborating evidence; distinguish a primary source's perspective from the historian's inference.
+
+- Check that chronology and causality are separated from hindsight and teleology.
+- Position a source in its genre, audience, and context before using it as evidence.
+- Compare rival interpretations against the same evidence and name what remains unresolved.
+- Map labels should include date, scale, and whose perspective the boundaries represent.

@@ -12,6 +12,7 @@ Follow skills/lesson-design/SKILL.md for that one topic:
 
 - Open at least one source for the topic, plus the course's recon sources where relevant. Never write from recall alone.
 - Write every block with its production brief, the exercises, the glossary (three or more keywords), and the authored slides.
+- Generate at least one useful visual artifact for the lesson using the subject-appropriate tool (Excalidraw diagram, JSXGraph graph, Pinepaper scene, Manim animation, or a self-contained simulation) and register its payload. A picture that does not explain a relation does not count.
 - Produce the media through the owning skills. If the host lets you, hand a file-producing block to the lesson-worker subagent with a full brief.
 - Write lessons/<lesson-id>/lesson.json as draft and validate it with validate_lesson.py. Fix every error before you return.
 

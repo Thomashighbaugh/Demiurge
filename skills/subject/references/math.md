@@ -90,3 +90,12 @@ cover every branch. Choose a dedicated source for probability, analysis,
 topology, or numerical error. Record the exact section and any convention that
 differs from the lesson. In an applied lesson, keep the domain's variables and
 units while explaining the mathematical step.
+
+## Source and failure checks
+
+Use OpenStax Calculus, MIT 18.06 Linear Algebra, and MIT 6.006 for standard sequences; inspect a dedicated source for probability, analysis, topology, or numerical error. Check whether a graph illustrates a theorem or is being used to prove it.
+
+- Check hypotheses and domain before applying an identity or theorem; restrict or split domains when dividing or composing.
+- Verify a proof line by line: every implication has a reason, and quantifiers are stated.
+- In a figure, label axes, scale, and the exact object plotted; a sketch suggests but does not prove.
+- Check unit and limiting-case behavior in applied calculations.

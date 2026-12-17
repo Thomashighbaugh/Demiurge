@@ -112,3 +112,12 @@ Catalog starting points include `openstax-physics-1`, `mit-mechanics`,
 lecture. Use topic-specific university courses, open texts, or primary papers
 for thermodynamics, E&M, optics, relativity, quantum physics, experiments, and
 computational physics.
+
+## Source and failure checks
+
+Use OpenStax University Physics and MIT 8.01SC/8.02T for standard sequences; for a specific model or constant, inspect a handbook, data sheet, or primary source and record conditions. Check that a diagram labels the system boundary, coordinate axes, and forces.
+
+- State the approximation (frictionless, point mass, small angle, steady state) and its range.
+- Check dimensions, limiting cases, and sign conventions before interpreting a result.
+- Separate a measured observation from a theoretical curve and show uncertainty bands.
+- Connect a graphical slope or area to the precise quantity and unit it represents.

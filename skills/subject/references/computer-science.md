@@ -126,3 +126,12 @@ Catalog starting points are `cs50`, `python-tutorial`, `mit-algorithms`,
 before assigning it. For operating systems, networks, databases, languages,
 security, software engineering, or advanced ML, use an official specification,
 university course, standards document, or primary paper and verify its version.
+
+## Source and failure checks
+
+Use OpenStax? no: CS50x and MIT 6.006 provide worked sequences; The Python Tutorial is the authority for Python semantics. For an API or library, check the versioned documentation. For complexity claims, distinguish measured timing from a proved bound.
+
+- Check input domain, state, and failure assumptions before accepting a trace.
+- Verify that a passing test covers the stated input class, not only one run.
+- Confirm a proof or invariant covers every loop branch and base case.
+- Check that a diagram labels nodes, edges, direction, and the claim it supports.
