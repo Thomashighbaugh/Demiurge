@@ -19,7 +19,7 @@ Demiurge's lesson.json block structure instead of Markdown chapters.
 
 Exit 1 when any error-level limit is exceeded.
 """
-from future import annotations
+from __future__ import annotations
 
 import json
 import re
@@ -98,10 +98,13 @@ def stripmath_and_code(text: str) -> str:
     text = re.sub(r'```[\s\S]*?```', ' ', text)
     # Remove inline code
     text = re.sub(r'`[^`]+`', ' ', text)
+    # Remove display math
     text = re.sub(r'\$\$[\s\S]*?\$\$', ' ', text)
+    # Remove inline math
     text = re.sub(r'\$[^$]+\$', ' ', text)
     text = re.sub(r'\\\([\s\S]*?\\\)', ' ', text)
     text = re.sub(r'\\\[[\s\S]*?\\\]', ' ', text)
+    # Remove URLs
     text = re.sub(r'https?://\S+', ' ', text)
     return text
 
@@ -149,7 +152,7 @@ def lint_lesson(lesson: dict) -> dict:
     block_results = []
 
     for bid, raw in _extract_prose(lesson):
-        text = _strip_math_and_code(raw)
+        text = stripmath_and_code(raw)
         all_text.append(text)
 
         # Banned constructions (error, limit 0)
@@ -169,7 +172,7 @@ def lint_lesson(lesson: dict) -> dict:
 
     # Whole-lesson checks
     combined = "\n".join(all_text)
-    combined_clean = _strip_math_and_code(combined)
+    combined_clean = stripmath_and_code(combined)
     wc = _word_count(combined_clean)
 
     # Em/en dashes (error if > 4 per lesson)
