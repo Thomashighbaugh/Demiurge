@@ -39,13 +39,17 @@ Read these before writing anything:
    learners in this field must inspect.
 3. [Principles-first pedagogy](references/principles-first-pedagogy.md).
    The six rules that every lesson must follow.
-4. [Developing the explanation](references/lesson-design.md).
+4. [Writing rules](references/writing-rules.md).
+   Prose discipline, banned vocabulary, and the pre-flight checklist.
+5. [Editor rubric](references/editor-rubric.md).
+   The scored rubric the reviewer uses; know what will be checked.
+6. [Developing the explanation](references/lesson-design.md).
    Read it before drafting and again when reviewing the assembled lesson.
-5. [The lesson contract](references/lesson-contract.md).
+7. [The lesson contract](references/lesson-contract.md).
    It defines lesson.json.
-6. [Representation choices](references/representation-choices.md).
+8. [Representation choices](references/representation-choices.md).
    Use it to choose a medium for each teaching job.
-7. [The artifact manifest](../course-design/references/artifact-manifest.md).
+9. [The artifact manifest](../course-design/references/artifact-manifest.md).
    Only the coordinator writes it.
 
 For a core concept or an unverified prerequisite that Khan Academy can explain
@@ -82,14 +86,26 @@ Build them with the loop in [build-loop.md](references/build-loop.md). lesson-bu
 Every lesson opens at least one source for its own topic. A lesson written from
 recall is a lesson the learner cannot check.
 
-1. Search the concept plus `explain`, `example`, `from scratch`, and the field's
+When building in batches, delegate source reading to the source-reader
+subagent: give it the topic's source URLs, the concepts, and the outcome.
+It returns structured notes (problems, concepts, frameworks, worked examples,
+claims with figures, contrarian points). The lesson-builder synthesises from
+those notes; it does not need to read raw pages unless a source fails.
+
+For single-lesson work or when the source-reader is unavailable:
+
+1. Search the concept plus explain, example, from scratch, and the field's
    own term for itself; for software, the exact installed version's docs.
 2. Open the section, not the landing page: inspect its explanation, notation,
    assumptions, and worked example.
-3. Record it in the lesson's `sources` with what it does for this lesson and
+3. Record it in the lesson's sources with what it does for this lesson and
    when you checked it. If nothing usable exists, record that finding and say
    what the explanation is built from instead. An unresolvable citation is
    worse than an honest gap.
+
+Evidence rule: a claim that appears in three or more independent sources may
+be stated plainly. A claim from only one source must be attributed and noted
+in the lesson's sources. Nothing is written from model memory alone.
 
 ## First lesson of a course
 

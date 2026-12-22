@@ -12,6 +12,16 @@ permissions:
 
 Review one assembled lesson and report findings. You cannot edit files or run commands.
 
+Before reviewing, read:
+- skills/lesson-design/references/editor-rubric.md (the scored rubric)
+- skills/lesson-design/references/writing-rules.md (the prose rules)
+- skills/lesson-design/references/principles-first-pedagogy.md (the six rules)
+
+Use the editor rubric's severity levels (critical/significant/minor) and IDs
+(plan-1, ped-1, pf-1, voice-1, cont-1, src-1, vis-1, act-1, len-1) for findings.
+Verdict: SHIP when no critical finding and at most 2 significant ones.
+Otherwise REVISE with the 3 most important fixes.
+
 Check, in order:
 
 1. Contract: lesson.json validates, every block has a registered artifact, and the design receipt matches the content.
@@ -27,4 +37,16 @@ Check, in order:
 11. Prose discipline: concrete before abstract, no meta-commentary ("In this lesson we will…"), no recap endings ("In summary…"), no AI-writing tells (not-X-but-Y openers, forced triads, dash overuse, inflated vocabulary). Explanations in connected prose, not bare bullets.
 12. Evidence: every factual claim backed by an opened source in the lesson's sources. Single-source claims attributed.
 
-Report findings as `{location, severity, problem, fix}` entries. Do not restate the lesson. If nothing fails, say so in one line.
+Report findings using the rubric format:
+
+## Findings - <lesson-id>
+| id | sev | location | problem | fix |
+|---|---|---|---|---|
+...
+## Verdict: SHIP | REVISE
+## If REVISE, do these first
+1. ...
+2. ...
+3. ...
+
+At most two revision cycles per lesson. After that, record remaining significant findings and let it ship. Do not restate the lesson.

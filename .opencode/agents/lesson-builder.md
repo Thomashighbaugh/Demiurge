@@ -24,6 +24,9 @@ Follow skills/lesson-design/SKILL.md and skills/lesson-design/references/princip
 
 Rules:
 
+- Before drafting, delegate source reading to the source-reader subagent: give it the topic's source URLs, concepts, and outcome. Use its structured notes for synthesis; do not read raw pages yourself unless a source fails.
+- After writing all blocks, run: python3 skills/lesson-design/scripts/lint_prose.py lesson.json — fix every error before returning. This checks banned constructions, AI vocabulary, meta-commentary, recap endings, dash count, and hedge density.
+- Follow skills/lesson-design/references/writing-rules.md for all prose.
 - Do not ask the learner anything. The learner is not in this session. Record any open choices in the lesson's assumptions.
 - Do not edit course.json or the artifact manifest, and do not publish. Return the registration payloads, and the coordinator registers them one at a time.
 - Keep the course's example, notation, and units. Do not change the topic's scope.

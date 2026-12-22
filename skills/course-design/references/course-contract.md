@@ -134,6 +134,21 @@ resolves saves through that list, and lesson validation rejects an exercise
 missing from it. Add `feedback` when
 there is evidence to record.
 
+Optional enriched fields strengthen the plan-to-lesson contract:
+- problem_scene: the concrete situation and what goes wrong (one sentence);
+  the lesson-builder opens with this.
+- named_examples: 2-4 example names with their source; the reviewer checks
+  these appear in the finished lesson.
+- where_it_breaks: the limit and strongest counter-view; the reviewer checks
+  the lesson addresses this.
+- concepts_used: concept IDs from earlier topics that this topic relies on;
+  the continuity tracker verifies they were defined.
+- implements_topic_id: for a tool topic, the principle topic it implements.
+- tool_hides: what the tool abstracts away from the learner.
+
+These fields are optional but recommended. When present, the reviewer and
+continuity tracker use them as checkable constraints.
+
 For each source, provide `title`, `type`, `checked_on`, `sections`, and
 `verification_notes`. Supply exactly one location: an HTTPS `url` or a safe
 repository-relative `local_path`.
@@ -149,6 +164,15 @@ Use the states `current`, `planned`, `provisional`, `retired`, and
 `out-of-scope`. Keep exactly one current chapter and one current topic, aligned
 with the `current` object. Retain retired topics as history rather than
 including them in active teaching.
+
+## Innovation chapter
+
+Record innovation_chapter at the course level as true, false, or "auto".
+When "auto", the system uses the subject guide's field_pace tag: "fast"
+fields (applied AI, marketing, management, data science) include a closing
+lesson on open problems and unexplored opportunities; "settled" fields
+(mathematics, physics, algorithms) do not. The lesson-builder follows
+skills/lesson-design/references/innovation-scout.md for this lesson.
 
 ## Define the evidence each new topic needs
 

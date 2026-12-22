@@ -54,7 +54,24 @@ every other lesson, and list the failures in the final report. If the session
 runs out of room, the inventory is the resume point: /demiurge-continue
 picks up at exactly the next todo topic.
 
+## After all lessons are published
+
+After every course's inventory exits 0 and pages are rendered:
+
+1. Run the prose linter on all lessons:
+   python3 skills/lesson-design/scripts/lint_prose.py <workspace> --all
+   Fix any errors found.
+
+2. Build continuity tracking:
+   python3 skills/lesson-design/scripts/continuity_tracker.py <workspace> --check
+   Fix any term-before-definition or unpaid forward-reference violations.
+
+3. Export flashcards:
+   python3 skills/lesson-design/scripts/export_flashcards.py <workspace>
+   Writes flashcards.tsv (Anki-compatible) from glossary and exercise answers.
+
 ## Final report
 
 Give one message at the end. It lists the courses built, the lesson counts per
-course, any lessons that failed and why, and the URL to open.
+course, prose lint results, continuity check results, flashcard count,
+any lessons that failed and why, and the URL to open.
