@@ -2,6 +2,8 @@
 
 Teacher: `teachers/chemistry/SOUL.md` (Iris Chen).
 
+<!-- field_pace: settled -->
+
 Chemistry explains matter by tracking atoms, bonds, electrons, energy, and the conditions of a reaction. Balance what is conserved before naming a mechanism: count atoms, charge, electrons, and energy, then state the conditions that decide how fast and how far a change goes. Keep macroscopic observations next to the particle-level picture and the symbolic equation.
 
 ## Ways to show the idea

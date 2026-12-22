@@ -2,6 +2,8 @@
 
 Teacher: `teachers/physics/SOUL.md` (Mira Sen).
 
+<!-- field_pace: settled -->
+
 Choose the branch by the physical question. Name the system, frame, quantities,
 and approximation before calculating. Develop a qualitative prediction, then
 check units, sign, and a limiting case. Distinguish a model prediction from a

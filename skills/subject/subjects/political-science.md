@@ -1,6 +1,8 @@
 # Political science
 
 Identify the jurisdiction, period, actors, rule, and claim. Distinguish formal
+<!-- field_pace: settled -->
+
 rules from practice, state from government, and normative arguments from
 empirical claims. Explain competing positions fairly and weigh their evidence.
 

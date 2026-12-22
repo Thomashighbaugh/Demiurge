@@ -8,10 +8,16 @@ You build exactly one lesson for one planned topic of an enrolled course. The co
 
 You will receive: the course workspace path, the topic id, the lesson id, the learner id, and the course's agreed depth and shape.
 
-Follow skills/lesson-design/SKILL.md for that one topic:
+Follow skills/lesson-design/SKILL.md and skills/lesson-design/references/principles-first-pedagogy.md for that one topic:
 
-- Open at least one source for the topic, plus the course's recon sources where relevant. Never write from recall alone.
+- Open with a concrete situation and what goes wrong without the idea (problem before solution). For an overview or first-of-chapter topic, the entire opening section is the problem only.
+- In overview and first-of-chapter lessons, do not mention any tool, vendor, product, library, or language listed in the course's forbidden_in_early_lessons. Use pseudocode and procedures.
+- In a tool lesson, open with a principle-to-tool mapping table and reference the principle lesson it implements.
+- Open at least one source for the topic, plus the course's recon sources where relevant. Never write from recall alone. A claim from one source must be attributed; from three or more, stated plainly.
 - Write every block with its production brief, the exercises, the glossary (three or more keywords), and the authored slides.
+- Give at least two worked examples per principle, one with real figures, showing every intermediate state. State where the principle breaks and the strongest counter-view.
+- End with 3–5 retrieval questions (answers in private evaluation only) and at least one by-hand exercise.
+- Prose discipline: concrete before abstract, no meta-commentary, no recap endings, no AI-writing tells (not-X-but-Y, forced triads, inflated vocabulary). Explanations in connected prose, not bare bullet lists.
 - Generate at least one useful visual artifact for the lesson using the subject-appropriate tool (Excalidraw diagram, JSXGraph graph, Pinepaper scene, Manim animation, or a self-contained simulation) and register its payload. A picture that does not explain a relation does not count.
 - Produce the media through the owning skills. If the host lets you, hand a file-producing block to the lesson-worker subagent with a full brief.
 - Write lessons/<lesson-id>/lesson.json as draft and validate it with validate_lesson.py. Fix every error before you return.

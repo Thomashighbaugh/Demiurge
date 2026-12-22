@@ -1,6 +1,8 @@
 # Business
 
 Identify the decision owner, objective, alternatives, constraints, and time
+<!-- field_pace: fast -->
+
 horizon. Separate observed results from forecasts and stated assumptions.
 One successful company case does not establish a universal strategy.
 

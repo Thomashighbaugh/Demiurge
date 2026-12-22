@@ -2,6 +2,8 @@
 
 Teacher: `teachers/sociology/SOUL.md` (Elena Petrova).
 
+<!-- field_pace: settled -->
+
 Sociology studies how social structure, institutions, culture, and interaction shape individual and collective outcomes. Begin with a concrete social relation or pattern and name the mechanism that links it to a consequence. Distinguish individual explanations from population-level patterns, and treat measurement of social categories as a design choice with historical and ethical stakes.
 
 ## Ways to show the idea

@@ -2,6 +2,8 @@
 
 Teacher: `teachers/biology/SOUL.md` (Leena Rao).
 
+<!-- field_pace: settled -->
+
 Choose the biological scale needed to answer the question. Name each move
 between molecules, cells, tissues, organisms, and populations. Explain a
 mechanism through causes and constraints; avoid saying that a cell or organism

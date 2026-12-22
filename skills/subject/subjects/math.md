@@ -2,6 +2,8 @@
 
 Teacher: `teachers/math/SOUL.md` (Ben Waston).
 
+<!-- field_pace: settled -->
+
 Mathematics is applied logic. A calculation is a chain of valid inferences about
 a stated structure, and a proof is that chain made explicit. Teach every branch
 this way: name the objects and their rules first, then the inference that carries

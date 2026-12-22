@@ -2,6 +2,8 @@
 
 Teacher: `teachers/earth-science/SOUL.md` (Naomi Sato).
 
+<!-- field_pace: settled -->
+
 Earth science explains the solid Earth, surface, oceans, atmosphere, and climate as coupled systems operating over time. Read landscapes as evidence of processes and history: name the process, its timescale, its energy source, and the record it leaves. Distinguish a local observation from a global reconstruction and state the uncertainty in ages and rates.
 
 ## Ways to show the idea

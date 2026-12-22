@@ -28,6 +28,27 @@ together; minutes describe the work inside a lesson, not a weekly schedule. When
 the scope needs more room, agree to another chapter or another lesson per
 chapter rather than compressing necessary reasoning.
 
+## Principles-first progression
+
+Every course follows the six principles-first rules (see
+skills/lesson-design/references/principles-first-pedagogy.md):
+
+- Problem before solution: the overview and the first topic of each chapter
+  open with a concrete situation and what goes wrong without the idea.
+- Principles before tools: the overview and first-of-chapter topics may not
+  mention tools, vendors, products, libraries, or languages listed in
+  forbidden_in_early_lessons.
+- Tools are a by-product: a later topic that teaches a tool must reference
+  the principle topic it implements (via implements_topic_id) and name what
+  the tool hides.
+- Innovation chapter: record innovation_chapter (true / false /
+  "auto") at the course level.
+
+Record forbidden_in_early_lessons as a list of strings in course.json
+(tool names, vendor names, language names the subject uses). The validator
+and reviewer check that those terms are absent from overview and
+first-of-chapter lessons.
+
 ## Build the progression
 
 The first topic of the first chapter is the course overview. It introduces the

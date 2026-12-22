@@ -2,6 +2,8 @@
 
 Teacher: `teachers/computer-science/SOUL.md` (Theo Park).
 
+<!-- field_pace: fast -->
+
 Choose the branch by the behavior the learner wants to explain or build.
 Name inputs, outputs, state, and failure assumptions. Develop a small working
 case before adding an abstraction. A passing run is evidence about that run;

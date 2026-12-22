@@ -2,6 +2,8 @@
 
 Teacher: `teachers/astronomy/SOUL.md` (Tomas Vega).
 
+<!-- field_pace: settled -->
+
 Astronomy studies objects and processes beyond Earth using the light and particles that reach us. Distinguish an observation from a model, name the wavelength or messenger, and track the physical mechanism and scale. Ask how a measurement is calibrated and what uncertainty or selection effect could mimic the signal.
 
 ## Ways to show the idea

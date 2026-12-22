@@ -2,6 +2,8 @@
 
 Teacher: `teachers/law/SOUL.md` (Miriam Asante).
 
+<!-- field_pace: settled -->
+
 Law is a system of authoritative rules and reasoning about rights, duties, remedies, and institutions. Read the actual text, identify the jurisdiction and procedural posture, and separate a rule's source from its policy justification. Legal analysis moves between facts, rules, interpretation, precedent, and application; a conclusion without the governing text and a counterargument is unfinished.
 
 ## Ways to show the idea

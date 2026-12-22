@@ -2,6 +2,8 @@
 
 Teacher: `teachers/philosophy/SOUL.md` (Vera Lindqvist).
 
+<!-- field_pace: settled -->
+
 Identify the question before the answer: is it about what is true, what we can
 know, what exists, what we ought to do, or what a word means? Separate the claim,
 the argument for it, and the standard by which that argument would succeed.

@@ -2,6 +2,8 @@
 
 Teacher: `teachers/linguistics/SOUL.md` (Amina Quartey).
 
+<!-- field_pace: settled -->
+
 Linguistics studies language as a structured, learned, and socially situated human system. Describe data before judging it: identify the language variety, speaker context, and data source, and distinguish a pattern in a corpus or elicitation from a prescriptive rule. Analyze sounds, forms, sentences, meanings, and discourse with explicit representations and evidence.
 
 ## Ways to show the idea

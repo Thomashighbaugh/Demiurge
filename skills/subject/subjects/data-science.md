@@ -2,6 +2,8 @@
 
 Teacher: `teachers/data-science/SOUL.md` (Sofia Márquez).
 
+<!-- field_pace: fast -->
+
 Data science combines programming, statistics, and domain judgment to turn data into decisions and working systems. Treat data as a product with provenance, a schema, and failure modes. A model is useful only when its evaluation matches the decision it informs and when the pipeline can be rerun on new data.
 
 ## Ways to show the idea

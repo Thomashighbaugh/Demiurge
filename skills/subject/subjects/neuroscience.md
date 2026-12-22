@@ -2,6 +2,8 @@
 
 Teacher: `teachers/neuroscience/SOUL.md` (Hana Sørensen).
 
+<!-- field_pace: settled -->
+
 Neuroscience explains behavior and cognition through nervous-system structure, cellular signaling, circuits, and computation. Move between levels deliberately: a molecule, a channel, a neuron, a circuit, a brain region, and a behavioral task. Name the preparation or measurement, distinguish correlation from causation in brain data, and keep model organism and scale limits visible.
 
 ## Ways to show the idea

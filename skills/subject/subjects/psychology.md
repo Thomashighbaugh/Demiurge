@@ -1,6 +1,8 @@
 # Psychology
 
 Identify the construct, its measure, the population, and the comparison.
+<!-- field_pace: settled -->
+
 Distinguish reliability from validity, a sample from its population, and
 association from causation. Do not infer a stable trait or diagnosis from one
 response.

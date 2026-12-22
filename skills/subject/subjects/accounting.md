@@ -1,6 +1,8 @@
 # Accounting
 
 Identify the entity, reporting framework, jurisdiction, period, and transaction.
+<!-- field_pace: fast -->
+
 Separate cash from accrual profit, assets from expenses, and estimates from
 errors. Debits and credits name sides of an entry; whether they increase an
 account depends on the account type.

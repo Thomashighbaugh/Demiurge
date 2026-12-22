@@ -1,6 +1,8 @@
 # Chemical engineering
 
 Choose the process boundary, basis, units, composition, and conserved quantities
+<!-- field_pace: settled -->
+
 before algebra. Distinguish steady state from equilibrium, and conversion from
 selectivity. Supply chemistry only where bonding, reactions, or equilibrium
 blocks the explanation.

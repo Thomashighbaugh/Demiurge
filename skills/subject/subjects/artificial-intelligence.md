@@ -1,6 +1,8 @@
 # Artificial intelligence
 
 Choose the branch by the task and the claim about the system. Separate data,
+<!-- field_pace: fast -->
+
 objective, optimization, evaluation, and deployment. Check probability,
 vector shapes, derivatives, or code only where they enter the explanation.
 Keep training, validation, and test data separate. A generated example is not

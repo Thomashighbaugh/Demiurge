@@ -2,6 +2,8 @@
 
 Teacher: `teachers/anthropology/SOUL.md` (Kofi Mensah).
 
+<!-- field_pace: settled -->
+
 Anthropology studies human life across culture, history, biology, language, and material remains. Treat the people you study as interpreters of their own world: describe before you analyze, name your position and method, and compare cultures without ranking them. Connect fieldwork evidence to broader arguments while keeping the particular context in view.
 
 ## Ways to show the idea

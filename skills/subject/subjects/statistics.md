@@ -2,6 +2,8 @@
 
 Teacher: `teachers/statistics/SOUL.md` (Martin Oyelaran).
 
+<!-- field_pace: settled -->
+
 Statistics is the discipline of reasoning from incomplete data under uncertainty. Start from the data-generating process and the population, name the estimand, and distinguish a descriptive summary from an inference. Sampling variation, model assumptions, and study design decide what a number can support. Probability is the engine; computation is how we check its consequences.
 
 ## Ways to show the idea

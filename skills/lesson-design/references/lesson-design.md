@@ -5,17 +5,21 @@ assembled lesson. It explains how to develop the teaching. Use
 [lesson-contract.md](lesson-contract.md) for the file structure and
 [worker-brief.md](worker-brief.md) for production instructions.
 
-## Begin with the idea
+## Problem before solution
 
-The course gives you a topic, its place in the sequence, and the concepts it
-covers. It does not give you a finished explanation. Start by asking what the
-idea is, why someone would use it, and what a simple case makes visible.
-Explain that case before giving a compact definition. Fill in the steps and
-assumptions that a textbook might leave for the reader to infer. Use plain,
-natural language, as if you were helping a friend understand a hard idea.
-Do not open with a definition or equation whose objects have not appeared in
-the lesson. On a first lesson, show the simplest meaningful situation in the
-field and name its parts before explaining the math that describes it.
+Every lesson opens with a concrete situation and what goes wrong without the
+idea. The learner must feel the problem before any solution appears. For the
+overview lesson and the first topic of each chapter, the entire opening section
+is the problem only — no formula, no method, no tool. For other lessons, one or
+two paragraphs establishing the difficulty is enough.
+
+After the problem: explain what the idea is, why someone would use it, and what
+a simple case makes visible. Fill in the steps and assumptions that a textbook
+might leave for the reader to infer. Use plain, natural language, as if you
+were helping a friend understand a hard idea. Do not open with a definition or
+equation whose objects have not appeared in the lesson. On a first lesson, show
+the simplest meaningful situation in the field and name its parts before
+explaining the math that describes it.
 
 ## Understand the teaching assignment
 
@@ -97,10 +101,10 @@ when they first matter. Explain new notation before asking the learner to
 reason with it, and translate between ordinary language and the formal
 statement. Review earlier material only as far as this explanation needs it.
 
-Choose words that state the relationship. “The output changes” leaves the
-work to the learner. “Doubling this input doubles its contribution to the
-weighted sum, because its weight stays fixed” identifies the change and its
-cause. Replace “apply the formula” with the substitution and the reason it
+Choose words that state the relationship. "The output changes" leaves the
+work to the learner. "Doubling this input doubles its contribution to the
+weighted sum, because its weight stays fixed" identifies the change and its
+cause. Replace "apply the formula" with the substitution and the reason it
 fits this case.
 
 Write connected paragraphs in the teacher's natural cadence. Give a difficult
@@ -108,12 +112,35 @@ step several paragraphs when it needs them: set up the case, reason through
 it, interpret the result, and only then state the compact rule. A block can
 hold several paragraphs. Split a block when its teaching job changes, not
 because a paragraph looks long in JSON. Explain why the next step is needed
-instead of announcing “now let's explore” another topic.
+instead of announcing "now let's explore" another topic.
 Use lists for parallel choices or actual steps, not as a substitute for
 explaining relationships. When using an analogy, state where it stops matching
 the subject before drawing a conclusion it cannot support.
 
+## Prose discipline (principles-first rule 4)
+
+These are requirements, not suggestions:
+
+- Concrete before abstract. The situation appears before the generalisation.
+- Prose, not bullets alone. Bullets list parallel choices or actual steps;
+  they do not replace connected explanation.
+- No meta-commentary. Never write "In this lesson we will explore…" or
+  "Let’s dive into…". Start with the subject.
+- No recap endings. Never write "In summary, we have learned…". The
+  glossary and exercises close the lesson.
+- Invisible citations. Every claim is recorded in sources, but the text
+  never reads "According to [3]…" or "Research shows…". State the fact.
+- AI-writing tells are forbidden. Not-X-but-Y openers, staged rhetorical
+  questions, forced triads, dash overuse, and inflated vocabulary are review
+  failures. The reviewer checks for these.
+
 ## Make examples lead to independent use
+
+Every principle gets at least two worked examples — one minimal, one real with
+real figures. Show every intermediate state: the learner studies the
+step-by-step solution, not an answer. This follows the worked-example research
+(Sweller; Atkinson et al. 2000; van Gog et al. 2010): novices learn more from
+studied examples than from unguided problem solving.
 
 Choose an example with enough detail to work through. Keep it across the
 explanation and visual blocks when continuity helps. Explain the decision at
@@ -123,11 +150,13 @@ argument or further evidence.
 
 Then change something that tests the central idea: an input, assumption,
 source, or constraint. Show which part of the reasoning survives and which
-part must change. Use a counterexample when it reveals a limit more directly
-than another successful case.
+part must change. State where the principle breaks and the strongest
+counter-view before moving on. Use a counterexample when it reveals a limit
+more directly than another successful case.
 
-End the formal lesson with a manageable opportunity to use the idea
-independently. Match the exercise to the lesson, whether it requires a
+End the formal lesson with 3–5 retrieval questions (answers in the private
+exercise evaluation, never beside the question) and at least one by-hand
+exercise. Match the exercise to the lesson, whether it requires a
 prediction, derivation, explanation, implementation, or evidence comparison.
 Keep answers and assessment criteria in the private exercise fields. During
 live teaching, follow the orchestrator's guidance on responding to the learner;

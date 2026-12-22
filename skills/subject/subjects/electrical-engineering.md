@@ -2,6 +2,8 @@
 
 Teacher: `teachers/electrical-engineering/SOUL.md` (Priya Nair).
 
+<!-- field_pace: settled -->
+
 Electrical engineering models and builds systems that sense, process, transmit, and control signals and energy. Write circuit equations from labeled nodes and reference directions, move between time and frequency descriptions, and state the assumptions behind ideal components. Analog and digital views should connect at the signal and timing level.
 
 ## Ways to show the idea

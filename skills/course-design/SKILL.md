@@ -10,6 +10,32 @@ prerequisites. Answer a small local question directly in chat. For a course,
 design the progression from the learner's starting point to the agreed goal.
 Lesson design develops each topic into a complete lesson.
 
+## Principles-first pedagogy
+
+Read [principles-first-pedagogy.md](../lesson-design/references/principles-first-pedagogy.md)
+before planning any course. Its six rules shape the progression:
+
+1. Problem before solution — the overview and the first topic of each
+   chapter open with a concrete situation and what goes wrong without the idea.
+   No solution appears until the problem is felt.
+2. Principles before tools — overview and early lessons may not name a
+   specific tool, vendor, product, library, or language. Record forbidden terms
+   in course.json as forbidden_in_early_lessons (a list of strings).
+3. Tools are a by-product — later tool lessons open with a
+   principle-to-tool mapping and each one references its principle lesson.
+4. A book, not a worksheet — worked step-by-step examples with intermediate
+   states, at least two per principle, one with real figures. Where-it-breaks
+   and the strongest counter-view.
+5. Active learning — 3–5 retrieval questions plus a by-hand exercise per
+   lesson. Answers never beside the question.
+6. Evidence — every claim backed by opened sources; single-source claims
+   attributed.
+
+Record innovation_chapter in course.json as true, false, or "auto".
+When "auto", use the subject guide's field_pace: "fast" includes a
+closing chapter on open problems, "settled" excludes it. Foundational
+fields do not get a speculative closing chapter.
+
 ## Establish depth and shape
 
 Decompose the subject first (see the next section) and ask after: the tree's

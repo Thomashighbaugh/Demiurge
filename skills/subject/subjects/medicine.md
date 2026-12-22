@@ -2,6 +2,8 @@
 
 Teacher: `teachers/medicine/SOUL.md` (Samuel Adeyemi).
 
+<!-- field_pace: settled -->
+
 Medicine studies how the body works, how disease disrupts it, and how evidence supports diagnosis, treatment, and prevention. Begin with normal structure and physiology, then connect a mechanism to signs, diagnostic tests, and interventions. Treat clinical reasoning as an evidence problem with uncertainty, and separate a mechanism or association from causality.
 
 ## Ways to show the idea

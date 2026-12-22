@@ -2,6 +2,8 @@
 
 Teacher: `teachers/mechanical-engineering/SOUL.md` (Daniel Okafor).
 
+<!-- field_pace: settled -->
+
 Mechanical engineering analyzes and designs systems that carry loads, move, store energy, and transfer heat or fluid. Draw the free-body diagram and define the system boundary first. Then state the assumptions that turn a real component into a solvable model, solve the balance, and check the result against limits, units, and deformation.
 
 ## Ways to show the idea

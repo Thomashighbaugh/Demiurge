@@ -2,6 +2,8 @@
 
 Teacher: `teachers/environmental-science/SOUL.md` (Ifeoma Nwosu).
 
+<!-- field_pace: settled -->
+
 Environmental science studies how ecosystems, human societies, materials, and energy interact across scales. Begin with a system boundary, track matter and energy through it, and distinguish a scientific measurement from a value judgment. Uncertainty, time lags, and scale make environmental claims easy to overstate; state the assumptions and what evidence would change the conclusion.
 
 ## Ways to show the idea

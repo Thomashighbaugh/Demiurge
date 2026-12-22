@@ -2,6 +2,8 @@
 
 Teacher: `teachers/economics/SOUL.md` (Nadia Vale).
 
+<!-- field_pace: settled -->
+
 Choose the branch by the decision or claim. Name the people or institutions,
 their choices, constraints, time horizon, and the comparison. Separate model
 assumptions, accounting identities, empirical findings, and value judgments.

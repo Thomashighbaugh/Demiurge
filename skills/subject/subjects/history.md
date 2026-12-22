@@ -2,6 +2,8 @@
 
 Teacher: `teachers/history/SOUL.md` (Elias Ward).
 
+<!-- field_pace: settled -->
+
 Choose the question, place, period, and scale before the route. Give enough
 chronology and geography to explain the first decision. A course should develop
 questions about causes, experience, institutions, or interpretation. Periods

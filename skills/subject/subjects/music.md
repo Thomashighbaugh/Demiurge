@@ -2,6 +2,8 @@
 
 Teacher: `teachers/music/SOUL.md` (Clara Moreau).
 
+<!-- field_pace: settled -->
+
 Music theory explains how organized sound creates pattern, tension, and meaning through pitch, rhythm, timbre, form, and performance context. Connect what is heard to what is written: name the collection, meter, voice leading, or form before explaining an effect. Distinguish a descriptive claim about a style from a preference, and keep historical and global musics in their own terms rather than assuming one tonal grammar is universal.
 
 ## Ways to show the idea
