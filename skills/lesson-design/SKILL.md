@@ -35,15 +35,17 @@ Read these before writing anything:
    `current.{chapter_id, topic_id}`, and that topic's optional `representations[]`,
    `skill_routes`, `concepts`,
    and `teacher`.
-2. The subject guide through `skills/subject/SKILL.md`. It says what
+2. The subject guide through skills/subject/SKILL.md. It says what
    learners in this field must inspect.
-3. [Developing the explanation](references/lesson-design.md).
+3. [Principles-first pedagogy](references/principles-first-pedagogy.md).
+   The six rules that every lesson must follow.
+4. [Developing the explanation](references/lesson-design.md).
    Read it before drafting and again when reviewing the assembled lesson.
-4. [The lesson contract](references/lesson-contract.md).
-   It defines `lesson.json`.
-5. [Representation choices](references/representation-choices.md).
+5. [The lesson contract](references/lesson-contract.md).
+   It defines lesson.json.
+6. [Representation choices](references/representation-choices.md).
    Use it to choose a medium for each teaching job.
-6. [The artifact manifest](../course-design/references/artifact-manifest.md).
+7. [The artifact manifest](../course-design/references/artifact-manifest.md).
    Only the coordinator writes it.
 
 For a core concept or an unverified prerequisite that Khan Academy can explain
